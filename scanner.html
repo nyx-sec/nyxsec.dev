@@ -75,8 +75,8 @@
         "operatingSystem": "Cross-platform",
         "programmingLanguage": "Rust",
         "softwareVersion": "0.8.0",
-        "softwareRequirements": "Rust 1.88+ for Cargo installs",
-        "codeRepository": "https://github.com/elicpeter/nyx",
+        "softwareRequirements": "See the crate manifest for the Rust version required by each release",
+        "codeRepository": "https://github.com/nyx-sec/nyx",
         "downloadUrl": "https://crates.io/crates/nyx-scanner",
         "installUrl": "https://nyxsec.dev/docs/nyx/installation",
         "softwareHelp": "https://nyxsec.dev/docs/nyx/",
@@ -131,7 +131,7 @@
         },
         "isAccessibleForFree": true,
         "sameAs": [
-          "https://github.com/elicpeter/nyx",
+          "https://github.com/nyx-sec/nyx",
           "https://crates.io/crates/nyx-scanner",
           "https://docs.rs/nyx-scanner/latest/nyx_scanner/",
           "https://nyxsec.dev/docs/nyx/"
@@ -161,7 +161,7 @@
               "@id": "https://nyxsec.dev/scanner#software"
             },
             "sameAs": [
-              "https://github.com/elicpeter/nyx",
+              "https://github.com/nyx-sec/nyx",
               "https://crates.io/crates/nyx-scanner",
               "https://docs.rs/nyx-scanner/latest/nyx_scanner/",
               "https://nyxsec.dev/docs/nyx/"
@@ -214,7 +214,7 @@
               "@id": "https://nyxsec.dev/#person"
             },
             "sameAs": [
-              "https://github.com/elicpeter/nyx",
+              "https://github.com/nyx-sec/nyx",
               "https://github.com/nyx-sec/nyx-agent",
               "https://github.com/sponsors/elicpeter"
             ],
@@ -246,7 +246,7 @@
             "name": "Does Nyx upload my source code anywhere?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The scanner runs on your machine, the UI binds to 127.0.0.1 only, and there are no outbound connections at any point. No telemetry, no account, nothing leaves the box."
+              "text": "No. Static scans and browser review run locally. Runtime verification may download a sandbox image."
             }
           },
           {
@@ -254,7 +254,7 @@
             "name": "What languages does Nyx support?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Stable (CI-gateable): Python, JavaScript, TypeScript. Beta: Java, PHP, Ruby, Rust, Go. Preview (not recommended for gates yet): C, C++. All parse via tree-sitter and run through the same cross-file taint pipeline."
+              "text": "Python, JavaScript, TypeScript, Go, Java, PHP, Ruby and Rust have stable support. C and C++ are in preview. Coverage varies by framework and library."
             }
           },
           {
@@ -262,7 +262,7 @@
             "name": "What kinds of bugs does Nyx find?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Nyx runs four detector families: taint analysis (cross-file source-to-sink), CFG structural (auth gaps, unguarded sinks), state model (use-after-close, resource leaks), and AST patterns (banned APIs, weak crypto). Taint analysis finds SQL injection, command injection, path traversal, SSRF, XSS, unsafe deserialization, code execution (eval, SSTI), and open redirect."
+              "text": "Nyx traces data from inputs to sensitive operations across files. It also reports authorization gaps, resource-lifetime errors and unsafe API patterns."
             }
           },
           {
@@ -270,7 +270,7 @@
             "name": "Can I use Nyx in CI without sending code to a third party?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Run nyx scan --format sarif --fail-on MEDIUM in any pipeline. The GitHub Action at elicpeter/nyx uploads SARIF to GitHub Code Scanning. No code leaves the runner."
+              "text": "Yes. Run nyx scan . --no-verify --format sarif on your runner. The nyx-sec/nyx Action exposes the report path as sarif-file. Add an upload step if you want the results in GitHub Code Scanning."
             }
           },
           {
@@ -278,7 +278,7 @@
             "name": "Is Nyx free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. GPL-3.0, no paid tier, no usage limits. cargo install nyx-scanner and you have the full thing."
+              "text": "Yes. Nyx is licensed under GPL-3.0-or-later. Install it with cargo install nyx-scanner."
             }
           }
         ]
@@ -299,7 +299,7 @@
           <a href="agent">Agent</a>
           <a href="news/">News</a>
           <a href="docs/">Docs</a>
-          <a class="nav-github" href="https://github.com/elicpeter/nyx">GitHub</a>
+          <a class="nav-github" href="https://github.com/nyx-sec/nyx">GitHub</a>
         </nav>
       </div>
     </header>
@@ -317,7 +317,7 @@
 
             <div class="button-row" aria-label="Primary links">
               <a class="button button--primary" href="#install">Get started</a>
-              <a class="button button--ghost" href="https://github.com/elicpeter/nyx">View on GitHub</a>
+              <a class="button button--ghost" href="https://github.com/nyx-sec/nyx">View on GitHub</a>
             </div>
           </div>
 
@@ -358,8 +358,8 @@
           <div class="section-intro section-intro--wide">
             <h2 id="demo-title">Scan in the CLI. Review in the browser.</h2>
             <p>
-              The same local engine runs in your terminal and in CI. After a scan, <code>nyx serve</code> opens the
-              browser triage UI for findings, source context, and review state.
+              Run a scan in your terminal for a report, or start one in <code>nyx serve</code> to save findings and
+              compare runs in the browser.
             </p>
           </div>
 
@@ -379,7 +379,7 @@
               <source src="assets/screenshots/demo-combo.mp4" type="video/mp4" />
             </video>
             <figcaption>
-              Scan locally in the CLI or UI, then inspect source-to-sink evidence and triage findings in the Nyx UI.
+              Follow a finding from its source to a file read, then compare its saved trace across scans.
             </figcaption>
           </figure>
         </div>
@@ -411,7 +411,7 @@
           <div class="inline-links" aria-label="Install resources">
             <a href="https://crates.io/crates/nyx-scanner">crates.io package</a>
             <a href="docs/nyx/installation">installation docs</a>
-            <a href="https://github.com/elicpeter/nyx/releases">GitHub releases</a>
+            <a href="https://github.com/nyx-sec/nyx/releases">GitHub releases</a>
           </div>
         </div>
       </section>
@@ -497,45 +497,38 @@
           <div class="faq-list">
             <details class="faq-item">
               <summary><h3>Does Nyx upload my source code anywhere?</h3></summary>
-              <p>
-                No. The scanner runs on your machine, the UI binds to <code>127.0.0.1</code> only, and there are no
-                outbound connections at any point. No telemetry, no account, nothing leaves the box.
-              </p>
+              <p>No. Static scans and browser review run locally. Runtime verification may download a sandbox image.</p>
             </details>
 
             <details class="faq-item">
               <summary><h3>What languages does Nyx support?</h3></summary>
               <p>
-                Stable (CI-gateable): Python, JavaScript, TypeScript. Beta: Java, PHP, Ruby, Rust, Go. Preview (not
-                recommended for gates yet): C, C++. All parse via tree-sitter and run through the same cross-file taint
-                pipeline.
+                Python, JavaScript, TypeScript, Go, Java, PHP, Ruby and Rust have stable support. C and C++ are in
+                preview. Coverage varies by framework and library.
               </p>
             </details>
 
             <details class="faq-item">
               <summary><h3>What kinds of bugs does it find?</h3></summary>
               <p>
-                Nyx runs four detector families: taint analysis (cross-file source-to-sink), CFG structural (auth gaps,
-                unguarded sinks), state model (use-after-close, resource leaks), and AST patterns (banned APIs, weak
-                crypto). Taint analysis finds SQL injection, command injection, path traversal, SSRF, XSS, unsafe
-                deserialization, code execution (eval, SSTI), and open redirect. The CVE corpus covers 38 published
-                advisories across all 10 languages.
+                Nyx traces data from inputs to sensitive operations across files. It also reports authorization gaps,
+                resource-lifetime errors and unsafe API patterns.
               </p>
             </details>
 
             <details class="faq-item">
               <summary><h3>Can I use it in CI without sending code to a third party?</h3></summary>
               <p>
-                Yes. Run <code>nyx scan --format sarif --fail-on MEDIUM</code> in any pipeline. The GitHub Action at
-                <code>elicpeter/nyx</code> uploads SARIF to GitHub Code Scanning. No code leaves the runner.
+                Yes. Run <code>nyx scan . --no-verify --format sarif</code> on your runner. The
+                <code>nyx-sec/nyx</code> Action exposes the report path as <code>sarif-file</code>. Add an upload step
+                if you want the results in GitHub Code Scanning.
               </p>
             </details>
 
             <details class="faq-item">
               <summary><h3>Is Nyx free?</h3></summary>
               <p>
-                Yes. GPL-3.0, no paid tier, no usage limits. <code>cargo install nyx-scanner</code> and you have the
-                full thing.
+                Yes. Nyx is licensed under GPL-3.0-or-later. Install it with <code>cargo install nyx-scanner</code>.
               </p>
             </details>
           </div>
@@ -561,11 +554,11 @@
             <span id="footer-scanner" class="site-footer__heading">Scanner</span>
             <a href="scanner">Overview</a>
             <a href="docs/nyx/">Docs</a>
-            <a href="https://github.com/elicpeter/nyx">GitHub</a>
+            <a href="https://github.com/nyx-sec/nyx">GitHub</a>
             <a href="https://crates.io/crates/nyx-scanner">crates.io</a>
             <a href="https://docs.rs/nyx-scanner/latest/nyx_scanner/">Rustdocs</a>
-            <a href="https://github.com/elicpeter/nyx/releases">Releases</a>
-            <a href="https://github.com/elicpeter/nyx/blob/master/SECURITY.md">Security</a>
+            <a href="https://github.com/nyx-sec/nyx/releases">Releases</a>
+            <a href="https://github.com/nyx-sec/nyx/blob/master/SECURITY.md">Security</a>
           </div>
           <div class="site-footer__group" role="group" aria-labelledby="footer-agent">
             <span id="footer-agent" class="site-footer__heading">Agent</span>

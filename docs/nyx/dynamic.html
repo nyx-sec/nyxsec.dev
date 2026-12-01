@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Dynamic verification | Nyx docs</title>
-    <meta name="description" content="Static analysis tells you a sink is reachable from a source. Dynamic verification tries to prove it. When verification is on, Nyx builds a small harness..." />
-    <meta name="keywords" content="Nyx, Nyx scanner, SAST, static analysis, Rust security scanner, local-first SAST, Using nyx, Dynamic verification, SSRF, JSON, XSS, Java" />
+    <meta name="description" content="Static analysis identifies potential flows from a source to a sink. When verification is enabled, Nyx checks eligible findings in a sandboxed harness and..." />
+    <meta name="keywords" content="Nyx, Nyx scanner, SAST, static analysis, Rust security scanner, local-first SAST, Using nyx, Dynamic verification, SSRF, JSON, Java, Go" />
     <meta name="author" content="Eli Peter" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -32,7 +32,7 @@
     <meta property="og:site_name" content="Nyx" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content="Dynamic verification" />
-    <meta property="og:description" content="Static analysis tells you a sink is reachable from a source. Dynamic verification tries to prove it. When verification is on, Nyx builds a small harness..." />
+    <meta property="og:description" content="Static analysis identifies potential flows from a source to a sink. When verification is enabled, Nyx checks eligible findings in a sandboxed harness and..." />
     <meta property="og:url" content="https://nyxsec.dev/docs/nyx/dynamic" />
     <meta property="og:image" content="https://nyxsec.dev/og-image.png" />
     <meta property="og:image:type" content="image/png" />
@@ -41,7 +41,7 @@
     <meta property="og:image:alt" content="Nyx Scanner local-first security documentation" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Dynamic verification" />
-    <meta name="twitter:description" content="Static analysis tells you a sink is reachable from a source. Dynamic verification tries to prove it. When verification is on, Nyx builds a small harness..." />
+    <meta name="twitter:description" content="Static analysis identifies potential flows from a source to a sink. When verification is enabled, Nyx checks eligible findings in a sandboxed harness and..." />
     <meta name="twitter:image" content="https://nyxsec.dev/og-image.png" />
     <meta name="twitter:image:alt" content="Nyx Scanner local-first security documentation" />
     <meta name="theme-color" content="#F9F8F4" />
@@ -135,7 +135,7 @@
       "downloadUrl": "https://crates.io/crates/nyx-scanner",
       "installUrl": "https://nyxsec.dev/docs/nyx/installation",
       "softwareHelp": "https://nyxsec.dev/docs/nyx/",
-      "releaseNotes": "https://nyxsec.dev/news/nyx-0-7-0",
+      "releaseNotes": "https://nyxsec.dev/docs/nyx/changelog",
       "license": "https://spdx.org/licenses/GPL-3.0-or-later.html",
       "description": "Documentation for Nyx Scanner, the open-source, local-first SAST scanner written in Rust. Quickstart, CLI reference, detectors, configuration, and language coverage.",
       "featureList": [
@@ -167,7 +167,7 @@
       "headline": "Dynamic verification",
       "name": "Dynamic verification",
       "url": "https://nyxsec.dev/docs/nyx/dynamic",
-      "description": "Static analysis tells you a sink is reachable from a source. Dynamic verification tries to prove it. When verification is on, Nyx builds a small harness...",
+      "description": "Static analysis identifies potential flows from a source to a sink. When verification is enabled, Nyx checks eligible findings in a sandboxed harness and...",
       "inLanguage": "en-US",
       "articleSection": "Using nyx",
       "isPartOf": {
@@ -258,21 +258,12 @@
   </div>
           <div class="docs-prose" data-pagefind-body>
 <h1 id="dynamic-verification"><a class="docs-anchor" href="#dynamic-verification" aria-label="Link to dynamic-verification" data-pagefind-ignore>#</a>Dynamic verification</h1>
-<p>Static analysis tells you a sink is reachable from a source. Dynamic
-verification tries to prove it. When verification is on, Nyx builds a small
-harness around each finding, runs it in a sandbox against a curated payload
-set, and stamps the result onto <code>evidence.dynamic_verdict</code>.</p>
-<p>It is a second signal, not a replacement for review. A <code>Confirmed</code> verdict
-means Nyx triggered the sink in its harness with an attacker-controlled
-payload and proved the benign control stayed clean. <code>NotConfirmed</code> means the
-harness ran but nothing fired. Neither verdict closes a finding on its own.</p>
+<p>Static analysis identifies potential flows from a source to a sink. When verification is enabled, Nyx checks eligible findings in a sandboxed harness and records the observed outcome in <code>evidence.dynamic_verdict</code>. A confirmed harness result still needs review in the application’s original context.</p>
 <p>Default Nyx builds include the <code>dynamic</code> feature. Custom
 <code>--no-default-features</code> builds run static-only unless rebuilt with
 <code>--features dynamic</code>.</p>
 <h2 id="how-confirmation-works"><a class="docs-anchor" href="#how-confirmation-works" aria-label="Link to how-confirmation-works" data-pagefind-ignore>#</a>How confirmation works</h2>
-<p>Every cap that can be verified ships a curated corpus of payload pairs: at
-least one vulnerable payload and one benign control. The verifier runs both
-through the same harness and compares.</p>
+<p>The verifier uses curated inputs and paired benign controls for differential checks.</p>
 <ul>
 <li>The vulnerable payload must fire the sink. A payload &quot;fires&quot; when an
 oracle predicate matches the observed behavior, not when a string appears
@@ -280,10 +271,7 @@ in the output.</li>
 <li>The benign control must stay clean. It exercises the same code path with a
 value that a correct implementation handles safely.</li>
 </ul>
-<p>A finding is <code>Confirmed</code> only when at least one vulnerable payload fires and
-every paired benign control stays clean. This differential rule is what keeps
-the verifier from confirming a finding just because the harness echoed an
-input.</p>
+<p>Nyx compares a test input and its benign control. If both trigger the same observation, that comparison is inconclusive. A finding-specific out-of-band callback can independently supply confirmation. The detailed outcome is recorded in <code>dynamic_verdict.differential</code>.</p>
 <p>Oracles are behavioral, scoped to the cap:</p>
 <table>
 <thead>
@@ -385,15 +373,15 @@ slower and noisier; reach for it when tuning payloads or chasing coverage.</p>
 </thead>
 <tbody><tr>
 <td><code>Confirmed</code></td>
-<td>A vulnerable payload fired the sink and every benign control stayed clean.</td>
+<td>The verifier observed the expected behavior with a clean paired control or obtained independent callback evidence.</td>
 </tr>
 <tr>
 <td><code>PartiallyConfirmed</code></td>
-<td>The sink was reached but no oracle marker was observed. The exploit chain did not complete. Treat as a strong lead, not a proof.</td>
+<td>The harness reached the sink. The verifier did not observe the expected effect.</td>
 </tr>
 <tr>
 <td><code>NotConfirmed</code></td>
-<td>The harness ran but no payload fired. The path is likely infeasible or the corpus does not cover this shape. The original finding stays open until reviewed.</td>
+<td>The harness ran without observing the expected behavior. The finding stays open for review.</td>
 </tr>
 <tr>
 <td><code>Inconclusive</code></td>
@@ -404,23 +392,9 @@ slower and noisier; reach for it when tuning payloads or chasing coverage.</p>
 <td>Nyx did not attempt the finding. Carries a typed reason (language unsupported, entry kind unsupported, no payloads for cap, confidence below threshold, no sound oracle).</td>
 </tr>
 </tbody></table>
-<p>When a <code>Confirmed</code> sink sits behind a recognized input-validation or
-output-sanitization guard (Spring <code>@PreAuthorize</code>, Express <code>helmet</code>, Nest
-<code>@UseGuards</code>, Django <code>@permission_classes</code>), the verdict demotes to
-<code>ConfirmedWithKnownGuard</code> and the guard names land on
-<code>differential.known_guards</code>. Authentication-only filters do not trigger the
-demotion, since they do not mitigate injection.</p>
-<p><code>PartiallyConfirmed</code> is deliberate. It marks the cases where engine work can
-ratchet without the tool overstating what it proved.</p>
+<p>A recognized input validator or output sanitizer such as <code>ValidationPipe</code> or <code>helmet</code> can change the detailed outcome to <code>differential.verdict = ConfirmedWithKnownGuard</code>. The top-level status remains <code>Confirmed</code>. Matched names appear in <code>differential.known_guards</code>. Login and role checks alone do not establish input validation.</p>
 <h2 id="capability-coverage"><a class="docs-anchor" href="#capability-coverage" aria-label="Link to capability-coverage" data-pagefind-ignore>#</a>Capability coverage</h2>
-<p>Caps split into two groups. Data-style injection (SQL, command, path,
-SSRF, XSS) uses language-neutral payload bytes (<code>&#39; OR 1=1--</code>, <code>../../etc/passwd</code>,
-a callback URL), so the harness emitter for any language can carry them. The
-caps below have language-specific payloads (a Java gadget chain is not a
-Python pickle), so each language is curated on its own.</p>
-<p>A checkmark means a tuned per-language payload set ships for that cell. Cells
-without a checkmark in the data-style rows still run, falling back to the
-language-neutral payload union.</p>
+<p>A checkmark identifies a language-specific test set. “Union” means the verifier can use the shared inputs for that capability. A blank cell has no language-specific set. A result also depends on a supported entry point, a working toolchain, and an observable effect.</p>
 <table>
 <thead>
 <tr>
@@ -468,7 +442,7 @@ language-neutral payload union.</p>
 <td>union</td>
 <td>union</td>
 <td>union</td>
-<td>union</td>
+<td>✓</td>
 <td>union</td>
 <td>union</td>
 <td>union</td>
@@ -761,8 +735,7 @@ nyx scan --backend docker    <span class="hljs-comment"># require docker</span>
 nyx scan --backend process   <span class="hljs-comment"># run on the host with weaker isolation</span>
 nyx scan --unsafe-sandbox    <span class="hljs-comment"># alias for --backend process</span>
 nyx scan --harden strict     <span class="hljs-comment"># full process-backend lockdown</span></code></pre>
-<p>Docker is the preferred backend. It mounts only the entry file&#39;s directory and
-blocks outbound network by default. Nyx binds a loopback OOB listener at scan
+<p>The Docker backend mounts the harness work directory and any filesystem stubs prepared for the check. Its default network policy blocks outbound connections. Nyx binds a loopback OOB listener at scan
 start for callback-style payloads (SSRF, blind SSTI). When the bind succeeds,
 Docker switches to bridge networking with a host-gateway route so the harness
 can reach the listener; OOB payloads are skipped if the bind fails.</p>
@@ -819,20 +792,13 @@ directly:</p>
 <p>Use the Docker form when the bundle records a pinned image or when host
 toolchains differ from the original run.</p>
 <h2 id="configuration"><a class="docs-anchor" href="#configuration" aria-label="Link to configuration" data-pagefind-ignore>#</a>Configuration</h2>
-<pre><code class="hljs language-toml"><span class="hljs-section">[scanner]</span>
-<span class="hljs-attr">verify</span>                = <span class="hljs-literal">true</span>        <span class="hljs-comment"># run dynamic verification after static analysis</span>
-<span class="hljs-attr">verify_all_confidence</span> = <span class="hljs-literal">false</span>       <span class="hljs-comment"># include findings below Confidence::Medium</span>
-<span class="hljs-attr">verify_backend</span>        = <span class="hljs-string">&quot;auto&quot;</span>      <span class="hljs-comment"># auto | docker | process | firecracker</span>
-<span class="hljs-attr">harden_profile</span>        = <span class="hljs-string">&quot;standard&quot;</span>  <span class="hljs-comment"># standard | strict</span></code></pre>
-<p>Set <code>verify = false</code> to make scans static-only unless the command line
-overrides it. See <a href="configuration">Configuration</a> for the full table.</p>
+<p>In 0.9.0 the file loader keeps the built-in verification defaults. Use <code>--no-verify</code> for a static-only run, or select <strong>Skip dynamic verification</strong> when starting a scan in the browser. See the <a href="configuration#scanner">configuration reference</a>.</p>
 <h2 id="event-log"><a class="docs-anchor" href="#event-log" aria-label="Link to event-log" data-pagefind-ignore>#</a>Event log</h2>
-<p>Nyx writes verdict events to:</p>
-<pre><code class="hljs language-text">~/.cache/nyx/dynamic/events.jsonl</code></pre>
+<p>Verdict events are stored in the platform cache under <code>nyx/dynamic/events.jsonl</code>, usually <code>~/.cache/nyx/dynamic/events.jsonl</code> on Linux or <code>~/Library/Caches/nyx/dynamic/events.jsonl</code> on macOS.</p>
 <p>Each line is a JSON object with a versioned envelope:</p>
 <pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
   <span class="hljs-attr">&quot;schema_version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
-  <span class="hljs-attr">&quot;nyx_version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;0.8.0&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;nyx_version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;0.9.0&quot;</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">&quot;corpus_version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;15&quot;</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">&quot;kind&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;verdict&quot;</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">&quot;ts&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2026-06-01T18:42:09Z&quot;</span><span class="hljs-punctuation">,</span>
@@ -905,23 +871,21 @@ version your binary writes.</p>
 with the new binary. Programmatic readers should use
 <code>crate::dynamic::telemetry::read_events(path)</code>.</p>
 <h3 id="sampling"><a class="docs-anchor" href="#sampling" aria-label="Link to sampling" data-pagefind-ignore>#</a>Sampling</h3>
-<p><code>[telemetry]</code> in <code>nyx.toml</code> controls event retention:</p>
+<p>Configure event retention under <code>[telemetry]</code> in <code>nyx.local</code>.</p>
 <pre><code class="hljs language-toml"><span class="hljs-section">[telemetry]</span>
 <span class="hljs-attr">keep_all_confirmed</span>    = <span class="hljs-literal">true</span>
 <span class="hljs-attr">keep_all_inconclusive</span> = <span class="hljs-literal">true</span>
 <span class="hljs-attr">sample_rate_other</span>     = <span class="hljs-number">1.0</span></code></pre>
 <p><code>sample_rate_other</code> accepts <code>0.0</code> to <code>1.0</code> and applies to <code>NotConfirmed</code> and
 <code>Unsupported</code> verdicts. The decision is deterministic for a given <code>spec_hash</code>.
-Confirmed, Inconclusive, and rank-delta events are always kept by default.</p>
+By default, Nyx retains all verdicts. <code>keep_all_confirmed</code> covers both Confirmed and PartiallyConfirmed. Rank-delta events are independent of verdict sampling.</p>
 <p>Set <code>NYX_NO_TELEMETRY=1</code> to disable event writes.</p>
 <h2 id="feedback"><a class="docs-anchor" href="#feedback" aria-label="Link to feedback" data-pagefind-ignore>#</a>Feedback</h2>
 <p>To record a bad verdict:</p>
 <pre><code class="hljs language-bash">nyx verify-feedback &lt;finding_id&gt; --wrong <span class="hljs-string">&quot;reason&quot;</span></code></pre>
 <p>Feedback is written to the local event log. Nyx does not upload it.</p>
 <h2 id="determinism"><a class="docs-anchor" href="#determinism" aria-label="Link to determinism" data-pagefind-ignore>#</a>Determinism</h2>
-<p>Every random source is seeded from the spec hash, so two runs of the same spec
-produce identical payloads and identical verdicts. <code>scripts/check_no_unseeded_rand.sh</code>
-audits the tree for unseeded <code>rand</code> usage on every CI run.</p>
+<p>The verifier uses a generator seeded from the spec hash for repeatable choices. Observed results can also depend on the toolchain, sandbox, and runtime availability.</p>
 <h2 id="limitations"><a class="docs-anchor" href="#limitations" aria-label="Link to limitations" data-pagefind-ignore>#</a>Limitations</h2>
 <ul>
 <li>The harness drives the finding&#39;s enclosing entry function when one is
@@ -932,17 +896,12 @@ const-name check before <code>Marshal.load</code>) runs first and participates i
 verdict. The build-time choice is recorded on the verify trace as
 <code>entry_invocation</code> (<code>mode=entry_function</code> or <code>mode=direct_sink</code>). When no
 enclosing entry can be derived the harness falls back to driving the sink
-directly, and that fallback can over-confirm a guard it never executes. Read
-a <code>direct_sink</code> <code>Confirmed</code> as &quot;this sink is reachable and fires on attacker
-input,&quot; not &quot;this exact code path has no in-line mitigation.&quot; Framework-level
-guards (auth middleware, helmet) are also recognized and demote to
-<code>ConfirmedWithKnownGuard</code>.</li>
+directly. A <code>direct_sink</code> confirmation establishes behavior at the isolated sink. The original handler’s reachability and guards still need review.</li>
 <li>Per-language payload curation is uneven. Command and code injection ship for
 all ten languages; the classic data-style injection caps (SQL, path
 traversal, SSRF, XSS) ship a tuned set for Rust and fall back to a
 language-neutral payload union elsewhere; the framework-specific caps are
-curated for the languages where they occur. The matrix above is the precise
-state.</li>
+curated for the languages shown in the table. Java also has a language-specific path traversal set.</li>
 <li>A <code>NotConfirmed</code> verdict is not a clean bill. It means the harness did not
 fire, which can be an infeasible path or a corpus that does not cover the
 shape. Keep reviewing <code>NotConfirmed</code> findings.</li>

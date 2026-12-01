@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>AST patterns | Nyx docs</title>
     <meta name="description" content="AST patterns are tree-sitter queries that match dangerous structural shapes in source. No dataflow, no CFG. A match means the construct is present, not that..." />
-    <meta name="keywords" content="Nyx, Nyx scanner, SAST, static analysis, Rust security scanner, local-first SAST, Under the hood, AST patterns, CFG, java, Xss, API" />
+    <meta name="keywords" content="Nyx, Nyx scanner, SAST, static analysis, Rust security scanner, local-first SAST, Under the hood, AST patterns, CFG, taint, java, Xss" />
     <meta name="author" content="Eli Peter" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -135,7 +135,7 @@
       "downloadUrl": "https://crates.io/crates/nyx-scanner",
       "installUrl": "https://nyxsec.dev/docs/nyx/installation",
       "softwareHelp": "https://nyxsec.dev/docs/nyx/",
-      "releaseNotes": "https://nyxsec.dev/news/nyx-0-7-0",
+      "releaseNotes": "https://nyxsec.dev/docs/nyx/changelog",
       "license": "https://spdx.org/licenses/GPL-3.0-or-later.html",
       "description": "Documentation for Nyx Scanner, the open-source, local-first SAST scanner written in Rust. Quickstart, CLI reference, detectors, configuration, and language coverage.",
       "featureList": [
@@ -265,11 +265,11 @@
           <div class="docs-prose" data-pagefind-body>
 <h1 id="ast-patterns"><a class="docs-anchor" href="#ast-patterns" aria-label="Link to ast-patterns" data-pagefind-ignore>#</a>AST patterns</h1>
 <p>AST patterns are tree-sitter queries that match dangerous structural shapes in source. No dataflow, no CFG. A match means the construct is present, not that it is exploitable.</p>
-<p>Patterns run in every analysis mode. In <code>--mode ast</code> they&#39;re the only active detector.</p>
+<p>Patterns run in <code>full</code> and <code>ast</code> modes. Both modes also run standalone authorization checks. In full mode, taint evidence can suppress a redundant match.</p>
 <h2 id="rule-ids"><a class="docs-anchor" href="#rule-ids" aria-label="Link to rule-ids" data-pagefind-ignore>#</a>Rule IDs</h2>
 <pre><code class="hljs language-plain"><span class="hljs-tag">&lt;<span class="hljs-name">lang</span>&gt;</span>.<span class="hljs-tag">&lt;<span class="hljs-name">category</span>&gt;</span>.<span class="hljs-tag">&lt;<span class="hljs-name">name</span>&gt;</span></code></pre>
 <p>Examples: <code>js.code_exec.eval</code>, <code>py.deser.pickle_loads</code>, <code>c.memory.gets</code>, <code>java.sqli.execute_concat</code>.</p>
-<p>Full list: <a href="../rules">rules.md</a>.</p>
+<p>The separate EJS text scanner checks raw template output. The rule reference lists the EJS rule and the severity, tier, and confidence of each tree-sitter pattern. <a href="../rules#ast-patterns-by-language">Rule reference</a></p>
 <h2 id="tiers"><a class="docs-anchor" href="#tiers" aria-label="Link to tiers" data-pagefind-ignore>#</a>Tiers</h2>
 <table>
 <thead>
@@ -284,7 +284,7 @@
 </tr>
 <tr>
 <td><strong>B</strong></td>
-<td>Pattern includes a tree-sitter heuristic guard. Example: <code>java.sqli.execute_concat</code> only fires when <code>executeQuery</code> receives a <code>binary_expression</code> (string concatenation), not a literal or a parameterized statement</td>
+<td>Pattern includes a tree-sitter heuristic guard. For example, <code>java.sqli.execute_concat</code> checks for concatenation in a SQL-shaped execution call</td>
 </tr>
 </tbody></table>
 <h2 id="categories"><a class="docs-anchor" href="#categories" aria-label="Link to categories" data-pagefind-ignore>#</a>Categories</h2>
@@ -378,7 +378,7 @@
 <tr>
 <td><code>unsafe</code> block with sound justification</td>
 <td>Every <code>unsafe</code> matches <code>rs.quality.unsafe_block</code></td>
-<td>Filter <code>&gt;=MEDIUM</code> (it&#39;s Medium) or accept the noise</td>
+<td>Review the documented safety conditions or use a scoped suppression</td>
 </tr>
 <tr>
 <td><code>.unwrap()</code> in tests</td>
@@ -388,7 +388,7 @@
 <tr>
 <td><code>md5</code> for non-cryptographic checksums</td>
 <td>Pattern can&#39;t see intent in most languages</td>
-<td>PHP recognises non-crypto consuming context structurally (cache keys, ETag, dedup, <code>getCacheKey()</code> returns) and suppresses. Other languages: <code>--severity &quot;&gt;=MEDIUM&quot;</code> or per-line <code>nyx:ignore</code></td>
+<td>PHP recognizes several cache and deduplication contexts. Static-only builds also track recognized uses of weak hashes for ETags or memoization and weak randomness used for timer jitter</td>
 </tr>
 <tr>
 <td>SQL concat with trusted data (Tier B)</td>
@@ -407,31 +407,11 @@
 </tr>
 </tbody></table>
 <h2 id="confidence-levels"><a class="docs-anchor" href="#confidence-levels" aria-label="Link to confidence-levels" data-pagefind-ignore>#</a>Confidence levels</h2>
-<p>Every AST pattern carries an explicit confidence:</p>
-<table>
-<thead>
-<tr>
-<th>Confidence</th>
-<th>Use</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>High</td>
-<td>Inherently dangerous construct with no safe usage. <code>gets</code>, <code>pickle.loads</code>, <code>eval</code> with no guard</td>
-</tr>
-<tr>
-<td>Medium</td>
-<td>Likely issue, context may change the call. SQL concatenation (Tier B), <code>unsafe</code> blocks, <code>exec</code></td>
-</tr>
-<tr>
-<td>Low</td>
-<td>Heuristic. Often appears in safe code. Weak crypto for checksums, <code>unwrap</code> outside tests, <code>Math.random</code></td>
-</tr>
-</tbody></table>
+<p>Confidence measures how reliably the structural match identifies the construct. For example, <code>c.memory.gets</code> has High confidence, <code>java.sqli.execute_concat</code> has Medium confidence, and the bare-name Python pattern <code>py.crypto.md5_bare</code> has Low confidence. Assess input, reachability, and runtime context separately.</p>
 <p><code>--min-confidence medium</code> (or <code>output.min_confidence = &quot;medium&quot;</code>) drops Low-confidence matches.</p>
 <h2 id="tuning"><a class="docs-anchor" href="#tuning" aria-label="Link to tuning" data-pagefind-ignore>#</a>Tuning</h2>
 <pre><code class="hljs language-bash">nyx scan . --severity <span class="hljs-string">&quot;&gt;=MEDIUM&quot;</span>        <span class="hljs-comment"># drop Low-tier patterns</span>
-nyx scan . --severity HIGH              <span class="hljs-comment"># banned APIs and code-exec only</span>
+nyx scan . --severity HIGH              <span class="hljs-comment"># keep findings with High severity</span>
 nyx scan . --mode cfg                   <span class="hljs-comment"># drop AST patterns; keep taint + state + cfg</span></code></pre>
 <pre><code class="hljs language-toml"><span class="hljs-section">[scanner]</span>
 <span class="hljs-attr">excluded_directories</span> = [<span class="hljs-string">&quot;node_modules&quot;</span>, <span class="hljs-string">&quot;vendor&quot;</span>, <span class="hljs-string">&quot;generated&quot;</span>]</code></pre>

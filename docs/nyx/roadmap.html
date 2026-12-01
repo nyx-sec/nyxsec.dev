@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Roadmap | Nyx docs</title>
     <meta name="description" content="The current focus is straightforward. Run Nyx against real open-source repositories and real CVEs, then close the gap between what it finds and what it..." />
-    <meta name="keywords" content="Nyx, Nyx scanner, SAST, static analysis, Rust security scanner, local-first SAST, Project, Roadmap, SSA, go, taint" />
+    <meta name="keywords" content="Nyx, Nyx scanner, SAST, static analysis, Rust security scanner, local-first SAST, Project, Roadmap, SSA, taint" />
     <meta name="author" content="Eli Peter" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -135,7 +135,7 @@
       "downloadUrl": "https://crates.io/crates/nyx-scanner",
       "installUrl": "https://nyxsec.dev/docs/nyx/installation",
       "softwareHelp": "https://nyxsec.dev/docs/nyx/",
-      "releaseNotes": "https://nyxsec.dev/news/nyx-0-7-0",
+      "releaseNotes": "https://nyxsec.dev/docs/nyx/changelog",
       "license": "https://spdx.org/licenses/GPL-3.0-or-later.html",
       "description": "Documentation for Nyx Scanner, the open-source, local-first SAST scanner written in Rust. Quickstart, CLI reference, detectors, configuration, and language coverage.",
       "featureList": [
@@ -267,9 +267,8 @@
 <li><strong>Corpus discipline.</strong> Every fix lands with a fixture (positive or negative) and a corpus row. Rule-level F1 on <code>tests/benchmark/corpus/</code> is the scoreboard. CI floors only ratchet up.</li>
 </ul>
 <p>The scanner internals (SSA, cross-file summaries, abstract interpretation, symbolic execution, auth analysis) are in place. They get refined in service of the recall/precision work, not extended for their own sake.</p>
-<h2 id="later-dynamic-capability"><a class="docs-anchor" href="#later-dynamic-capability" aria-label="Link to later-dynamic-capability" data-pagefind-ignore>#</a>Later: dynamic capability</h2>
-<p>Static analysis confirms a flow exists. Dynamic execution confirms it fires. The plan is a local sandbox that picks up entry points Nyx already identifies, builds a harness, injects a payload, and watches for the crash or shell. Pairs naturally with fuzzing (libFuzzer, cargo-fuzz, go-fuzz, HTTP) where the static engine picks the targets.</p>
-<p>Not started. Lands after the static side is honest on real corpora.</p>
+<h2 id="runtime-verification"><a class="docs-anchor" href="#runtime-verification" aria-label="Link to runtime-verification" data-pagefind-ignore>#</a>Runtime verification</h2>
+<p>Nyx can already attach a runtime verdict to eligible static findings. The standard build includes verification, and <code>nyx scan --no-verify</code> runs a static-only scan. The <a href="https://nyxsec.dev/docs/nyx/dynamic">verification guide</a> describes coverage and how to interpret each verdict.</p>
 <h2 id="later-still-reasoning-layer"><a class="docs-anchor" href="#later-still-reasoning-layer" aria-label="Link to later-still-reasoning-layer" data-pagefind-ignore>#</a>Later still: reasoning layer</h2>
 <p>Embeddings for cross-codebase pattern similarity. LLM-assisted detection for logic bugs that resist taint modeling. Automated exploit refinement loops. All speculative until the foundation is solid.</p>
 

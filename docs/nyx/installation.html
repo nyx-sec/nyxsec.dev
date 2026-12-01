@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Installation | Nyx docs</title>
-    <meta name="description" content="For the happy path (cargo install nyx-scanner, release binary on PATH), see the README. This page covers platform-specific notes and upgrade paths." />
+    <meta name="description" content="Download a release archive for your platform, or install the published crate with Cargo. Run nyx --version to check which version you installed. This guide..." />
     <meta name="keywords" content="Nyx, Nyx scanner, SAST, static analysis, Rust security scanner, local-first SAST, Getting started, Installation, Rust" />
     <meta name="author" content="Eli Peter" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -32,7 +32,7 @@
     <meta property="og:site_name" content="Nyx" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content="Installation" />
-    <meta property="og:description" content="For the happy path (cargo install nyx-scanner, release binary on PATH), see the README. This page covers platform-specific notes and upgrade paths." />
+    <meta property="og:description" content="Download a release archive for your platform, or install the published crate with Cargo. Run nyx --version to check which version you installed. This guide..." />
     <meta property="og:url" content="https://nyxsec.dev/docs/nyx/installation" />
     <meta property="og:image" content="https://nyxsec.dev/og-image.png" />
     <meta property="og:image:type" content="image/png" />
@@ -41,7 +41,7 @@
     <meta property="og:image:alt" content="Nyx Scanner local-first security documentation" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Installation" />
-    <meta name="twitter:description" content="For the happy path (cargo install nyx-scanner, release binary on PATH), see the README. This page covers platform-specific notes and upgrade paths." />
+    <meta name="twitter:description" content="Download a release archive for your platform, or install the published crate with Cargo. Run nyx --version to check which version you installed. This guide..." />
     <meta name="twitter:image" content="https://nyxsec.dev/og-image.png" />
     <meta name="twitter:image:alt" content="Nyx Scanner local-first security documentation" />
     <meta name="theme-color" content="#F9F8F4" />
@@ -135,7 +135,7 @@
       "downloadUrl": "https://crates.io/crates/nyx-scanner",
       "installUrl": "https://nyxsec.dev/docs/nyx/installation",
       "softwareHelp": "https://nyxsec.dev/docs/nyx/",
-      "releaseNotes": "https://nyxsec.dev/news/nyx-0-7-0",
+      "releaseNotes": "https://nyxsec.dev/docs/nyx/changelog",
       "license": "https://spdx.org/licenses/GPL-3.0-or-later.html",
       "description": "Documentation for Nyx Scanner, the open-source, local-first SAST scanner written in Rust. Quickstart, CLI reference, detectors, configuration, and language coverage.",
       "featureList": [
@@ -167,7 +167,7 @@
       "headline": "Installation",
       "name": "Installation",
       "url": "https://nyxsec.dev/docs/nyx/installation",
-      "description": "For the happy path (cargo install nyx-scanner, release binary on PATH), see the README. This page covers platform-specific notes and upgrade paths.",
+      "description": "Download a release archive for your platform, or install the published crate with Cargo. Run nyx --version to check which version you installed. This guide...",
       "inLanguage": "en-US",
       "articleSection": "Getting started",
       "isPartOf": {
@@ -258,7 +258,9 @@
   </div>
           <div class="docs-prose" data-pagefind-body>
 <h1 id="installation"><a class="docs-anchor" href="#installation" aria-label="Link to installation" data-pagefind-ignore>#</a>Installation</h1>
-<p>For the happy path (<code>cargo install nyx-scanner</code>, release binary on PATH), see the README. This page covers platform-specific notes and upgrade paths.</p>
+<p>Download a <a href="https://github.com/nyx-sec/nyx/releases">release archive</a> for your platform, or install the published crate with Cargo. Run <code>nyx --version</code> to check which version you installed. This guide follows the 0.9.0 source tree, which requires Rust 1.89 or later.</p>
+<pre><code class="hljs language-bash">cargo install --locked nyx-scanner
+nyx --version</code></pre>
 <h2 id="supported-platforms"><a class="docs-anchor" href="#supported-platforms" aria-label="Link to supported-platforms" data-pagefind-ignore>#</a>Supported platforms</h2>
 <p>Release binaries are published for:</p>
 <table>
@@ -273,6 +275,10 @@
 <td><code>nyx-x86_64-unknown-linux-gnu.zip</code></td>
 </tr>
 <tr>
+<td>Linux ARM64</td>
+<td><code>nyx-aarch64-unknown-linux-gnu.zip</code></td>
+</tr>
+<tr>
 <td>macOS Intel</td>
 <td><code>nyx-x86_64-apple-darwin.zip</code></td>
 </tr>
@@ -285,26 +291,21 @@
 <td><code>nyx-x86_64-pc-windows-msvc.zip</code></td>
 </tr>
 </tbody></table>
-<p>Build from source works on any stable Rust 1.88+ target (edition 2024).</p>
+<p>On Linux and macOS the archive contains <code>target/&lt;target&gt;/release/nyx</code>. Extract it and put that executable on your <code>PATH</code>. The Windows archive contains <code>nyx.exe</code> at its root.</p>
 <h2 id="verify-the-download"><a class="docs-anchor" href="#verify-the-download" aria-label="Link to verify-the-download" data-pagefind-ignore>#</a>Verify the download</h2>
-<p>Each release attaches a <code>SHA256SUMS</code> file. When the maintainer signs the release, a detached <code>SHA256SUMS.asc</code> is published alongside it.</p>
-<pre><code class="hljs language-bash"><span class="hljs-comment"># Verify the checksum file&#x27;s signature (skip if .asc isn&#x27;t present)</span>
-gpg --verify SHA256SUMS.asc SHA256SUMS
-
-<span class="hljs-comment"># Then check your archive against it</span>
-<span class="hljs-built_in">sha256sum</span> -c SHA256SUMS --ignore-missing</code></pre>
-<p>If <code>sha256sum</code> is missing on macOS, <code>shasum -a 256 -c SHA256SUMS --ignore-missing</code> is equivalent.</p>
+<p>The release workflow publishes <code>SHA256SUMS</code>, Sigstore bundles, and GitHub build attestations. For example, verify the Linux x86_64 archive with GitHub CLI:</p>
+<pre><code class="hljs language-bash">gh attestation verify nyx-x86_64-unknown-linux-gnu.zip --repo nyx-sec/nyx</code></pre>
+<p>To check the download against <code>SHA256SUMS</code>, compare the line for your archive with the output of <code>sha256sum &lt;archive&gt;</code> on Linux, <code>shasum -a 256 &lt;archive&gt;</code> on macOS, or <code>Get-FileHash &lt;archive&gt; -Algorithm SHA256</code> in PowerShell.</p>
 <h2 id="windows"><a class="docs-anchor" href="#windows" aria-label="Link to windows" data-pagefind-ignore>#</a>Windows</h2>
 <pre><code class="hljs language-powershell"><span class="hljs-built_in">Expand-Archive</span> <span class="hljs-literal">-Path</span> nyx<span class="hljs-literal">-x86_64-pc-windows-msvc</span>.zip <span class="hljs-literal">-DestinationPath</span> .
-<span class="hljs-built_in">Move-Item</span> <span class="hljs-literal">-Path</span> .\nyx.exe <span class="hljs-literal">-Destination</span> <span class="hljs-string">&quot;C:\Program Files\Nyx\&quot;</span>
-<span class="hljs-comment"># Add C:\Program Files\Nyx to PATH in System Properties → Environment Variables</span>
-nyx <span class="hljs-literal">--version</span></code></pre>
+<span class="hljs-comment"># Run from the extracted directory, or add it to your user PATH.</span>
+.\nyx.exe <span class="hljs-literal">--version</span></code></pre>
 <h2 id="build-from-source"><a class="docs-anchor" href="#build-from-source" aria-label="Link to build-from-source" data-pagefind-ignore>#</a>Build from source</h2>
 <pre><code class="hljs language-bash">git <span class="hljs-built_in">clone</span> https://github.com/nyx-sec/nyx.git
 <span class="hljs-built_in">cd</span> nyx
-cargo build --release
+cargo build --locked --release --bin nyx
 <span class="hljs-comment"># Binary at target/release/nyx</span></code></pre>
-<p>The frontend is built and embedded into the binary during <code>cargo build</code>, so there&#39;s no separate step for <code>nyx serve</code>. Node is only required if you&#39;re working on the frontend itself; see <code>CONTRIBUTING.md</code>.</p>
+<p>Release binaries and the published crate include the browser UI. In a source checkout, Cargo embeds the assets in <code>src/server/assets/dist/</code>. If they are missing, the build attempts to generate them with npm and otherwise embeds a placeholder. See <a href="https://github.com/nyx-sec/nyx/blob/master/CONTRIBUTING.md">Contributing</a> for the frontend build.</p>
 <p>Optional features:</p>
 <table>
 <thead>
@@ -314,12 +315,16 @@ cargo build --release
 </tr>
 </thead>
 <tbody><tr>
+<td><code>--no-default-features</code></td>
+<td>Build the static-only CLI. Add <code>--features serve</code> to include the browser UI. This build uses the <code>nyx-static</code> local data directory for its index and target registry.</td>
+</tr>
+<tr>
 <td><code>--features smt</code></td>
-<td>Bundles Z3 for stronger path-constraint solving. MIT-licensed; distributors should include Z3&#39;s license in their attribution</td>
+<td>Builds vendored Z3 with CMake 3.26+ and a C++20 compiler for path-constraint solving. Distributors should include Z3&#39;s MIT license in their attribution.</td>
 </tr>
 <tr>
 <td><code>--features smt-system-z3</code></td>
-<td>Links against a system-installed Z3 instead of bundling</td>
+<td>Links against a system-installed Z3 4.13.3 or newer</td>
 </tr>
 </tbody></table>
 <h2 id="upgrading"><a class="docs-anchor" href="#upgrading" aria-label="Link to upgrading" data-pagefind-ignore>#</a>Upgrading</h2>
@@ -327,9 +332,7 @@ cargo build --release
 <pre><code class="hljs language-plain">engine <span class="hljs-keyword">version</span> changed (&lt;<span class="hljs-built_in">old</span>&gt; → &lt;<span class="hljs-built_in">new</span>&gt;), rebuilding <span class="hljs-keyword">index</span></code></pre>
 <p>No flag needed. If you see this on <em>every</em> scan, the metadata row isn&#39;t being persisted; file an issue.</p>
 <h2 id="corrupt-database-recovery"><a class="docs-anchor" href="#corrupt-database-recovery" aria-label="Link to corrupt-database-recovery" data-pagefind-ignore>#</a>Corrupt database recovery</h2>
-<p>If the SQLite file itself is damaged (killed scan, full disk), delete it and let the next scan rebuild from scratch:</p>
-<pre><code class="hljs language-bash"><span class="hljs-built_in">rm</span> <span class="hljs-string">&quot;<span class="hljs-subst">$(nyx config path)</span>&quot;</span>/&lt;project&gt;.sqlite*</code></pre>
-<p>Only the named project&#39;s rows are affected.</p>
+<p>Run <code>nyx index status .</code> from the affected project to locate its SQLite database. Stop Nyx processes using it and back it up if you need its saved scan history. From the same project directory, <code>nyx clean</code> removes its database and the next indexed scan recreates it.</p>
 
           </div>
           <nav class="docs-prevnext" aria-label="Page navigation"><a class="docs-prevnext__link docs-prevnext__link--prev" href="quickstart">

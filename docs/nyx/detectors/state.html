@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>State model analysis | Nyx docs</title>
     <meta name="description" content="Tracks resource lifecycle and authentication state through a function: use-after-close, double-close, leaks, and unauthenticated access to privileged..." />
-    <meta name="keywords" content="Nyx, Nyx scanner, SAST, static analysis, Rust security scanner, local-first SAST, Under the hood, State model analysis, taint, Rust, Go, Python" />
+    <meta name="keywords" content="Nyx, Nyx scanner, SAST, static analysis, Rust security scanner, local-first SAST, Under the hood, State model analysis, cfg, taint, API, Rust" />
     <meta name="author" content="Eli Peter" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -135,7 +135,7 @@
       "downloadUrl": "https://crates.io/crates/nyx-scanner",
       "installUrl": "https://nyxsec.dev/docs/nyx/installation",
       "softwareHelp": "https://nyxsec.dev/docs/nyx/",
-      "releaseNotes": "https://nyxsec.dev/news/nyx-0-7-0",
+      "releaseNotes": "https://nyxsec.dev/docs/nyx/changelog",
       "license": "https://spdx.org/licenses/GPL-3.0-or-later.html",
       "description": "Documentation for Nyx Scanner, the open-source, local-first SAST scanner written in Rust. Quickstart, CLI reference, detectors, configuration, and language coverage.",
       "featureList": [
@@ -265,7 +265,7 @@
           <div class="docs-prose" data-pagefind-body>
 <h1 id="state-model-analysis"><a class="docs-anchor" href="#state-model-analysis" aria-label="Link to state-model-analysis" data-pagefind-ignore>#</a>State model analysis</h1>
 <p>Tracks resource lifecycle and authentication state through a function: use-after-close, double-close, leaks, and unauthenticated access to privileged operations.</p>
-<p>State analysis is on by default. Disable with <code>scanner.enable_state_analysis = false</code>. It runs in <code>--mode full</code> and <code>--mode taint</code>; AST-only mode skips it.</p>
+<p>State analysis is on by default. It runs in <code>full</code>, <code>cfg</code>, and <code>taint</code> modes. Disable it with <code>--no-state</code> or <code>scanner.enable_state_analysis = false</code>.</p>
 <h2 id="rule-ids"><a class="docs-anchor" href="#rule-ids" aria-label="Link to rule-ids" data-pagefind-ignore>#</a>Rule IDs</h2>
 <table>
 <thead>
@@ -300,11 +300,11 @@
 <pre><code class="hljs language-c">FILE *f = fopen(<span class="hljs-string">&quot;data.txt&quot;</span>, <span class="hljs-string">&quot;r&quot;</span>);
 fclose(f);
 fread(buf, <span class="hljs-number">1</span>, <span class="hljs-number">100</span>, f);  <span class="hljs-comment">// state-use-after-close</span></code></pre>
-<p><code>state-double-close</code>: a resource closed twice. Crashes or undefined behaviour on most runtimes.</p>
+<p><code>state-double-close</code>: the same tracked resource is closed twice. The runtime effect depends on the resource and API.</p>
 <p><code>state-resource-leak</code>: opened but never closed on any path through the function. Definite leak.</p>
 <p><code>state-resource-leak-possible</code>: closed on some paths but not others. Lower confidence, often an early-return error path.</p>
 <p><code>state-unauthed-access</code>: a function recognised as a web handler reaches a privileged sink without an auth call on the path.</p>
-<p>A function counts as a web handler if its name starts with <code>handle_</code>, <code>route_</code>, or <code>api_</code> (sufficient on its own), or starts with <code>serve_</code>/<code>process_</code> and the file uses web-shaped parameter names (<code>request</code>, <code>req</code>, <code>ctx</code>, <code>res</code>, <code>response</code>, <code>w</code>, <code>writer</code>, language-dependent). <code>main</code> is excluded.</p>
+<p>The state detector recognizes <code>handle_*</code> and <code>route_*</code> by name. For <code>api_*</code>, <code>serve_*</code>, <code>process_*</code>, and the exact name <code>handler</code>, it also checks that this function has a web-shaped parameter such as <code>request</code> or <code>req</code>. It excludes <code>main</code>.</p>
 <h2 id="managed-resource-suppression"><a class="docs-anchor" href="#managed-resource-suppression" aria-label="Link to managed-resource-suppression" data-pagefind-ignore>#</a>Managed-resource suppression</h2>
 <p>Several language-specific cleanup patterns suppress leak findings:</p>
 <table>
@@ -341,40 +341,9 @@ fread(buf, <span class="hljs-number">1</span>, <span class="hljs-number">100</sp
 <td>TWR-bound resources suppressed</td>
 </tr>
 </tbody></table>
-<h2 id="what-it-cant-detect"><a class="docs-anchor" href="#what-it-cant-detect" aria-label="Link to what-it-cant-detect" data-pagefind-ignore>#</a>What it can&#39;t detect</h2>
-<ul>
-<li>Resource ownership that crosses functions. Open in one function, close in another, and the leak is reported in the opener. This is the most common FP source for leak detection.</li>
-<li>Factory / builder functions that return a resource for the caller to manage.</li>
-<li>Variable shadowing across scopes. Same name in inner and outer scope shares one symbol, so an inner close masks an outer leak.</li>
-<li>Resources stored in collections. Handles in arrays / maps / channels and cleaned up via iteration are not tracked.</li>
-<li>Dynamic dispatch. A close called via trait object or interface may not be recognised.</li>
-<li>Type-state authentication. <code>AuthenticatedRequest&lt;T&gt;</code> and similar Rust patterns are not recognised as auth.</li>
-</ul>
-<h2 id="common-false-positives"><a class="docs-anchor" href="#common-false-positives" aria-label="Link to common-false-positives" data-pagefind-ignore>#</a>Common false positives</h2>
-<table>
-<thead>
-<tr>
-<th>Scenario</th>
-<th>Why</th>
-<th>Mitigation</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Factory returns a resource</td>
-<td>Caller owns it</td>
-<td>Known limitation</td>
-</tr>
-<tr>
-<td>Framework-managed handles</td>
-<td>Connection pool, request scope</td>
-<td>Exclude framework code or downgrade</td>
-</tr>
-<tr>
-<td>Variable name shadowing</td>
-<td>Same name reused</td>
-<td>Known limitation</td>
-</tr>
-</tbody></table>
+<h2 id="ownership-and-limits"><a class="docs-anchor" href="#ownership-and-limits" aria-label="Link to ownership-and-limits" data-pagefind-ignore>#</a>Ownership and limits</h2>
+<p>Returning a handle or passing it to a recognized owning wrapper, field, or collection can transfer the local release obligation. Nyx also recognizes same-file close wrappers and some cleanup callbacks. A transfer can hide a leak if the receiving collection is discarded without closing its members.</p>
+<p>Indirect calls, unmodeled framework-managed resources, and shadowed names can interrupt lifecycle tracking. Review where the handle is transferred and which object ultimately closes it. The state auth check recognizes selected calls and decorators. Framework-specific route and ownership checks have their own rules. <a href="../auth">Authorization analysis</a></p>
 <h2 id="per-language-detection"><a class="docs-anchor" href="#per-language-detection" aria-label="Link to per-language-detection" data-pagefind-ignore>#</a>Per-language detection</h2>
 <table>
 <thead>

@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Rule reference | Nyx docs</title>
-    <meta name="description" content="Every finding Nyx emits has a rule ID. This page enumerates the IDs that ship with the scanner, grouped by family." />
+    <meta name="description" content="Use rule IDs to identify findings in scan output and target suppressions. The AST tables below are generated from the built-in pattern registries. The rules..." />
     <meta name="keywords" content="Nyx, Nyx scanner, SAST, static analysis, Rust security scanner, local-first SAST, Coverage, Rule reference, taint, Taint, cfg, CFG" />
     <meta name="author" content="Eli Peter" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -32,7 +32,7 @@
     <meta property="og:site_name" content="Nyx" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content="Rule reference" />
-    <meta property="og:description" content="Every finding Nyx emits has a rule ID. This page enumerates the IDs that ship with the scanner, grouped by family." />
+    <meta property="og:description" content="Use rule IDs to identify findings in scan output and target suppressions. The AST tables below are generated from the built-in pattern registries. The rules..." />
     <meta property="og:url" content="https://nyxsec.dev/docs/nyx/rules" />
     <meta property="og:image" content="https://nyxsec.dev/og-image.png" />
     <meta property="og:image:type" content="image/png" />
@@ -41,7 +41,7 @@
     <meta property="og:image:alt" content="Nyx Scanner local-first security documentation" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Rule reference" />
-    <meta name="twitter:description" content="Every finding Nyx emits has a rule ID. This page enumerates the IDs that ship with the scanner, grouped by family." />
+    <meta name="twitter:description" content="Use rule IDs to identify findings in scan output and target suppressions. The AST tables below are generated from the built-in pattern registries. The rules..." />
     <meta name="twitter:image" content="https://nyxsec.dev/og-image.png" />
     <meta name="twitter:image:alt" content="Nyx Scanner local-first security documentation" />
     <meta name="theme-color" content="#F9F8F4" />
@@ -135,7 +135,7 @@
       "downloadUrl": "https://crates.io/crates/nyx-scanner",
       "installUrl": "https://nyxsec.dev/docs/nyx/installation",
       "softwareHelp": "https://nyxsec.dev/docs/nyx/",
-      "releaseNotes": "https://nyxsec.dev/news/nyx-0-7-0",
+      "releaseNotes": "https://nyxsec.dev/docs/nyx/changelog",
       "license": "https://spdx.org/licenses/GPL-3.0-or-later.html",
       "description": "Documentation for Nyx Scanner, the open-source, local-first SAST scanner written in Rust. Quickstart, CLI reference, detectors, configuration, and language coverage.",
       "featureList": [
@@ -167,7 +167,7 @@
       "headline": "Rule reference",
       "name": "Rule reference",
       "url": "https://nyxsec.dev/docs/nyx/rules",
-      "description": "Every finding Nyx emits has a rule ID. This page enumerates the IDs that ship with the scanner, grouped by family.",
+      "description": "Use rule IDs to identify findings in scan output and target suppressions. The AST tables below are generated from the built-in pattern registries. The rules...",
       "inLanguage": "en-US",
       "articleSection": "Coverage",
       "isPartOf": {
@@ -258,12 +258,9 @@
   </div>
           <div class="docs-prose" data-pagefind-body>
 <h1 id="rule-reference"><a class="docs-anchor" href="#rule-reference" aria-label="Link to rule-reference" data-pagefind-ignore>#</a>Rule reference</h1>
-<p>Every finding Nyx emits has a rule ID. This page enumerates the IDs that ship with the scanner, grouped by family.</p>
-<blockquote>
-<p>This page is written by hand and drifts against the code. Authoritative sources: <a href="https://github.com/nyx-sec/nyx/tree/master/src/patterns"><code>src/patterns/&lt;lang&gt;.rs</code></a> for AST patterns, <a href="https://github.com/nyx-sec/nyx/tree/master/src/labels"><code>src/labels/&lt;lang&gt;.rs</code></a> for taint matchers, and <a href="https://github.com/nyx-sec/nyx/blob/master/src/auth_analysis/config.rs"><code>src/auth_analysis/config.rs</code></a> for auth rules. If a rule fires that isn&#39;t listed here, the source file is right and this page is wrong.</p>
-</blockquote>
-<p>If you&#39;d rather browse rules interactively, <a href="serve"><code>nyx serve</code></a> ships a Rules page that lists every loaded matcher with its language, kind, and capability:</p>
-<p align="center"><img src="assets/screenshots/docs/serve-rules.png" alt="Nyx Rules page: filterable list of 218 rules with language, kind (SOURCE/SANITIZER/SINK), capability, and finding count columns" width="900"/></p><h2 id="id-format"><a class="docs-anchor" href="#id-format" aria-label="Link to id-format" data-pagefind-ignore>#</a>ID format</h2>
+<p>Use rule IDs to identify findings in scan output and target suppressions. The AST tables below are generated from the built-in pattern registries. The rules catalog also exposes configured source, sanitizer, and sink matchers.</p>
+<p>Browse loaded matchers by language, kind, and capability on the Rules page. <a href="serve">Browser UI</a></p>
+<p align="center"><img src="assets/screenshots/docs/serve-rules.png" alt="The rule catalog shows Path Traversal / Arbitrary File Access selected, with its rule ID and capability." width="900"/></p><h2 id="id-format"><a class="docs-anchor" href="#id-format" aria-label="Link to id-format" data-pagefind-ignore>#</a>ID format</h2>
 <table>
 <thead>
 <tr>
@@ -301,7 +298,7 @@
 <p>Language prefixes: <code>rs</code>, <code>c</code>, <code>cpp</code>, <code>go</code>, <code>java</code>, <code>js</code>, <code>ts</code>, <code>py</code>, <code>php</code>, <code>rb</code>.</p>
 <h2 id="cross-language-rules"><a class="docs-anchor" href="#cross-language-rules" aria-label="Link to cross-language-rules" data-pagefind-ignore>#</a>Cross-language rules</h2>
 <h3 id="taint"><a class="docs-anchor" href="#taint" aria-label="Link to taint" data-pagefind-ignore>#</a>Taint</h3>
-<p>The taint family is split into cap-specific rule classes. The <code>taint-unsanitised-flow</code> id is the catch-all for the legacy caps that have not migrated to a dedicated rule id yet (<code>sql_query</code>, <code>ssrf</code>, <code>code_exec</code>, <code>file_io</code>, <code>fmt_string</code>, <code>deserialize</code>, <code>crypto</code>). The seven new vulnerability classes plus auth and data-exfil emerge under their own rule id. The parenthetical identifies the source location.</p>
+<p>Nyx emits a dedicated ID for the capability classes listed below. Other taint flows use <code>taint-unsanitised-flow</code>, including shell, HTML, SQL, and file operations. Taint IDs starting with <code>taint-</code> include a source line and column in scan output.</p>
 <table>
 <thead>
 <tr>
@@ -312,7 +309,7 @@
 </thead>
 <tbody><tr>
 <td><code>taint-unsanitised-flow (source L:C)</code></td>
-<td><code>sql_query</code> / <code>ssrf</code> / <code>code_exec</code> / <code>file_io</code> / <code>fmt_string</code> / <code>deserialize</code> / <code>crypto</code></td>
+<td>Other capabilities, including <code>shell_escape</code>, <code>html_escape</code>, <code>sql_query</code>, and <code>ssrf</code></td>
 <td>Varies</td>
 </tr>
 <tr>
@@ -384,7 +381,11 @@
 </tr>
 <tr>
 <td><code>cfg-unreachable-sanitizer</code></td>
-<td>Low</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td><code>cfg-unreachable-guard</code></td>
+<td>Medium</td>
 </tr>
 <tr>
 <td><code>cfg-unreachable-source</code></td>
@@ -392,7 +393,7 @@
 </tr>
 <tr>
 <td><code>cfg-error-fallthrough</code></td>
-<td>High/Medium</td>
+<td>Medium</td>
 </tr>
 <tr>
 <td><code>cfg-resource-leak</code></td>
@@ -432,27 +433,41 @@
 <td>High</td>
 </tr>
 </tbody></table>
-<h3 id="auth-analysis-rust-only-today"><a class="docs-anchor" href="#auth-analysis-rust-only-today" aria-label="Link to auth-analysis-rust-only-today" data-pagefind-ignore>#</a>Auth analysis (Rust only, today)</h3>
+<h3 id="auth-analysis"><a class="docs-anchor" href="#auth-analysis" aria-label="Link to auth-analysis" data-pagefind-ignore>#</a>Auth analysis</h3>
+<p>Standalone authorization IDs use <code>rs.auth</code>, <code>py.auth</code>, <code>go.auth</code>, <code>rb.auth</code>, <code>java.auth</code>, or <code>js.auth</code>. JavaScript and TypeScript share <code>js.auth</code>. Each ID combines the prefix with a suffix from the table. For example, <code>py.auth.missing_ownership_check</code> marks a Python operation on a scoped identifier.</p>
 <table>
 <thead>
 <tr>
-<th>Rule ID</th>
-<th>Severity</th>
+<th>Rule suffix</th>
+<th>Base severity</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><code>rs.auth.missing_ownership_check</code></td>
+<td><code>admin_route_missing_admin_check</code></td>
 <td>High</td>
 </tr>
 <tr>
-<td><code>rs.auth.missing_ownership_check.taint</code></td>
-<td>High (gated by <code>scanner.enable_auth_as_taint</code>)</td>
+<td><code>missing_ownership_check</code></td>
+<td>High</td>
+</tr>
+<tr>
+<td><code>partial_batch_authorization</code></td>
+<td>High</td>
+</tr>
+<tr>
+<td><code>stale_authorization</code></td>
+<td>Medium</td>
+</tr>
+<tr>
+<td><code>token_override_without_validation</code></td>
+<td>High</td>
 </tr>
 </tbody></table>
-<p>See <a href="auth">auth.md</a> for scope, the five sink-classes, and tuning.</p>
+<p>These structural findings have Low confidence. The separate Rust rule <code>rs.auth.missing_ownership_check.taint</code> requires <code>scanner.enable_auth_as_taint = true</code>. <a href="auth">Auth analysis</a></p>
 <h2 id="ast-patterns-by-language"><a class="docs-anchor" href="#ast-patterns-by-language" aria-label="Link to ast-patterns-by-language" data-pagefind-ignore>#</a>AST patterns by language</h2>
 <p>Each language ships a tree-sitter pattern registry. Structural match on the pattern, no dataflow. Some patterns also have a Tier B heuristic guard (e.g. SQL execute must receive a concatenation, not a literal) noted in the registry.</p>
 <p>The tables below are generated from <code>src/patterns/&lt;lang&gt;.rs</code> by <a href="https://github.com/nyx-sec/nyx/tree/master/tools/docgen"><code>tools/docgen</code></a>. Run <code>cargo run --features docgen --bin nyx-docgen</code> after changing the registry to refresh them.</p>
+<p>In static-only builds, <code>--all</code> includes the Quality advisories <code>rs.memory.narrow_cast</code> and <code>java.reflection.method_invoke</code>.</p>
 <!-- BEGIN AUTOGEN rules-by-language --><h3 id="c-8-patterns"><a class="docs-anchor" href="#c-8-patterns" aria-label="Link to c-8-patterns" data-pagefind-ignore>#</a>C: 8 patterns</h3>
 <table>
 <thead>
@@ -1355,10 +1370,12 @@
 <td>Medium</td>
 </tr>
 </tbody></table>
-<!-- END AUTOGEN rules-by-language --><h2 id="capability-list-for-custom-rules"><a class="docs-anchor" href="#capability-list-for-custom-rules" aria-label="Link to capability-list-for-custom-rules" data-pagefind-ignore>#</a>Capability list for custom rules</h2>
-<p><code>nyx config add-rule --cap &lt;name&gt;</code> and <code>[analysis.languages.*.rules]</code> in config accept:</p>
+<!-- END AUTOGEN rules-by-language --><h3 id="ejs-templates"><a class="docs-anchor" href="#ejs-templates" aria-label="Link to ejs-templates" data-pagefind-ignore>#</a>EJS templates</h3>
+<p>The separate text-based rule <code>js.xss.ejs_unescaped</code> reports raw EJS output at Medium severity and confidence. It skips template comments, partial includes, and recognized layout placeholders. <a href="https://github.com/nyx-sec/nyx/blob/master/src/patterns/ejs.rs">EJS rule</a></p>
+<h2 id="capability-list-for-custom-rules"><a class="docs-anchor" href="#capability-list-for-custom-rules" aria-label="Link to capability-list-for-custom-rules" data-pagefind-ignore>#</a>Capability list for custom rules</h2>
+<p><code>nyx config add-rule --cap &lt;name&gt;</code> and <code>[[analysis.languages.&lt;language&gt;.rules]]</code> in config accept:</p>
 <p><code>env_var</code>, <code>html_escape</code>, <code>shell_escape</code>, <code>url_encode</code>, <code>json_parse</code>, <code>file_io</code>, <code>fmt_string</code>, <code>sql_query</code>, <code>deserialize</code>, <code>ssrf</code>, <code>code_exec</code>, <code>crypto</code>, <code>unauthorized_id</code>, <code>data_exfil</code>, <code>ldap_injection</code>, <code>xpath_injection</code>, <code>header_injection</code>, <code>open_redirect</code>, <code>ssti</code>, <code>xxe</code>, <code>prototype_pollution</code>, <code>all</code></p>
-<p>Aliases: <code>data_exfiltration</code> for <code>data_exfil</code>, <code>ldapi</code> for <code>ldap_injection</code>, <code>xpathi</code> for <code>xpath_injection</code>, <code>crlf</code> and <code>response_splitting</code> for <code>header_injection</code>, <code>redirect</code> for <code>open_redirect</code>, <code>template_injection</code> for <code>ssti</code>, <code>proto_pollution</code> for <code>prototype_pollution</code>.</p>
+<p>The CLI also accepts <code>data_exfiltration</code> for <code>data_exfil</code>, <code>ldapi</code> for <code>ldap_injection</code>, <code>xpathi</code> for <code>xpath_injection</code>, <code>crlf</code> and <code>response_splitting</code> for <code>header_injection</code>, <code>redirect</code> for <code>open_redirect</code>, <code>template_injection</code> for <code>ssti</code>, <code>proto_pollution</code> for <code>prototype_pollution</code>.</p>
 <p>Source for both the enum and the <code>to_cap</code> mapping: <a href="https://github.com/nyx-sec/nyx/blob/master/src/labels/mod.rs"><code>src/labels/mod.rs</code></a> (<code>Cap</code> and <code>CAP_RULE_REGISTRY</code>) and <a href="https://github.com/nyx-sec/nyx/blob/master/src/utils/config.rs"><code>src/utils/config.rs</code></a> (<code>CapName</code>).</p>
 
           </div>

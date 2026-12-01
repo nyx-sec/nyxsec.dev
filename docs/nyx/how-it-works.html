@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>How Nyx works | Nyx docs</title>
     <meta name="description" content="If you're going to act on a finding, it helps to know how the scanner got there. Source paths link to where the exact behaviour lives in the code." />
-    <meta name="keywords" content="Nyx, Nyx scanner, SAST, static analysis, Rust security scanner, local-first SAST, Under the hood, How Nyx works, CFG, SSA, Taint, taint" />
+    <meta name="keywords" content="Nyx, Nyx scanner, SAST, static analysis, Rust security scanner, local-first SAST, Under the hood, How Nyx works, CFG, taint, SSA, Taint" />
     <meta name="author" content="Eli Peter" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -135,7 +135,7 @@
       "downloadUrl": "https://crates.io/crates/nyx-scanner",
       "installUrl": "https://nyxsec.dev/docs/nyx/installation",
       "softwareHelp": "https://nyxsec.dev/docs/nyx/",
-      "releaseNotes": "https://nyxsec.dev/news/nyx-0-7-0",
+      "releaseNotes": "https://nyxsec.dev/docs/nyx/changelog",
       "license": "https://spdx.org/licenses/GPL-3.0-or-later.html",
       "description": "Documentation for Nyx Scanner, the open-source, local-first SAST scanner written in Rust. Quickstart, CLI reference, detectors, configuration, and language coverage.",
       "featureList": [
@@ -260,7 +260,7 @@
 <h1 id="how-nyx-works"><a class="docs-anchor" href="#how-nyx-works" aria-label="Link to how-nyx-works" data-pagefind-ignore>#</a>How Nyx works</h1>
 <p>If you&#39;re going to act on a finding, it helps to know how the scanner got there. Source paths link to where the exact behaviour lives in the code.</p>
 <h2 id="the-pipeline"><a class="docs-anchor" href="#the-pipeline" aria-label="Link to the-pipeline" data-pagefind-ignore>#</a>The pipeline</h2>
-<p>A scan runs in two passes over the file tree, with an optional SQLite index that lets the second scan skip files whose content hash hasn&#39;t changed.</p>
+<p>Full, CFG, and taint scans use two passes. With the default index, later scans can reuse results for files whose contents and cross-file dependencies still match. AST mode runs a single pass without cross-file taint analysis.</p>
 <pre><code class="language-mermaid">flowchart TD
     Walk[&quot;Walk file tree&quot;] --&gt; Pass1[&quot;Pass 1 per file&lt;br/&gt;tree-sitter parse, CFG, SSA&quot;]
     Pass1 --&gt; Summaries[&quot;Per-function summaries&lt;br/&gt;sources, sinks, sanitizers, returns, points-to&quot;]
@@ -273,17 +273,19 @@
     Taint --&gt; Findings[&quot;Findings with evidence&lt;br/&gt;source, path, sink, engine notes&quot;]
     Calls --&gt; Findings
     Findings --&gt; Rank[&quot;Rank and dedupe&lt;br/&gt;severity, confidence, score&quot;]
-    Rank --&gt; Verify[&quot;Dynamic verification&lt;br/&gt;sandboxed harnesses, verdicts&quot;]
+    Rank --&gt; Verify[&quot;Optional dynamic verification&lt;br/&gt;eligible findings&quot;]
+    Rank --&gt; Emit
     Verify --&gt; Emit[&quot;Emit&lt;br/&gt;console, JSON, SARIF, UI&quot;]</code></pre>
-<p>Pass 1 runs per file. Tree-sitter parses it, then Nyx builds an intra-procedural control-flow graph, lowers it to SSA, and extracts a per-function summary of what the function does at its boundary: which arguments flow to sinks, which sources it reads, which sinks it calls, what taint it strips, what it returns. Summaries persist to SQLite (<a href="https://github.com/nyx-sec/nyx/tree/master/src/summary/"><code>src/summary/</code></a>, <a href="https://github.com/nyx-sec/nyx/blob/master/src/database.rs"><code>src/database.rs</code></a>).</p>
-<p>The merge step unions all per-file summaries into a global map keyed by qualified function name.</p>
+<p>Pass 1 runs per file. Tree-sitter parses it, then Nyx builds an intra-procedural control-flow graph, lowers it to SSA, and extracts a per-function summary of what the function does at its boundary: which arguments flow to sinks, which sources it reads, which sinks it calls, what taint it strips, what it returns. With indexing enabled, summaries persist to SQLite (<a href="https://github.com/nyx-sec/nyx/tree/master/src/summary/"><code>src/summary/</code></a>, <a href="https://github.com/nyx-sec/nyx/blob/master/src/database.rs"><code>src/database.rs</code></a>).</p>
+<p>The merge step combines per-file summaries into a global lookup. In pass 2, Nyx processes callees before their callers and can analyze independent files in parallel.</p>
 <p>Pass 2 reanalyses each file with the global summaries available. The taint engine runs a forward dataflow worklist over the SSA. At a call it consults summaries to decide whether the call propagates taint, sanitizes it, or terminates the flow. A finding is produced when tainted data reaches a sink whose required capability is still set on the value.</p>
-<p>Two extra layers tune precision around calls. Context-sensitive inlining (k=1) re-runs intra-file callees with the actual argument taint at the call site, so a helper called once with tainted input and once with sanitized input gets the right result for each call. The SCC fixed-point handles mutual recursion: when a group of functions forms a strongly-connected component in the call graph, the engine iterates summaries to a joint fixed-point (capped at 64 iterations). SCCs that span files are also handled.</p>
-<p>When a method call has a receiver typed as a super-class, trait, or interface, hierarchy fan-out widens the resolved callee set to every concrete implementer the engine has seen. A class diagram extracted in pass 1 (Java extends/implements, Rust impl-for, TS/JS extends, Python bases, Ruby includes, PHP extends/implements, C++ inheritance) feeds the index the call resolver consults during pass 2. Fan-out is capped at 8 implementers per call site; over-fanning is a precision tax, not a soundness issue.</p>
+<p>With the index on, each pass-2 analysis also records which summaries it looked up and what it found (<a href="https://github.com/nyx-sec/nyx/blob/master/src/summary/deps.rs"><code>src/summary/deps.rs</code></a>). On the next scan a file is analysed again only when its bytes changed or one of those lookups now gives a different answer; otherwise its findings and summary updates are replayed from the index in the same call-graph order. Lookups that found nothing are recorded too, so adding a function in one file re-opens the callers that could not resolve it before. A call is recorded by what it resolved to rather than by every function sharing its name, so a new <code>Close</code> method in one package only re-opens the calls that now resolve to it. A callee body inlined from another file is compared with its positions taken relative to the function, so an edit that only moves the function down its file keeps its callers&#39; results, unless a finding of theirs points inside it. A group of mutually recursive files is cached as one unit. Cross-file callee bodies are stored with their fingerprints and stay encoded in memory until an analysed file reads one, so a rescan that replays every file never decodes them.</p>
+<p>Two extra layers tune precision around calls. Context-sensitive inlining (k=1) re-runs available callee bodies, including uniquely resolved cross-file callees, with the actual argument taint at the call site, so a helper called once with tainted input and once with sanitized input gets the right result for each call. The SCC fixed-point handles mutual recursion: when a group of functions forms a strongly-connected component in the call graph, the engine iterates summaries to a joint fixed-point (capped at 64 iterations). SCCs that span files are also handled.</p>
+<p>When a method call has a receiver typed as a super-class, trait, or interface, hierarchy fan-out widens the resolved callee set to known implementations. A class diagram extracted in pass 1 (Java extends/implements, Rust impl-for, TS/JS extends, Python bases, Ruby includes, PHP extends/implements, C++ inheritance) feeds the index the call resolver consults during pass 2. Nyx keeps up to eight implementers at a call site. A flow through an omitted implementation can be missed.</p>
 <p>A separate field-sensitive points-to pass tracks abstract locations down to the field level, so <code>c.mu.Lock()</code> is a lock on <code>Field(c, mu)</code> rather than on <code>c</code> as a whole. That distinction lets the resource-lifecycle and taint passes tell <code>obj.field = tainted; sink(obj.other_field)</code> apart from the conservative whole-variable approximation. Subscript reads and writes (<code>arr[i]</code>, <code>map[k] = v</code>) lower to synthetic <code>__index_get__</code> / <code>__index_set__</code> calls so the same container model handles them. Set <code>NYX_POINTER_ANALYSIS=0</code> to fall back to the pre-pointer-pass behaviour for baseline comparison.</p>
-<p>Dynamic verification comes last. After ranking and dedupe, default builds verify Medium and High confidence findings unless <code>--no-verify</code> or <code>scanner.verify = false</code> is set. The verifier derives a small harness from the finding, runs it in a sandbox against curated payloads, and stores the result on <code>evidence.dynamic_verdict</code>. <code>Confirmed</code> means a vulnerable payload fired and its benign control stayed clean. <code>NotConfirmed</code> means the harness ran but did not fire, not that the finding is closed.</p>
+<p>Dynamic verification comes last. After ranking and dedupe, default builds verify Medium and High confidence findings unless <code>--no-verify</code> or <code>scanner.verify = false</code> is set. The verifier derives a small harness from the finding, runs it in a sandbox against curated payloads, and stores the result on <code>evidence.dynamic_verdict</code>. The verdict describes the behavior observed in that harness. A <code>NotConfirmed</code> finding stays open for review. <a href="dynamic#verdicts">Verdict meanings</a></p>
 <h2 id="optional-analyses-on-top"><a class="docs-anchor" href="#optional-analyses-on-top" aria-label="Link to optional-analyses-on-top" data-pagefind-ignore>#</a>Optional analyses on top</h2>
-<p>These run on top of the forward taint pass and are independently switchable via <code>[analysis.engine]</code> config or matching CLI flags. See <a href="advanced-analysis">advanced-analysis.md</a> for the description and tradeoffs.</p>
+<p>The engine profile controls abstract interpretation, context sensitivity, constraint solving, symbolic execution, and backwards analysis. Field-sensitive points-to analysis has a separate environment switch. The hierarchy index is automatic. <a href="advanced-analysis">Advanced analysis</a></p>
 <table>
 <thead>
 <tr>
@@ -299,7 +301,7 @@
 </tr>
 <tr>
 <td>Context sensitivity</td>
-<td>k=1 inlining for intra-file callees</td>
+<td>One level of inlining for locally or uniquely resolved cross-file callees</td>
 <td>on</td>
 </tr>
 <tr>
@@ -309,17 +311,17 @@
 </tr>
 <tr>
 <td>Hierarchy fan-out</td>
-<td>When a method call&#39;s receiver is typed as a super-class, trait, or interface, widens callee resolution to every concrete implementer the engine has seen</td>
+<td>When a method call&#39;s receiver is typed as a super-class, trait, or interface, considers up to eight known implementers</td>
 <td>on</td>
 </tr>
 <tr>
 <td>Constraint solving</td>
-<td>Drops paths whose accumulated branch predicates are unsatisfiable. Optional Z3 backend with <code>--features smt</code></td>
+<td>Drops paths whose accumulated branch predicates are unsatisfiable. Optional Z3 backend with <code>smt</code> or <code>smt-system-z3</code></td>
 <td>on</td>
 </tr>
 <tr>
 <td>Symbolic execution</td>
-<td>Builds an expression tree per tainted value. Produces a witness string at the sink. Detects sanitization patterns the taint engine alone would miss</td>
+<td>Checks path feasibility. Default builds can include a symbolic witness when the sink value can be reconstructed</td>
 <td>on</td>
 </tr>
 <tr>
@@ -328,7 +330,7 @@
 <td>off</td>
 </tr>
 </tbody></table>
-<p><code>--engine-profile fast | balanced | deep</code> flips groups of these at once. <code>balanced</code> is the default and the configuration the benchmark numbers in <a href="language-maturity">language-maturity.md</a> are measured against.</p>
+<p>The defaults above apply when no engine profile overrides the configuration. An explicit <code>--engine-profile balanced</code> turns off symbolic execution. <code>deep</code> enables symbolic execution and backwards analysis. Individual CLI switches override the selected profile. <a href="advanced-analysis#combining-the-switches">Engine profiles</a></p>
 <h2 id="where-bounds-live"><a class="docs-anchor" href="#where-bounds-live" aria-label="Link to where-bounds-live" data-pagefind-ignore>#</a>Where bounds live</h2>
 <p>Static analysis at scale means choosing where to stop. Nyx&#39;s bounds are explicit:</p>
 <table>
@@ -367,7 +369,7 @@
 </tbody></table>
 <p>Findings whose engine notes indicate a bound was hit can be filtered with <code>--require-converged</code> for strict CI gates. The flag drops over-reports and bails; under-reports (where the emitted finding is still real but the result set is a lower bound) are kept.</p>
 <h2 id="what-you-get-out"><a class="docs-anchor" href="#what-you-get-out" aria-label="Link to what-you-get-out" data-pagefind-ignore>#</a>What you get out</h2>
-<p>Each finding carries the source location, the sink location, the path in between (when symex produced one), the rule ID, severity, attack-surface score, confidence level, dynamic verdict when one was attempted, and a list of engine notes describing any precision loss along the way. Console output is human-readable; JSON and SARIF carry the full evidence object for tooling.</p>
+<p>Each finding identifies a rule and a code location. Taint findings can include source and sink locations and the recorded flow between them. State findings can describe a resource transition. Ranking, verification, and analysis limits contribute additional fields when available.</p>
 <p>For the JSON shape and SARIF mapping, see <a href="output">output.md</a>.</p>
 
           </div>

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>CFG structural analysis | Nyx docs</title>
     <meta name="description" content="Nyx builds an intra-procedural control-flow graph per function and checks structural properties: whether sinks are guarded by sanitizers or validators..." />
-    <meta name="keywords" content="Nyx, Nyx scanner, SAST, static analysis, Rust security scanner, local-first SAST, Under the hood, CFG structural analysis, CFG, cfg, Rust, Go" />
+    <meta name="keywords" content="Nyx, Nyx scanner, SAST, static analysis, Rust security scanner, local-first SAST, Under the hood, CFG structural analysis, CFG, cfg, XSS, Go" />
     <meta name="author" content="Eli Peter" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -135,7 +135,7 @@
       "downloadUrl": "https://crates.io/crates/nyx-scanner",
       "installUrl": "https://nyxsec.dev/docs/nyx/installation",
       "softwareHelp": "https://nyxsec.dev/docs/nyx/",
-      "releaseNotes": "https://nyxsec.dev/news/nyx-0-7-0",
+      "releaseNotes": "https://nyxsec.dev/docs/nyx/changelog",
       "license": "https://spdx.org/licenses/GPL-3.0-or-later.html",
       "description": "Documentation for Nyx Scanner, the open-source, local-first SAST scanner written in Rust. Quickstart, CLI reference, detectors, configuration, and language coverage.",
       "featureList": [
@@ -288,7 +288,11 @@
 </tr>
 <tr>
 <td><code>cfg-unreachable-sanitizer</code></td>
-<td>Low</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td><code>cfg-unreachable-guard</code></td>
+<td>Medium</td>
 </tr>
 <tr>
 <td><code>cfg-unreachable-source</code></td>
@@ -296,7 +300,7 @@
 </tr>
 <tr>
 <td><code>cfg-error-fallthrough</code></td>
-<td>High/Medium</td>
+<td>Medium</td>
 </tr>
 <tr>
 <td><code>cfg-resource-leak</code></td>
@@ -309,69 +313,18 @@
 </tbody></table>
 <h2 id="what-it-detects"><a class="docs-anchor" href="#what-it-detects" aria-label="Link to what-it-detects" data-pagefind-ignore>#</a>What it detects</h2>
 <p><code>cfg-unguarded-sink</code>: a sink call (<code>system</code>, <code>eval</code>, <code>Command::new</code>, <code>db.execute</code>, etc.) reachable from function entry without passing any guard or sanitizer that matches the sink&#39;s capability.</p>
-<p><code>cfg-auth-gap</code>: a function identified as a web handler (by parameter naming conventions like <code>req</code>, <code>res</code>, <code>ctx</code>, <code>request</code>, language-dependent) reaches a privileged sink (shell execution, file I/O) with no preceding authentication call.</p>
-<p><code>cfg-unreachable-*</code>: sinks, sanitizers, or sources in dead code. Usually a refactoring error that silently disabled security-relevant logic.</p>
-<p><code>cfg-error-fallthrough</code>: an error-handling branch (null check, error-return check) does not terminate, so execution falls through to a dangerous operation on the error path.</p>
+<p><code>cfg-auth-gap</code>: a function identified as a web handler (by parameter naming conventions like <code>req</code>, <code>res</code>, <code>ctx</code>, <code>request</code>, language-dependent) reaches a privileged sink (shell execution, file I/O) with no preceding authentication call. An authentication test written in a branch condition counts as a call: <code>if (!req.isAuthenticated()) return ..;</code> and <code>if not request.user.is_authenticated: return ..</code> guard what follows, but only when the failed branch cannot rejoin the flow before the sink. A rejection that redirects without returning guards nothing, and a condition that compares the result (<code>req.isAuthenticated() === false</code>) or negates a compound test is not read as a guard.</p>
+<p><code>cfg-unreachable-*</code>: sinks, sanitizers, guards, or sources in dead code. Usually a refactoring error that silently disabled security-relevant logic.</p>
+<p><code>cfg-error-fallthrough</code>: an error-handling branch (null check, error-return check) does not terminate, so execution falls through to a dangerous operation on the error path. A sink whose payload arguments are all constant literals (<code>exec.Command(&quot;sync&quot;)</code>, <code>res.send(&#39;saved&#39;)</code>) does not count, since nothing from the failed call can reach it.</p>
 <p><code>cfg-resource-leak</code>, <code>cfg-lock-not-released</code>: a resource acquisition (<code>File::open</code>, <code>fopen</code>, <code>socket</code>, <code>Lock</code>) is not matched by a release on every exit path from the function.</p>
-<h2 id="what-it-cant-detect"><a class="docs-anchor" href="#what-it-cant-detect" aria-label="Link to what-it-cant-detect" data-pagefind-ignore>#</a>What it can&#39;t detect</h2>
+<h2 id="coverage-and-limits"><a class="docs-anchor" href="#coverage-and-limits" aria-label="Link to coverage-and-limits" data-pagefind-ignore>#</a>Coverage and limits</h2>
 <ul>
-<li>Inter-procedural guards. Middleware-level auth, helper functions that internally call auth, and cleanup performed in a caller are invisible.</li>
-<li>Dynamic dispatch. Virtual calls, function pointers, and closures resolve to no specific callee.</li>
-<li>Correctness of guards. The detector checks that <em>a</em> guard dominates the sink, not that the guard is correct: a no-op <code>if true {}</code> would suppress the finding.</li>
-<li>Custom validation logic. Only recognised guard names are checked, so <code>if password == expected</code> is not a recognised guard.</li>
-<li>Cross-function resource flows. If a file handle opens in one function and closes in another, the opener gets flagged as a leak. This is the largest source of FPs on factory-pattern code.</li>
+<li>The auth-gap check recognizes authentication calls, matching handler decorators, and certain early-return guards. Route-level ownership and middleware analysis has a separate rule family. <a href="../auth">Authorization analysis</a></li>
+<li>A recognized guard can suppress an unguarded-sink finding even when its implementation is incomplete. An unrelated conditional alone does not establish validation.</li>
+<li>Nyx can use a helper’s summary when every argument that reaches its return value is validated. Unmodeled validators and unresolved calls can still interrupt this reasoning.</li>
+<li>Returning an acquired handle can transfer ownership to the caller. Nyx also recognizes some wrapper and callback cleanup patterns. Release paths through unrecognized owners or indirect calls can produce apparent leaks.</li>
+<li>In static-only builds, a <code>cfg-unguarded-sink</code> finding supported only by a formal parameter can move to Quality when callers provide no evidence of external input. Use <code>--all</code> to include these findings.</li>
 </ul>
-<h2 id="common-false-positives"><a class="docs-anchor" href="#common-false-positives" aria-label="Link to common-false-positives" data-pagefind-ignore>#</a>Common false positives</h2>
-<table>
-<thead>
-<tr>
-<th>Scenario</th>
-<th>Why</th>
-<th>Mitigation</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Framework middleware auth</td>
-<td>Handler doesn&#39;t call auth directly</td>
-<td>Expected; suppress with severity filter or exclude handlers</td>
-</tr>
-<tr>
-<td>RAII / defer cleanup</td>
-<td>Implicit release not visible to CFG (partially handled for Rust Drop and Go defer)</td>
-<td>Known limitation</td>
-</tr>
-<tr>
-<td>Custom guard name</td>
-<td>Function not in the recognised guard list</td>
-<td>Add it as a sanitizer rule in config</td>
-</tr>
-<tr>
-<td>Test handlers</td>
-<td>Intentional lack of auth</td>
-<td>Default non-prod downgrade reduces severity; or exclude test dirs</td>
-</tr>
-</tbody></table>
-<h2 id="common-false-negatives"><a class="docs-anchor" href="#common-false-negatives" aria-label="Link to common-false-negatives" data-pagefind-ignore>#</a>Common false negatives</h2>
-<table>
-<thead>
-<tr>
-<th>Scenario</th>
-<th>Why</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Auth in a called helper</td>
-<td>Cross-function guards not tracked</td>
-</tr>
-<tr>
-<td>Type-system guards</td>
-<td>Rust <code>AuthenticatedUser&lt;T&gt;</code> wrappers, typestate patterns not analysed</td>
-</tr>
-<tr>
-<td>Cleanup in <code>finally</code>/<code>ensure</code>/<code>defer</code> in callers</td>
-<td>Cross-function cleanup not tracked</td>
-</tr>
-</tbody></table>
 <h2 id="tuning"><a class="docs-anchor" href="#tuning" aria-label="Link to tuning" data-pagefind-ignore>#</a>Tuning</h2>
 <h3 id="recognised-guard-names"><a class="docs-anchor" href="#recognised-guard-names" aria-label="Link to recognised-guard-names" data-pagefind-ignore>#</a>Recognised guard names</h3>
 <p>Nyx accepts these patterns as dominating guards:</p>
@@ -383,7 +336,7 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><code>validate*</code>, <code>sanitize*</code></td>
+<td><code>validate</code>, <code>sanitize</code></td>
 <td>All sinks</td>
 </tr>
 <tr>
@@ -434,23 +387,9 @@
 <span class="hljs-attr">matchers</span> = [<span class="hljs-string">&quot;validate_request&quot;</span>, <span class="hljs-string">&quot;check_csrf&quot;</span>]
 <span class="hljs-attr">kind</span> = <span class="hljs-string">&quot;sanitizer&quot;</span>
 <span class="hljs-attr">cap</span>  = <span class="hljs-string">&quot;all&quot;</span></code></pre>
-<h3 id="custom-auth-functions"><a class="docs-anchor" href="#custom-auth-functions" aria-label="Link to custom-auth-functions" data-pagefind-ignore>#</a>Custom auth functions</h3>
-<pre><code class="hljs language-toml"><span class="hljs-section">[[analysis.languages.javascript.rules]]</span>
-<span class="hljs-attr">matchers</span> = [<span class="hljs-string">&quot;ensureLoggedIn&quot;</span>, <span class="hljs-string">&quot;requirePermission&quot;</span>]
-<span class="hljs-attr">kind</span> = <span class="hljs-string">&quot;sanitizer&quot;</span>
-<span class="hljs-attr">cap</span>  = <span class="hljs-string">&quot;all&quot;</span></code></pre>
-<h2 id="examples"><a class="docs-anchor" href="#examples" aria-label="Link to examples" data-pagefind-ignore>#</a>Examples</h2>
-<p>Unguarded sink:</p>
-<pre><code class="hljs language-go"><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">handler</span><span class="hljs-params">(w http.ResponseWriter, r *http.Request)</span></span> {
-    cmd := r.URL.Query().Get(<span class="hljs-string">&quot;cmd&quot;</span>)
-    exec.Command(<span class="hljs-string">&quot;sh&quot;</span>, <span class="hljs-string">&quot;-c&quot;</span>, cmd).Run()  <span class="hljs-comment">// cfg-unguarded-sink</span>
-}</code></pre>
-<p>Auth gap:</p>
-<pre><code class="hljs language-javascript">app.<span class="hljs-title function_">get</span>(<span class="hljs-string">&#x27;/admin/delete&#x27;</span>, <span class="hljs-function">(<span class="hljs-params">req, res</span>) =&gt;</span> {
-    <span class="hljs-comment">// No auth call</span>
-    db.<span class="hljs-title function_">execute</span>(<span class="hljs-string">&quot;DELETE FROM users WHERE id = &quot;</span> + req.<span class="hljs-property">params</span>.<span class="hljs-property">id</span>);  <span class="hljs-comment">// cfg-auth-gap</span>
-});</code></pre>
-<p>Resource leak:</p>
+<p>Custom sanitizer entries extend the unguarded-sink check. To teach the standalone authorization analyzer a project-specific permission check, use the language’s auth configuration. <a href="../auth#tuning">Authorization settings</a></p>
+<h2 id="example"><a class="docs-anchor" href="#example" aria-label="Link to example" data-pagefind-ignore>#</a>Example</h2>
+<p>A file handle stays open on the early return.</p>
 <pre><code class="hljs language-c"><span class="hljs-type">void</span> <span class="hljs-title function_">process</span><span class="hljs-params">()</span> {
     FILE *f = fopen(<span class="hljs-string">&quot;data.txt&quot;</span>, <span class="hljs-string">&quot;r&quot;</span>);
     <span class="hljs-keyword">if</span> (error) {

@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Advanced Analysis | Nyx docs</title>
-    <meta name="description" content="Nyx layers several analysis passes on top of the core SSA taint engine. Most are switchable via config ([analysis.engine] in nyx.conf / nyx.local), a..." />
-    <meta name="keywords" content="Nyx, Nyx scanner, SAST, static analysis, Rust security scanner, local-first SAST, Under the hood, Advanced Analysis, SSA, taint, SSRF, Python" />
+    <meta name="description" content="Nyx layers several analysis passes on top of the core SSA taint engine. The default configuration enables abstract interpretation, context sensitivity..." />
+    <meta name="keywords" content="Nyx, Nyx scanner, SAST, static analysis, Rust security scanner, local-first SAST, Under the hood, Advanced Analysis, SSA, taint, SSRF, Java" />
     <meta name="author" content="Eli Peter" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -32,7 +32,7 @@
     <meta property="og:site_name" content="Nyx" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content="Advanced Analysis" />
-    <meta property="og:description" content="Nyx layers several analysis passes on top of the core SSA taint engine. Most are switchable via config ([analysis.engine] in nyx.conf / nyx.local), a..." />
+    <meta property="og:description" content="Nyx layers several analysis passes on top of the core SSA taint engine. The default configuration enables abstract interpretation, context sensitivity..." />
     <meta property="og:url" content="https://nyxsec.dev/docs/nyx/advanced-analysis" />
     <meta property="og:image" content="https://nyxsec.dev/og-image.png" />
     <meta property="og:image:type" content="image/png" />
@@ -41,7 +41,7 @@
     <meta property="og:image:alt" content="Nyx Scanner local-first security documentation" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Advanced Analysis" />
-    <meta name="twitter:description" content="Nyx layers several analysis passes on top of the core SSA taint engine. Most are switchable via config ([analysis.engine] in nyx.conf / nyx.local), a..." />
+    <meta name="twitter:description" content="Nyx layers several analysis passes on top of the core SSA taint engine. The default configuration enables abstract interpretation, context sensitivity..." />
     <meta name="twitter:image" content="https://nyxsec.dev/og-image.png" />
     <meta name="twitter:image:alt" content="Nyx Scanner local-first security documentation" />
     <meta name="theme-color" content="#F9F8F4" />
@@ -135,7 +135,7 @@
       "downloadUrl": "https://crates.io/crates/nyx-scanner",
       "installUrl": "https://nyxsec.dev/docs/nyx/installation",
       "softwareHelp": "https://nyxsec.dev/docs/nyx/",
-      "releaseNotes": "https://nyxsec.dev/news/nyx-0-7-0",
+      "releaseNotes": "https://nyxsec.dev/docs/nyx/changelog",
       "license": "https://spdx.org/licenses/GPL-3.0-or-later.html",
       "description": "Documentation for Nyx Scanner, the open-source, local-first SAST scanner written in Rust. Quickstart, CLI reference, detectors, configuration, and language coverage.",
       "featureList": [
@@ -167,7 +167,7 @@
       "headline": "Advanced Analysis",
       "name": "Advanced Analysis",
       "url": "https://nyxsec.dev/docs/nyx/advanced-analysis",
-      "description": "Nyx layers several analysis passes on top of the core SSA taint engine. Most are switchable via config ([analysis.engine] in nyx.conf / nyx.local), a...",
+      "description": "Nyx layers several analysis passes on top of the core SSA taint engine. The default configuration enables abstract interpretation, context sensitivity...",
       "inLanguage": "en-US",
       "articleSection": "Under the hood",
       "isPartOf": {
@@ -259,18 +259,7 @@
           <div class="docs-prose" data-pagefind-body>
 <h1 id="advanced-analysis"><a class="docs-anchor" href="#advanced-analysis" aria-label="Link to advanced-analysis" data-pagefind-ignore>#</a>Advanced Analysis</h1>
 <p>Nyx layers several analysis passes on top of the core SSA taint engine.
-Most are switchable via config (<code>[analysis.engine]</code> in <code>nyx.conf</code> /
-<code>nyx.local</code>), a matching CLI flag pair, or, as a last-resort override for
-library users with no CLI entry point, a <code>NYX_*</code> environment variable. The
-five precision-tuning passes (abstract interpretation, context sensitivity,
-symbolic execution, constraint solving, field-sensitive points-to) are
-<strong>on by default</strong> because the benchmark numbers in
-<a href="language-maturity">language-maturity.md</a> are measured with them on.
-The demand-driven backwards walk and hierarchy fan-out sit alongside but
-are not user-toggleable in the same way.</p>
-<p>See <a href="configuration#analysisengine"><code>Configuration</code></a> for the full config
-surface and CLI flag table. This page explains what each pass does, why it
-helps, how to disable it, and what it does not cover.</p>
+The default configuration enables abstract interpretation, context sensitivity, symbolic execution, and constraint solving. Each has a configuration setting and CLI switches. Backwards analysis is opt-in. Field-sensitive points-to analysis defaults on and has its own environment switch. The hierarchy index is automatic. Library users who have not installed analysis options can use the legacy environment variables listed below. <a href="configuration#analysisengine">Engine configuration</a></p>
 <hr>
 <h2 id="abstract-interpretation"><a class="docs-anchor" href="#abstract-interpretation" aria-label="Link to abstract-interpretation" data-pagefind-ignore>#</a>Abstract interpretation</h2>
 <p><strong>What it does.</strong> Propagates interval and string abstract domains through the
@@ -286,15 +275,12 @@ locked-prefix paths into true negatives.</p>
 <p><strong>Path traversal.</strong> The path domain accepts canonicalised-and-rooted
 shapes via <code>PathFact::is_path_traversal_safe</code>: a path that is
 dotdot-free and either non-absolute or carries a verified prefix-lock has
-its <code>Cap::FILE_IO</code> cleared. When the lock argument is a string literal
-the lock prefix is recorded directly; when it is a method call, field
-access, or configured root, an <code>OPAQUE_PREFIX_LOCK</code> marker captures the
-structural invariant (&quot;rooted under SOME prefix&quot;) instead. This closes
-the Ruby <code>File.expand_path + start_with?(root)</code>, Python
-<code>os.path.realpath + .startswith(root)</code>, and JS
-<code>path.resolve + .startsWith(root)</code> shapes. <code>classify_path_assertion</code>
-recognises JS <code>.startsWith(...)</code>, Python <code>.startswith(...)</code>, Ruby
-<code>.start_with?(...)</code> (paren and paren-less), and Go <code>strings.HasPrefix(...)</code>.
+its <code>Cap::FILE_IO</code> cleared. For a string prefix check against a known root, the root must end in a path separator. A component-aware check such as Java <code>Path.startsWith</code>, Rust <code>Path::starts_with</code>, or Python <code>is_relative_to</code> accepts a root with or without the separator. An unresolved root can be represented by an opaque lock, so review its value when assessing a finding. Lexical normalisers (<code>normpath</code>, <code>path.normalize</code>,
+<code>filepath.Clean</code>, <code>Path.normalize</code>, <code>cleanpath</code>) only mark a path
+normalized: a leading <code>..</code> of a relative path survives them, so they clear
+<code>..</code> only on a rooted input, or after a prefix lock or a <code>startswith(&quot;..&quot;)</code>
+rejection on the normalized value. <code>basename</code> takes the final component and
+is the one path primitive that is also a plain sanitiser.
 Branch narrowing flips lock attachment under condition negation
 (<code>if !target.startsWith(ROOT) { return; }</code> attaches the lock to the
 surviving block, not the rejection arm).</p>
@@ -327,16 +313,10 @@ changing bounds rather than chasing fixpoints.</p>
 <p><strong>Source</strong>: <a href="https://github.com/nyx-sec/nyx/tree/master/src/abstract_interp/"><code>src/abstract_interp/</code></a>.</p>
 <hr>
 <h2 id="context-sensitive-analysis"><a class="docs-anchor" href="#context-sensitive-analysis" aria-label="Link to context-sensitive-analysis" data-pagefind-ignore>#</a>Context-sensitive analysis</h2>
-<p><strong>What it does.</strong> Adds k=1 call-site-sensitive taint propagation for
-intra-file callees. When a function is invoked, Nyx reanalyzes the callee
+<p><strong>What it does.</strong> Adds one level of call-site-sensitive taint propagation. Nyx first looks for the callee body in the same file, then tries a uniquely resolved body in the cross-file index. When the body is available, Nyx reanalyzes the callee
 body with the actual per-argument taint signature of the call site,
-producing call-site-specific return taint. Results are cached by
-<code>(function_name, ArgTaintSig)</code> so repeated calls with the same signature
-are free.</p>
-<p><strong>Why it helps.</strong> A helper called once with a tainted argument and once
-with a sanitized argument produces two different findings; without k=1
-sensitivity, the conservative union of both call sites would be applied
-to the sanitized call, producing a spurious finding there.</p>
+producing call-site-specific return taint. Nyx caches the return shape by function key and argument capability signature, then attributes the result to the current caller.</p>
+<p><strong>Why it helps.</strong> A helper called with tainted input at one site and sanitized input at another can return distinct taint states. This avoids reporting a flow at the sanitized site solely because the other caller supplied untrusted input.</p>
 <p><strong>How to turn it off.</strong></p>
 <table>
 <thead>
@@ -358,14 +338,7 @@ to the sanitized call, producing a spurious finding there.</p>
 <td><code>NYX_CONTEXT_SENSITIVE=0</code></td>
 </tr>
 </tbody></table>
-<p><strong>Limitations.</strong> Intra-file only. Cross-file callees are resolved via
-summaries (see <code>src/summary/</code>) rather than re-inlined. Depth is capped at
-k=1 to prevent cache blow-up and re-entrancy; higher k would require a
-different cache key design. Callee bodies larger than the internal
-<code>MAX_INLINE_BLOCKS</code> threshold fall back to the summary path. Cache keys
-hash per-argument <code>Cap</code> bits but not source-origin identity, so two
-callers with identical caps but different origins share cached
-origin-attribution.</p>
+<p><strong>Limitations.</strong> Inlining stops after one call level. A missing, ambiguous, or oversized callee body falls back to summary-based analysis. The body-size limit is 500 SSA blocks.</p>
 <p><strong>Helper-validator propagation.</strong> SSA summaries carry a
 <code>validated_params_to_return</code> field listing parameter indices whose
 taint flow to the return value is fully validated by a dominating
@@ -448,16 +421,7 @@ and <a href="https://github.com/nyx-sec/nyx/blob/master/src/summary/mod.rs"><cod
 (<code>TypeHierarchyIndex</code>, <code>resolve_callee_widened</code>).</p>
 <hr>
 <h2 id="symbolic-execution"><a class="docs-anchor" href="#symbolic-execution" aria-label="Link to symbolic-execution" data-pagefind-ignore>#</a>Symbolic execution</h2>
-<p><strong>What it does.</strong> Builds a symbolic expression tree per tainted SSA value,
-generates a witness string for each taint finding (the concrete-looking
-shape of the dangerous value at the sink), and detects sanitization
-patterns that the taint engine alone would miss. Supports string
-operations (<code>trim</code>, <code>replace</code>, <code>toLower</code>, <code>substring</code>, <code>strlen</code>, …),
-arithmetic, concatenation, phi nodes, and opaque calls.</p>
-<p><strong>Why it helps.</strong> Raises finding quality. A taint finding with a rendered
-witness like <code>&quot;SELECT * FROM t WHERE id=&quot; + userInput</code> is substantially
-easier to triage than one without. Also powers some confidence-gating for
-downstream display.</p>
+<p><strong>What it does.</strong> Tracks expressions and branch conditions at a taint finding so reviewers can see whether the modeled path is feasible. It models string operations, arithmetic, concatenation, SSA merges, and opaque calls. Builds with the default features can include a symbolic witness when enough of the expression is known. Static-only builds retain feasibility evidence and omit concrete witnesses.</p>
 <p><strong>How to turn it off.</strong></p>
 <table>
 <thead>
@@ -507,8 +471,12 @@ downstream display.</p>
 </tbody></table>
 <p><strong>Limitations.</strong> Expression trees are bounded at <code>MAX_EXPR_DEPTH=32</code>;
 deeper expressions degrade to <code>Unknown</code> rather than growing unboundedly.
-Sanitizer detection is informational: string-replace sanitizer patterns
-are reported as witness metadata, not used to clear taint.</p>
+The symbolic string theory does not clear taint through <code>replace</code>. The
+taint engine does credit a literal <code>replace</code> at the call site, but only a
+complete escape: angle brackets removed or entity-escaped, a quote rewritten
+to its HTML entity, or a quote doubled or backslash-escaped for SQL. Removing
+one shell or SQL metacharacter (<code>replace(&quot;;&quot;, &quot;&quot;)</code>, <code>replace(&quot;&#39;&quot;, &quot;&quot;)</code>) is a
+partial filter and clears nothing.</p>
 <p><strong>Source</strong>: <a href="https://github.com/nyx-sec/nyx/tree/master/src/symex/"><code>src/symex/</code></a>.</p>
 <hr>
 <h2 id="demand-driven-analysis"><a class="docs-anchor" href="#demand-driven-analysis" aria-label="Link to demand-driven-analysis" data-pagefind-ignore>#</a>Demand-driven analysis</h2>
@@ -590,7 +558,7 @@ the regression guards.</p>
 propagates them alongside taint. Prunes paths whose accumulated constraint
 set is unsatisfiable; a taint flow guarded by <code>if x &lt; 0 &amp;&amp; x &gt; 10</code> is
 dropped rather than surfaced. Optionally delegates the satisfiability
-check to Z3 when Nyx is built with the <code>smt</code> Cargo feature.</p>
+check to Z3 with either the <code>smt</code> Cargo feature (vendored Z3) or <code>smt-system-z3</code> (system Z3 4.13.3 or newer).</p>
 <p><strong>Why it helps.</strong> Removes a class of FPs rooted in clearly-infeasible
 control-flow combinations. Without path constraints, a taint flow that
 only occurs when mutually-exclusive branches are simultaneously taken can
@@ -631,24 +599,19 @@ still produce a finding.</p>
 <td><code>symex.smt</code></td>
 <td><code>--no-smt</code></td>
 <td><code>NYX_SMT=0</code></td>
-<td>on when built with <code>smt</code> feature</td>
-<td>Delegate satisfiability checks to Z3; ignored if Nyx was built without <code>smt</code></td>
+<td>on in Z3-enabled builds</td>
+<td>Use Z3 for satisfiability checks</td>
 </tr>
 </tbody></table>
 <p><strong>Limitations.</strong> The default path-constraint domain is syntactic;
 trivially-inconsistent pairs are caught without an SMT solver, but richer
-algebraic unsatisfiability requires the <code>smt</code> feature (Z3). Without <code>smt</code>,
+algebraic unsatisfiability requires a Z3-enabled build. Without Z3,
 Nyx ships a lightweight satisfiability check that catches literal
 contradictions but not deeper reasoning.</p>
 <p><strong>Source</strong>: <a href="https://github.com/nyx-sec/nyx/tree/master/src/constraint/"><code>src/constraint/</code></a>.</p>
 <hr>
 <h2 id="combining-the-switches"><a class="docs-anchor" href="#combining-the-switches" aria-label="Link to combining-the-switches" data-pagefind-ignore>#</a>Combining the switches</h2>
-<p>The defaults (all on) are the configuration Nyx is benchmarked against.
-Turning any switch off trades precision for speed and may move findings
-relative to the published baseline; CI regression gates assume defaults.
-If you need a minimal-overhead scan (for very large repositories or a
-pre-commit fast path), the AST-only scan mode (<code>--mode ast</code>) skips CFG,
-taint, and all four advanced passes entirely and is the right tool.</p>
+<p>With no explicit profile, Nyx keeps the configured engine settings. <code>--engine-profile balanced</code> enables constraint solving, abstract interpretation, and context sensitivity. It disables symbolic execution, backwards analysis, and SMT. <code>fast</code> also disables those first three passes. <code>deep</code> enables them along with symbolic execution and backwards analysis. All explicit profiles turn SMT off unless you add <code>--smt</code> in a Z3-enabled build. Use <code>--mode ast</code> for pattern and standalone authorization checks. It skips forward taint, CFG structural findings, and the state analysis. <a href="detectors#modes">Detector modes</a></p>
 
           </div>
           <nav class="docs-prevnext" aria-label="Page navigation"><a class="docs-prevnext__link docs-prevnext__link--prev" href="how-it-works">

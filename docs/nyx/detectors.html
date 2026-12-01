@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Detectors | Nyx docs</title>
-    <meta name="description" content="Nyx ships four independent detector families. All four run in --mode full (the default); findings are merged, deduplicated, ranked, and printed as one..." />
+    <meta name="description" content="Full mode combines five analyses. Nyx deduplicates and ranks their findings before applying output limits." />
     <meta name="keywords" content="Nyx, Nyx scanner, SAST, static analysis, Rust security scanner, local-first SAST, Under the hood, Detectors, Taint, taint, CFG, cfg" />
     <meta name="author" content="Eli Peter" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -32,7 +32,7 @@
     <meta property="og:site_name" content="Nyx" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content="Detectors" />
-    <meta property="og:description" content="Nyx ships four independent detector families. All four run in --mode full (the default); findings are merged, deduplicated, ranked, and printed as one..." />
+    <meta property="og:description" content="Full mode combines five analyses. Nyx deduplicates and ranks their findings before applying output limits." />
     <meta property="og:url" content="https://nyxsec.dev/docs/nyx/detectors" />
     <meta property="og:image" content="https://nyxsec.dev/og-image.png" />
     <meta property="og:image:type" content="image/png" />
@@ -41,7 +41,7 @@
     <meta property="og:image:alt" content="Nyx Scanner local-first security documentation" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Detectors" />
-    <meta name="twitter:description" content="Nyx ships four independent detector families. All four run in --mode full (the default); findings are merged, deduplicated, ranked, and printed as one..." />
+    <meta name="twitter:description" content="Full mode combines five analyses. Nyx deduplicates and ranks their findings before applying output limits." />
     <meta name="twitter:image" content="https://nyxsec.dev/og-image.png" />
     <meta name="twitter:image:alt" content="Nyx Scanner local-first security documentation" />
     <meta name="theme-color" content="#F9F8F4" />
@@ -135,7 +135,7 @@
       "downloadUrl": "https://crates.io/crates/nyx-scanner",
       "installUrl": "https://nyxsec.dev/docs/nyx/installation",
       "softwareHelp": "https://nyxsec.dev/docs/nyx/",
-      "releaseNotes": "https://nyxsec.dev/news/nyx-0-7-0",
+      "releaseNotes": "https://nyxsec.dev/docs/nyx/changelog",
       "license": "https://spdx.org/licenses/GPL-3.0-or-later.html",
       "description": "Documentation for Nyx Scanner, the open-source, local-first SAST scanner written in Rust. Quickstart, CLI reference, detectors, configuration, and language coverage.",
       "featureList": [
@@ -167,7 +167,7 @@
       "headline": "Detectors",
       "name": "Detectors",
       "url": "https://nyxsec.dev/docs/nyx/detectors",
-      "description": "Nyx ships four independent detector families. All four run in --mode full (the default); findings are merged, deduplicated, ranked, and printed as one...",
+      "description": "Full mode combines five analyses. Nyx deduplicates and ranks their findings before applying output limits.",
       "inLanguage": "en-US",
       "articleSection": "Under the hood",
       "isPartOf": {
@@ -258,7 +258,7 @@
   </div>
           <div class="docs-prose" data-pagefind-body>
 <h1 id="detectors"><a class="docs-anchor" href="#detectors" aria-label="Link to detectors" data-pagefind-ignore>#</a>Detectors</h1>
-<p>Nyx ships four independent detector families. All four run in <code>--mode full</code> (the default); findings are merged, deduplicated, ranked, and printed as one result set.</p>
+<p>Full mode combines five analyses. Nyx deduplicates and ranks their findings before applying output limits.</p>
 <table>
 <thead>
 <tr>
@@ -287,6 +287,12 @@
 <td>Use-after-close, double-close, leaks, unauthenticated access</td>
 </tr>
 <tr>
+<td><a href="auth">Authorization</a></td>
+<td><code>&lt;lang&gt;.auth.*</code></td>
+<td>Framework routes, middleware, ownership, and permissions</td>
+<td>Missing or incomplete authorization checks</td>
+</tr>
+<tr>
 <td><a href="detectors/patterns">AST patterns</a></td>
 <td><code>&lt;lang&gt;.&lt;cat&gt;.&lt;name&gt;</code></td>
 <td>Tree-sitter structural match</td>
@@ -297,8 +303,9 @@
     Taint[&quot;Taint analysis&lt;br/&gt;cross-file source-to-sink&quot;] --&gt; Normalize[&quot;Normalize findings&quot;]
     Cfg[&quot;CFG structural&lt;br/&gt;guards, exits, resource paths&quot;] --&gt; Normalize
     State[&quot;State model&lt;br/&gt;resource and auth lattice&quot;] --&gt; Normalize
+    Auth[&quot;Authorization&lt;br/&gt;routes, roles, ownership&quot;] --&gt; Normalize
     Ast[&quot;AST patterns&lt;br/&gt;tree-sitter structural match&quot;] --&gt; Normalize
-    Normalize --&gt; Dedupe[&quot;Deduplicate&lt;br/&gt;same site, rule, severity&quot;]
+    Normalize --&gt; Dedupe[&quot;Deduplicate&lt;br/&gt;same site and rule&quot;]
     Dedupe --&gt; Rank[&quot;Rank&lt;br/&gt;severity, evidence, context&quot;]
     Rank --&gt; Output[&quot;Console, JSON, SARIF, UI&quot;]</code></pre>
 <p>When a sink callee carries several vulnerability classes, the taint family splits into cap-specific rule classes:</p>
@@ -312,8 +319,8 @@
 </thead>
 <tbody><tr>
 <td><code>taint-unsanitised-flow</code></td>
-<td><code>sql_query</code>, <code>ssrf</code>, <code>code_exec</code>, <code>file_io</code>, <code>fmt_string</code>, <code>deserialize</code>, <code>crypto</code></td>
-<td>Catch-all for the legacy caps that have not migrated to a dedicated rule id yet.</td>
+<td><code>sql_query</code>, <code>ssrf</code>, <code>code_exec</code>, <code>shell_escape</code>, <code>html_escape</code>, <code>file_io</code>, and others</td>
+<td>Other taint flows, including shell execution and HTML output.</td>
 </tr>
 <tr>
 <td><code>taint-ldap-injection</code></td>
@@ -333,7 +340,7 @@
 <tr>
 <td><code>taint-open-redirect</code></td>
 <td><code>open_redirect</code></td>
-<td>Attacker-controlled URL driving a redirect / <code>Location</code> header without an allowlist or relative-URL check. Includes the Spring MVC <code>return &quot;redirect:&quot; + url</code> view-name shape via the <code>__spring_redirect__</code> synthetic sink. Suppressed by <code>RelativeUrlValidated</code> (<code>startsWith(&quot;/&quot;)</code> family) and <code>HostAllowlistValidated</code> (<code>new URL(x).host === ALLOWED</code>, <code>urlparse(x).netloc == ...</code>) inline predicates.</td>
+<td>Attacker-controlled URL driving a redirect / <code>Location</code> header without an allowlist or relative-URL check. Includes the Spring MVC <code>return &quot;redirect:&quot; + url</code> view-name shape via the <code>__spring_redirect__</code> synthetic sink. Recognized guards include a relative-path check that also excludes protocol-relative destinations, and an allowlist check on the parsed host.</td>
 </tr>
 <tr>
 <td><code>taint-template-injection</code></td>
@@ -348,7 +355,7 @@
 <tr>
 <td><code>taint-prototype-pollution</code></td>
 <td><code>prototype_pollution</code></td>
-<td>Attacker-controlled key reaching an object property assignment that can mutate <code>Object.prototype</code>. JS/TS only. Covers <code>obj[tainted] = v</code> (synthetic <code>__index_set__</code> sink), library-mediated deep-merge / set helpers (<code>_.merge</code>, <code>_.set</code>, <code>dotProp.set</code>, <code>objectPath.set</code>, <code>setValue</code>), and jQuery&#39;s <code>extend(true, target, src)</code> deep-merge form via the <code>LiteralOnly</code> activation gate. Suppressed by constant-key fold (<code>__proto__</code> / <code>constructor</code> / <code>prototype</code> filtering), reject / allowlist guards on the key, and <code>Object.create(null)</code> receivers (flow-sensitive <code>NullPrototypeObject</code> type). Python equivalent (<code>dict.update</code>) is opt-in via <code>NYX_PYTHON_PROTO_POLLUTION=1</code>.</td>
+<td>Attacker-controlled key reaching an object property assignment that can mutate <code>Object.prototype</code>. Enabled for JavaScript and TypeScript by default. Covers <code>obj[tainted] = v</code> (synthetic <code>__index_set__</code> sink), library-mediated deep-merge / set helpers (<code>_.merge</code>, <code>_.set</code>, <code>dotProp.set</code>, <code>objectPath.set</code>, <code>setValue</code>), and jQuery&#39;s <code>extend(true, target, src)</code> deep-merge form via the <code>LiteralOnly</code> activation gate. Suppressed by constant-key fold (<code>__proto__</code> / <code>constructor</code> / <code>prototype</code> filtering), reject / allowlist guards on the key, and <code>Object.create(null)</code> receivers (flow-sensitive <code>NullPrototypeObject</code> type). Python equivalent (<code>dict.update</code>) is opt-in via <code>NYX_PYTHON_PROTO_POLLUTION=1</code>.</td>
 </tr>
 <tr>
 <td><code>taint-data-exfiltration</code></td>
@@ -361,15 +368,13 @@
 <td>Rust auth subsystem fold-in; see <a href="auth">auth.md</a>.</td>
 </tr>
 </tbody></table>
-<p>One call site can fire several of these when it carries multiple gates. <code>fetch(taintedUrl, {body: tainted})</code> produces an SSRF finding (URL flow) and a <code>taint-data-exfiltration</code> finding (body flow), each with its own cap mask rather than a conflated union.</p>
+<p>One HTTP call can produce separate findings when untrusted input reaches the destination and sensitive data reaches the body. Nyx checks each argument against its own capability.</p>
 <p>Each cap class is registered in <code>CAP_RULE_REGISTRY</code> (<code>src/labels/mod.rs</code>) with its title, severity, OWASP 2021 code, and description. Browse it with <code>nyx rules list --class-only</code>, or <code>nyx rules list --kind class --json</code> for machine output.</p>
-<p>For Rust auth-specific rules (<code>rs.auth.*</code>), see <a href="auth">auth.md</a>.</p>
 <h2 id="how-they-combine"><a class="docs-anchor" href="#how-they-combine" aria-label="Link to how-they-combine" data-pagefind-ignore>#</a>How they combine</h2>
-<p>In <code>--mode full</code>:</p>
 <ol>
-<li>Taint and AST can both fire on one line. <code>eval(userInput)</code> triggers both <code>js.code_exec.eval</code> (AST) and <code>taint-unsanitised-flow</code> (taint); both survive under their own rule IDs, and the taint finding ranks higher from the analysis-kind bonus.</li>
-<li>State supersedes CFG on resource leaks: when <code>state-resource-leak</code> and <code>cfg-resource-leak</code> fire at the same location, the CFG one is dropped.</li>
-<li>Exact duplicates collapse. Same line, column, rule ID, and severity become one finding.</li>
+<li>In full mode, Nyx suppresses a redundant AST finding when a flow at the same line already identifies the same capability. Different capabilities on one line can produce separate findings.</li>
+<li>When state analysis reports a finding on a line, it supersedes overlapping <code>cfg-resource-leak</code> and <code>cfg-auth-gap</code> reports there.</li>
+<li>Findings with the same file, line, column, and rule ID collapse to the highest severity.</li>
 </ol>
 <h2 id="modes"><a class="docs-anchor" href="#modes" aria-label="Link to modes" data-pagefind-ignore>#</a>Modes</h2>
 <table>
@@ -381,11 +386,11 @@
 </thead>
 <tbody><tr>
 <td><code>full</code> (default)</td>
-<td>All four</td>
+<td>AST patterns, standalone authorization, CFG, taint, and state</td>
 </tr>
 <tr>
 <td><code>ast</code></td>
-<td>AST patterns only</td>
+<td>AST patterns and standalone authorization</td>
 </tr>
 <tr>
 <td><code>cfg</code></td>
@@ -393,111 +398,56 @@
 </tr>
 <tr>
 <td><code>taint</code></td>
-<td>Taint + State</td>
+<td>Alias for <code>cfg</code></td>
 </tr>
 </tbody></table>
 <h2 id="attack-surface-ranking"><a class="docs-anchor" href="#attack-surface-ranking" aria-label="Link to attack-surface-ranking" data-pagefind-ignore>#</a>Attack-surface ranking</h2>
 <p>Every finding gets a deterministic score, and findings sort by descending score by default. Disable with <code>--no-rank</code> or <code>output.attack_surface_ranking = false</code>.</p>
-<pre><code class="hljs language-plain"><span class="hljs-attr">score</span> = severity_base + analysis_kind + evidence_strength + state_bonus - validation_penalty</code></pre>
 <table>
 <thead>
 <tr>
 <th>Component</th>
-<th>Values</th>
+<th>Score adjustment</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Severity base</td>
-<td>High=60, Medium=30, Low=10</td>
+<td>Severity</td>
+<td>High +60, Medium +30, Low +10</td>
 </tr>
 <tr>
-<td>Analysis kind</td>
-<td>taint=+10, taint-data-exfiltration=+7, state=+8, cfg with evidence=+5, cfg without evidence=+3, ast=+0</td>
+<td>Analysis</td>
+<td>Taint +10, data exfiltration +7, state +8, CFG +3 or +5 depending on evidence</td>
 </tr>
 <tr>
-<td>Evidence strength</td>
-<td>+1 per evidence item up to 4; +2 to +6 for source kind</td>
+<td>Evidence</td>
+<td>Up to +4 for recorded evidence items, plus a source-kind bonus when available</td>
 </tr>
 <tr>
-<td>State bonus</td>
-<td>use-after-close / unauthed=+6, double-close=+3, must-leak=+2, may-leak=+1</td>
+<td>Entry-point exposure</td>
+<td>+10 for an unauthenticated entry point or +4 for an authenticated one. Transitive reach reduces either by 2</td>
 </tr>
 <tr>
-<td>Validation penalty</td>
-<td>-5 if path-validated</td>
+<td>State</td>
+<td>Use-after-close or unauthenticated access +6, double-close +3, definite leak +2, possible leak +1</td>
+</tr>
+<tr>
+<td>Validated path</td>
+<td>−5</td>
+</tr>
+<tr>
+<td>Confidence</td>
+<td>High +3, Medium 0, Low −5</td>
+</tr>
+<tr>
+<td>Dynamic verdict</td>
+<td>Confirmed +20, PartiallyConfirmed +8, NotConfirmed with recorded attempts −5</td>
+</tr>
+<tr>
+<td>Engine limits</td>
+<td>−8 for a bail or possible over-report, −3 for a possible under-report. Only the worst applicable penalty counts</td>
 </tr>
 </tbody></table>
-<p>DATA_EXFIL is calibrated to seat below SSRF / SQLi / command-injection but above informational AST patterns. Severity is High only when the source carries credential / session material (cookies, env vars); other Sensitive sources (request headers, file system, database, caught exception) downgrade to Medium. Confidence caps at Medium, and reaches Medium only when the abstract / symbolic domain corroborates a concrete string body reaching the outbound payload; otherwise Low. A guarded flow (<code>path_validated</code>) drops a confidence tier.</p>
-<p>Source-kind contributions (taint only):</p>
-<table>
-<thead>
-<tr>
-<th>Source</th>
-<th>Bonus</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>User input (<code>req.body</code>, <code>argv</code>, <code>stdin</code>, <code>form</code>, <code>query</code>, <code>params</code>)</td>
-<td>+6</td>
-</tr>
-<tr>
-<td>Environment (<code>env::var</code>, <code>getenv</code>, <code>process.env</code>)</td>
-<td>+5</td>
-</tr>
-<tr>
-<td>Unknown</td>
-<td>+4</td>
-</tr>
-<tr>
-<td>File system</td>
-<td>+3</td>
-</tr>
-<tr>
-<td>Database</td>
-<td>+2</td>
-</tr>
-</tbody></table>
-<p>Approximate score ranges:</p>
-<table>
-<thead>
-<tr>
-<th>Finding type</th>
-<th>Score</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>High taint with user input</td>
-<td>76 to 81</td>
-</tr>
-<tr>
-<td>High state (use-after-close)</td>
-<td>~74</td>
-</tr>
-<tr>
-<td>High CFG structural</td>
-<td>63 to 68</td>
-</tr>
-<tr>
-<td>High DATA_EXFIL (cookie / env source, body confirmed)</td>
-<td>~76</td>
-</tr>
-<tr>
-<td>Medium taint with env source</td>
-<td>45 to 50</td>
-</tr>
-<tr>
-<td>Medium DATA_EXFIL (header / fs / db / caught-exception source)</td>
-<td>40 to 45</td>
-</tr>
-<tr>
-<td>Medium state (resource leak)</td>
-<td>~40</td>
-</tr>
-<tr>
-<td>Low AST-only pattern</td>
-<td>~10</td>
-</tr>
-</tbody></table>
+<p>The JSON <code>rank_reason</code> field records the components applied to a finding. <a href="https://github.com/nyx-sec/nyx/blob/master/src/rank.rs">Ranking implementation</a></p>
 <p>For the engine&#39;s runtime model (passes, summaries, SCC fixed-point), see <a href="how-it-works">how-it-works.md</a>.</p>
 
           </div>

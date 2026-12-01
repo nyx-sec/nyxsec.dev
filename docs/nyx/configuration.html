@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Configuration | Nyx docs</title>
-    <meta name="description" content="Run nyx config path to see the exact directory on your system." />
+    <meta name="description" content="Save overrides in nyx.local in the directory printed by nyx config path. Run nyx config show to see overrides and nyx config show --all for the effective..." />
     <meta name="keywords" content="Nyx, Nyx scanner, SAST, static analysis, Rust security scanner, local-first SAST, Using nyx, Configuration, TOML, toml, cfg, taint" />
     <meta name="author" content="Eli Peter" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -32,7 +32,7 @@
     <meta property="og:site_name" content="Nyx" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content="Configuration" />
-    <meta property="og:description" content="Run nyx config path to see the exact directory on your system." />
+    <meta property="og:description" content="Save overrides in nyx.local in the directory printed by nyx config path. Run nyx config show to see overrides and nyx config show --all for the effective..." />
     <meta property="og:url" content="https://nyxsec.dev/docs/nyx/configuration" />
     <meta property="og:image" content="https://nyxsec.dev/og-image.png" />
     <meta property="og:image:type" content="image/png" />
@@ -41,7 +41,7 @@
     <meta property="og:image:alt" content="Nyx Scanner local-first security documentation" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Configuration" />
-    <meta name="twitter:description" content="Run nyx config path to see the exact directory on your system." />
+    <meta name="twitter:description" content="Save overrides in nyx.local in the directory printed by nyx config path. Run nyx config show to see overrides and nyx config show --all for the effective..." />
     <meta name="twitter:image" content="https://nyxsec.dev/og-image.png" />
     <meta name="twitter:image:alt" content="Nyx Scanner local-first security documentation" />
     <meta name="theme-color" content="#F9F8F4" />
@@ -135,7 +135,7 @@
       "downloadUrl": "https://crates.io/crates/nyx-scanner",
       "installUrl": "https://nyxsec.dev/docs/nyx/installation",
       "softwareHelp": "https://nyxsec.dev/docs/nyx/",
-      "releaseNotes": "https://nyxsec.dev/news/nyx-0-7-0",
+      "releaseNotes": "https://nyxsec.dev/docs/nyx/changelog",
       "license": "https://spdx.org/licenses/GPL-3.0-or-later.html",
       "description": "Documentation for Nyx Scanner, the open-source, local-first SAST scanner written in Rust. Quickstart, CLI reference, detectors, configuration, and language coverage.",
       "featureList": [
@@ -167,7 +167,7 @@
       "headline": "Configuration",
       "name": "Configuration",
       "url": "https://nyxsec.dev/docs/nyx/configuration",
-      "description": "Run nyx config path to see the exact directory on your system.",
+      "description": "Save overrides in nyx.local in the directory printed by nyx config path. Run nyx config show to see overrides and nyx config show --all for the effective...",
       "inLanguage": "en-US",
       "articleSection": "Using nyx",
       "isPartOf": {
@@ -258,8 +258,8 @@
   </div>
           <div class="docs-prose" data-pagefind-body>
 <h1 id="configuration"><a class="docs-anchor" href="#configuration" aria-label="Link to configuration" data-pagefind-ignore>#</a>Configuration</h1>
-<p>Nyx uses TOML configuration files. A default config is auto-generated on first run. If you&#39;d rather edit settings and rules from the browser, the <a href="serve#config">Config page in <code>nyx serve</code></a> is a live editor that writes back to <code>nyx.local</code>:</p>
-<p align="center"><img src="assets/screenshots/docs/serve-config.png" alt="Nyx config page: General settings, Triage Sync toggle, Sources panel with language/matcher/capability dropdowns and a per-language matcher table" width="900"/></p><h2 id="file-locations"><a class="docs-anchor" href="#file-locations" aria-label="Link to file-locations" data-pagefind-ignore>#</a>File Locations</h2>
+<p>Save overrides in <code>nyx.local</code> in the directory printed by <code>nyx config path</code>. Run <code>nyx config show</code> to see overrides and <code>nyx config show --all</code> for the effective configuration. The browser also has a <a href="serve#config">configuration editor</a>.</p>
+<p align="center"><img src="assets/screenshots/docs/serve-config.png" alt="The configuration overview shows the theme, triage sync, and effective scanner settings." width="900"/></p><h2 id="file-locations"><a class="docs-anchor" href="#file-locations" aria-label="Link to file-locations" data-pagefind-ignore>#</a>File Locations</h2>
 <table>
 <thead>
 <tr>
@@ -282,11 +282,8 @@
 </tbody></table>
 <p>Run <code>nyx config path</code> to see the exact directory on your system.</p>
 <h2 id="file-precedence"><a class="docs-anchor" href="#file-precedence" aria-label="Link to file-precedence" data-pagefind-ignore>#</a>File Precedence</h2>
-<ol>
-<li><strong><code>nyx.conf</code></strong>: default config (auto-created from built-in template on first run)</li>
-<li><strong><code>nyx.local</code></strong>: user overrides (loaded on top of defaults)</li>
-</ol>
-<p>Both files are optional. CLI flags take precedence over both.</p>
+<p>Nyx starts with built-in defaults and creates <code>nyx.conf</code> as a reference on first use. It reads <code>nyx.local</code> for user overrides. Start with an empty <code>nyx.local</code> and add only the settings you need. Leave optional fields unset to inherit their defaults. TOML has no <code>null</code> literal.</p>
+<p>For <code>nyx scan</code>, named profiles are applied before command-line options. In 0.9.0 the CLI supplies defaults for <code>--mode</code>, <code>--max-low</code>, <code>--max-low-per-file</code>, <code>--max-low-per-rule</code>, and <code>--rollup-examples</code> on every run. Pass those flags explicitly to select other values.</p>
 <h2 id="merge-strategy"><a class="docs-anchor" href="#merge-strategy" aria-label="Link to merge-strategy" data-pagefind-ignore>#</a>Merge Strategy</h2>
 <table>
 <thead>
@@ -316,17 +313,11 @@
 <td>User value wins (full section override)</td>
 </tr>
 </tbody></table>
-<p>Example:</p>
-<pre><code class="hljs language-toml"><span class="hljs-comment"># nyx.conf (default):</span>
-<span class="hljs-attr">excluded_extensions</span> = [<span class="hljs-string">&quot;jpg&quot;</span>, <span class="hljs-string">&quot;png&quot;</span>, <span class="hljs-string">&quot;exe&quot;</span>]
-
-<span class="hljs-comment"># nyx.local (user):</span>
-<span class="hljs-attr">excluded_extensions</span> = [<span class="hljs-string">&quot;foo&quot;</span>, <span class="hljs-string">&quot;jpg&quot;</span>]
-
-<span class="hljs-comment"># Effective result:</span>
-<span class="hljs-comment"># [&quot;exe&quot;, &quot;foo&quot;, &quot;jpg&quot;, &quot;png&quot;]  (sorted, deduped union)</span></code></pre>
+<p>Add a project-specific extension to the built-in exclusions in <code>nyx.local</code>:</p>
+<pre><code class="hljs language-toml"><span class="hljs-section">[scanner]</span>
+<span class="hljs-attr">excluded_extensions</span> = [<span class="hljs-string">&quot;foo&quot;</span>]</code></pre>
 <hr>
-<h2 id="full-schema"><a class="docs-anchor" href="#full-schema" aria-label="Link to full-schema" data-pagefind-ignore>#</a>Full Schema</h2>
+<h2 id="configuration-reference"><a class="docs-anchor" href="#configuration-reference" aria-label="Link to configuration-reference" data-pagefind-ignore>#</a>Configuration reference</h2>
 <h3 id="scanner"><a class="docs-anchor" href="#scanner" aria-label="Link to scanner" data-pagefind-ignore>#</a><code>[scanner]</code></h3>
 <table>
 <thead>
@@ -351,9 +342,9 @@
 </tr>
 <tr>
 <td><code>max_file_size_mb</code></td>
-<td>int | null</td>
+<td>optional int</td>
 <td>16</td>
-<td>Max file size in MiB; null = unlimited. Default is a safe ceiling for untrusted repos; lift explicitly when scanning trusted codebases with large generated files</td>
+<td>Maximum file size in MiB. Set to <code>0</code> for unlimited size</td>
 </tr>
 <tr>
 <td><code>excluded_extensions</code></td>
@@ -383,13 +374,13 @@
 <td><code>read_vcsignore</code></td>
 <td>bool</td>
 <td><code>true</code></td>
-<td>Honor <code>.gitignore</code> / <code>.hgignore</code></td>
+<td>Reserved in 0.9.0. The file walker uses its standard Git ignore handling</td>
 </tr>
 <tr>
 <td><code>require_git_to_read_vcsignore</code></td>
 <td>bool</td>
 <td><code>true</code></td>
-<td>Require <code>.git</code> dir to apply gitignore</td>
+<td>Require a Git repository for Git-specific ignore rules</td>
 </tr>
 <tr>
 <td><code>one_file_system</code></td>
@@ -419,13 +410,13 @@
 <td><code>enable_state_analysis</code></td>
 <td>bool</td>
 <td><code>true</code></td>
-<td>Enable resource lifecycle + auth state analysis. Detects use-after-close, double-close, resource leaks (per-function scope), and unauthenticated access. Requires <code>mode = &quot;full&quot;</code> or <code>mode = &quot;taint&quot;</code>.</td>
+<td>Enable resource lifecycle + auth state analysis. Detects use-after-close, double-close, resource leaks (per-function scope), and unauthenticated access. Runs in <code>full</code>, <code>cfg</code>, and <code>taint</code> modes.</td>
 </tr>
 <tr>
 <td><code>enable_auth_analysis</code></td>
 <td>bool</td>
 <td><code>true</code></td>
-<td>Enable auth-state analysis within the state engine. When false, only resource lifecycle findings (leak, use-after-close, double-close) are produced.</td>
+<td>Enable auth-state analysis within the state engine. Framework authorization checks are configured separately under <code>[analysis.languages.&lt;slug&gt;.auth]</code>.</td>
 </tr>
 <tr>
 <td><code>enable_panic_recovery</code></td>
@@ -439,31 +430,8 @@
 <td><code>false</code></td>
 <td>Fold auth analysis into the SSA/taint engine via <code>Cap::UNAUTHORIZED_ID</code>. Off while the standalone path still carries stable detection.</td>
 </tr>
-<tr>
-<td><code>verify</code></td>
-<td>bool</td>
-<td><code>true</code></td>
-<td>Run dynamic verification on each <code>Confidence &gt;= Medium</code> finding after the static pass. Included in default builds; custom <code>--no-default-features</code> builds need <code>--features dynamic</code>. CLI overrides: <code>--verify</code> / <code>--no-verify</code>.</td>
-</tr>
-<tr>
-<td><code>verify_all_confidence</code></td>
-<td>bool</td>
-<td><code>false</code></td>
-<td>Extend dynamic verification to findings below <code>Confidence::Medium</code>. Intended for corpus-building, not production scans. CLI: <code>--verify-all-confidence</code>.</td>
-</tr>
-<tr>
-<td><code>verify_backend</code></td>
-<td>string</td>
-<td><code>&quot;auto&quot;</code></td>
-<td>Sandbox backend for dynamic verification. <code>&quot;auto&quot;</code> picks docker when available else process; <code>&quot;docker&quot;</code> requires docker; <code>&quot;process&quot;</code> runs in-process (same as <code>--unsafe-sandbox</code>).</td>
-</tr>
-<tr>
-<td><code>harden_profile</code></td>
-<td>string</td>
-<td><code>&quot;standard&quot;</code></td>
-<td>Process-backend hardening profile. <code>&quot;standard&quot;</code> engages <code>PR_SET_NO_NEW_PRIVS</code> + <code>setrlimit(RLIMIT_AS)</code> on Linux; <code>&quot;strict&quot;</code> adds namespace unshare, chroot to workdir, and a default-deny seccomp filter on Linux, plus <code>sandbox-exec</code> wrapping on macOS keyed off the finding&#39;s expected cap.</td>
-</tr>
 </tbody></table>
+<p>The scanner model also defines <code>verify</code> (true), <code>verify_all_confidence</code> (false), <code>verify_backend</code> (<code>&quot;auto&quot;</code>), and <code>harden_profile</code> (<code>&quot;standard&quot;</code>). The 0.9.0 file loader keeps their built-in defaults. Use the <a href="cli#dynamic-verification">scan flags</a> to select verification settings for a run.</p>
 <h3 id="database"><a class="docs-anchor" href="#database" aria-label="Link to database" data-pagefind-ignore>#</a><code>[database]</code></h3>
 <table>
 <thead>
@@ -523,9 +491,9 @@
 </tr>
 <tr>
 <td><code>max_results</code></td>
-<td>int | null</td>
-<td>null</td>
-<td>Cap number of findings; null = unlimited</td>
+<td>optional int</td>
+<td>unset</td>
+<td>Cap number of findings</td>
 </tr>
 <tr>
 <td><code>attack_surface_ranking</code></td>
@@ -535,15 +503,15 @@
 </tr>
 <tr>
 <td><code>min_score</code></td>
-<td>int | null</td>
-<td>null</td>
-<td>Minimum rank score to include; null = no minimum</td>
+<td>optional int</td>
+<td>unset</td>
+<td>Minimum rank score to include</td>
 </tr>
 <tr>
 <td><code>min_confidence</code></td>
-<td>string | null</td>
-<td>null</td>
-<td>Minimum confidence level (<code>&quot;low&quot;</code>, <code>&quot;medium&quot;</code>, <code>&quot;high&quot;</code>); null = no minimum</td>
+<td>optional string</td>
+<td>unset</td>
+<td>Minimum confidence level (<code>&quot;low&quot;</code>, <code>&quot;medium&quot;</code>, <code>&quot;high&quot;</code>)</td>
 </tr>
 <tr>
 <td><code>include_quality</code></td>
@@ -581,6 +549,12 @@
 <td><code>5</code></td>
 <td>Number of example locations stored in rollup findings</td>
 </tr>
+<tr>
+<td><code>require_converged</code></td>
+<td>bool</td>
+<td><code>false</code></td>
+<td>Drop findings with widening or analysis-bail notes. Keep flows with only under-report notes.</td>
+</tr>
 </tbody></table>
 <h3 id="performance"><a class="docs-anchor" href="#performance" aria-label="Link to performance" data-pagefind-ignore>#</a><code>[performance]</code></h3>
 <table>
@@ -594,14 +568,14 @@
 </thead>
 <tbody><tr>
 <td><code>max_depth</code></td>
-<td>int | null</td>
-<td>null</td>
-<td>Max filesystem traversal depth; null = unlimited</td>
+<td>optional int</td>
+<td>unset</td>
+<td>Max filesystem traversal depth</td>
 </tr>
 <tr>
 <td><code>min_depth</code></td>
-<td>int | null</td>
-<td>null</td>
+<td>optional int</td>
+<td>unset</td>
 <td>Min depth for reported entries (RESERVED)</td>
 </tr>
 <tr>
@@ -612,9 +586,9 @@
 </tr>
 <tr>
 <td><code>worker_threads</code></td>
-<td>int | null</td>
-<td>null</td>
-<td>Worker thread count; null/0 = auto-detect</td>
+<td>optional int</td>
+<td>unset</td>
+<td>File discovery thread count. Omit for automatic sizing</td>
 </tr>
 <tr>
 <td><code>batch_size</code></td>
@@ -636,8 +610,8 @@
 </tr>
 <tr>
 <td><code>scan_timeout_secs</code></td>
-<td>int | null</td>
-<td>null</td>
+<td>optional int</td>
+<td>unset</td>
 <td>Per-file timeout in seconds (RESERVED)</td>
 </tr>
 <tr>
@@ -662,7 +636,7 @@
 <td><code>enabled</code></td>
 <td>bool</td>
 <td><code>true</code></td>
-<td>Whether the serve command is enabled</td>
+<td>Reserved. Availability is controlled by the <code>serve</code> build feature</td>
 </tr>
 <tr>
 <td><code>host</code></td>
@@ -686,19 +660,19 @@
 <td><code>auto_reload</code></td>
 <td>bool</td>
 <td><code>true</code></td>
-<td>Auto-reload UI when scan results change</td>
+<td>Reserved. The UI subscribes to scan events</td>
 </tr>
 <tr>
 <td><code>persist_runs</code></td>
 <td>bool</td>
 <td><code>true</code></td>
-<td>Persist scan runs for history view</td>
+<td>Reserved. The server writes scan history to the project database when available</td>
 </tr>
 <tr>
 <td><code>max_saved_runs</code></td>
 <td>int</td>
 <td><code>50</code></td>
-<td>Maximum number of saved runs</td>
+<td>Maximum number of jobs retained in server memory</td>
 </tr>
 <tr>
 <td><code>triage_sync</code></td>
@@ -708,7 +682,7 @@
 </tr>
 </tbody></table>
 <h3 id="runs"><a class="docs-anchor" href="#runs" aria-label="Link to runs" data-pagefind-ignore>#</a><code>[runs]</code></h3>
-<p>Configuration for scan run persistence and history.</p>
+<p>These fields are accepted and validated. In 0.9.0 the server writes history and logs to the project database independently of this section.</p>
 <table>
 <thead>
 <tr>
@@ -786,6 +760,11 @@
 <td>Enable state analysis</td>
 </tr>
 <tr>
+<td><code>enable_auth_analysis</code></td>
+<td>bool</td>
+<td>Enable auth-state checks in the state engine</td>
+</tr>
+<tr>
 <td><code>default_format</code></td>
 <td>string</td>
 <td>Output format</td>
@@ -841,7 +820,7 @@
 </thead>
 <tbody><tr>
 <td><code>quick</code></td>
-<td>AST-only, medium+ severity</td>
+<td>AST mode, medium+ severity. On the CLI pass <code>--profile quick --mode ast</code></td>
 </tr>
 <tr>
 <td><code>full</code></td>
@@ -853,11 +832,11 @@
 </tr>
 <tr>
 <td><code>taint_only</code></td>
-<td>Taint analysis only</td>
+<td>CFG, taint, and enabled state checks. On the CLI pass <code>--profile taint_only --mode taint</code></td>
 </tr>
 <tr>
 <td><code>conservative_large_repo</code></td>
-<td>AST-only, high severity, 5 MiB file limit, depth 10</td>
+<td>AST mode, high severity, 5 MiB file limit, depth 10. On the CLI also pass <code>--mode ast</code></td>
 </tr>
 </tbody></table>
 <p>User-defined profiles with the same name as a built-in will override it.</p>
@@ -936,7 +915,7 @@ config/CLI surface is the stable path.</p>
 <td><code>enabled</code></td>
 <td>bool</td>
 <td><code>true</code></td>
-<td>Run the symex pipeline after taint; adds witness strings and symbolic verdicts</td>
+<td>Run symbolic analysis after taint. Builds without the <code>dynamic</code> feature retain the verdict and omit concrete input examples</td>
 </tr>
 <tr>
 <td><code>cross_file</code></td>
@@ -954,7 +933,7 @@ config/CLI surface is the stable path.</p>
 <td><code>smt</code></td>
 <td>bool</td>
 <td><code>true</code></td>
-<td>Use the SMT backend when nyx is built with the <code>smt</code> feature; ignored otherwise</td>
+<td>Use the SMT backend when built with <code>smt</code> or <code>smt-system-z3</code></td>
 </tr>
 </tbody></table>
 <p>CLI flag map (each pair is <code>--enable / --no-enable</code>):</p>
@@ -1010,10 +989,10 @@ config/CLI surface is the stable path.</p>
 <td><code>--max-pointsto &lt;N&gt;</code></td>
 </tr>
 </tbody></table>
-<p><strong>Engine-depth profile shortcut</strong>: instead of flipping individual toggles, pass <code>--engine-profile {fast,balanced,deep}</code> to set the whole stack at once.  Individual flags override the profile, so <code>--engine-profile fast --backwards-analysis</code> runs the fast stack with backwards analysis on.  See <code>docs/cli.md</code> for the exact toggle matrix.</p>
+<p><strong>Engine-depth profile shortcut</strong>: instead of flipping individual toggles, pass <code>--engine-profile {fast,balanced,deep}</code> to set the whole stack at once.  Individual flags override the profile, so <code>--engine-profile fast --backwards-analysis</code> runs the fast stack with backwards analysis on.  See the <a href="cli#engine-depth-profile">engine profile table</a>.</p>
 <p><strong>Explain effective engine</strong>: pass <code>--explain-engine</code> to print the resolved engine configuration (profile + config + CLI overrides) and exit without scanning.</p>
 <h3 id="chain"><a class="docs-anchor" href="#chain" aria-label="Link to chain" data-pagefind-ignore>#</a><code>[chain]</code></h3>
-<p>Bounded-DFS path search across taint findings. Emits multi-step attack chains when several findings link through shared SSA values or call edges.</p>
+<p>These defaults govern the chain search. In 0.9.0, the file loader keeps the built-in values for this section and for <code>output.show_chain_constituents</code> (true).</p>
 <table>
 <thead>
 <tr>
@@ -1043,7 +1022,7 @@ config/CLI surface is the stable path.</p>
 </tr>
 </tbody></table>
 <h3 id="telemetry"><a class="docs-anchor" href="#telemetry" aria-label="Link to telemetry" data-pagefind-ignore>#</a><code>[telemetry]</code></h3>
-<p>Sampling policy for the on-disk event log written by dynamic verification (<code>~/.cache/nyx/dynamic/events.jsonl</code>). Confirmed and Inconclusive verdicts are calibration-critical and kept by default; other verdict statuses can be downsampled to bound log growth. Decisions are seeded by <code>spec_hash</code> for determinism. See <code>docs/dynamic.md</code> for the on-disk schema and <code>NYX_NO_TELEMETRY=1</code> opt-out.</p>
+<p>Dynamic verification writes <code>dynamic/events.jsonl</code> in the platform’s Nyx cache directory (normally <code>~/.cache/nyx/</code> on Linux). Confirmed and Inconclusive verdicts are calibration-critical and kept by default; other verdict statuses can be downsampled to bound log growth. Decisions are seeded by <code>spec_hash</code> for determinism. See <code>docs/dynamic.md</code> for the on-disk schema and <code>NYX_NO_TELEMETRY=1</code> opt-out.</p>
 <table>
 <thead>
 <tr>
@@ -1102,7 +1081,7 @@ config/CLI surface is the stable path.</p>
   <span class="hljs-string">&quot;https://api.internal/&quot;</span>,
   <span class="hljs-string">&quot;https://telemetry.example.com/&quot;</span>,
 ]</code></pre>
-<p>For the sanitizer convention, source sensitivity gate, and per-language sink coverage, see <a href="detectors/taint#data_exfil-suppression-layers">Detectors / Taint / DATA_EXFIL</a>.</p>
+<p>For the sanitizer convention, source sensitivity gate, and per-language sink coverage, see <a href="detectors/taint#data-exfiltration-suppression-layers">Detectors / Taint / DATA_EXFIL</a>.</p>
 <h3 id="analysislanguagesslug"><a class="docs-anchor" href="#analysislanguagesslug" aria-label="Link to analysislanguagesslug" data-pagefind-ignore>#</a><code>[analysis.languages.&lt;slug&gt;]</code></h3>
 <p>Per-language custom rules. <code>&lt;slug&gt;</code> is one of: <code>rust</code>, <code>javascript</code>, <code>typescript</code>, <code>python</code>, <code>go</code>, <code>java</code>, <code>c</code>, <code>cpp</code>, <code>php</code>, <code>ruby</code>.</p>
 <table>
@@ -1129,6 +1108,7 @@ config/CLI surface is the stable path.</p>
 <td>Event handler function names</td>
 </tr>
 </tbody></table>
+<p>Use <code>[analysis.languages.&lt;slug&gt;.auth]</code> for framework authorization rules in <code>full</code> and <code>ast</code> modes. For example, setting <code>enabled = false</code> in <code>[analysis.languages.python.auth]</code> disables those checks for Python. <a href="auth#tuning">Authorization configuration</a></p>
 <p><strong>Rule object</strong>:</p>
 <pre><code class="hljs language-toml"><span class="hljs-section">[[analysis.languages.javascript.rules]]</span>
 <span class="hljs-attr">matchers</span> = [<span class="hljs-string">&quot;escapeHtml&quot;</span>]
@@ -1222,7 +1202,7 @@ nyx config show</code></pre>
 <p>To disable:</p>
 <pre><code class="hljs language-toml"><span class="hljs-section">[scanner]</span>
 <span class="hljs-attr">enable_state_analysis</span> = <span class="hljs-literal">false</span></code></pre>
-<p>State analysis requires <code>mode = &quot;full&quot;</code> or <code>mode = &quot;taint&quot;</code>. It has no effect in <code>mode = &quot;ast&quot;</code>.</p>
+<p>State checks run in <code>full</code>, <code>cfg</code>, and <code>taint</code> modes.</p>
 <p><strong>Tradeoffs</strong>:</p>
 <ul>
 <li>Additional per-function state-machine pass adds some scan time</li>
@@ -1241,21 +1221,27 @@ engine. No flag is needed; CI pipelines keep working across upgrades.</p>
 <pre><code class="hljs language-plain">engine <span class="hljs-keyword">version</span> changed (&lt;<span class="hljs-built_in">old</span>&gt; → &lt;<span class="hljs-built_in">new</span>&gt;), rebuilding <span class="hljs-keyword">index</span></code></pre>
 <p>If you see this once per upgrade it is working as intended. If you see it on
 every scan, the metadata row is not being persisted; file an issue.</p>
+<h3 id="settings-changes-are-handled-automatically"><a class="docs-anchor" href="#settings-changes-are-handled-automatically" aria-label="Link to settings-changes-are-handled-automatically" data-pagefind-ignore>#</a>Settings changes are handled automatically</h3>
+<p>Cached summaries depend on more than a file&#39;s bytes. The index also records
+a key built from the settings that change per-file results: custom label
+rules (<code>[analysis.languages.*]</code>), engine and detector options, the analysis
+mode, <code>min_severity</code>, <code>include_nonprod</code>, the state/auth switches, the
+frameworks detected from project manifests, and the build of the binary
+itself (a hash of the engine sources, so rebuilt development binaries with
+the same version number count as different engines). When the key differs
+from the one stored in the index, the cached per-file results are dropped
+and every file is analysed again. The rebuild is logged at <code>info</code> level:</p>
+<pre><code class="hljs language-plain">analysis settings <span class="hljs-section">changed</span>, dropping cached summaries</code></pre>
 <h3 id="forcing-a-reindex"><a class="docs-anchor" href="#forcing-a-reindex" aria-label="Link to forcing-a-reindex" data-pagefind-ignore>#</a>Forcing a reindex</h3>
 <p>Use <code>--index rebuild</code> to throw away the current project&#39;s cached summaries
-and re-run pass 1 against the current rules. Useful after editing
-<code>nyx.local</code> rules, after an upgrade that changed label definitions without
-changing the engine version, or when you want a known-clean baseline:</p>
+and re-run pass 1 against the current rules. Useful when you want a
+known-clean baseline:</p>
 <pre><code class="hljs language-bash">nyx scan --index rebuild .</code></pre>
 <p>This clears the current project&#39;s rows in <code>files</code>, <code>function_summaries</code>,
 <code>ssa_function_summaries</code>, and <code>ssa_function_bodies</code>; other projects sharing
 the same DB directory are untouched.</p>
 <h3 id="recovering-from-a-corrupt-database"><a class="docs-anchor" href="#recovering-from-a-corrupt-database" aria-label="Link to recovering-from-a-corrupt-database" data-pagefind-ignore>#</a>Recovering from a corrupt database</h3>
-<p>If the <code>.sqlite</code> file itself is damaged (e.g. from a killed scan or full
-disk) and <code>nyx scan</code> fails to open it, delete the file and let the next
-scan recreate it:</p>
-<pre><code class="hljs language-bash"><span class="hljs-built_in">rm</span> <span class="hljs-string">&quot;<span class="hljs-subst">$(nyx config path)</span>&quot;</span>/&lt;project&gt;.sqlite*</code></pre>
-<p>On the next scan Nyx builds a fresh index from scratch.</p>
+<p>Use <code>nyx index status .</code> to locate the project database. See <a href="installation#corrupt-database-recovery">corrupt database recovery</a> for the project-scoped reset procedure.</p>
 <hr>
 <h2 id="reserved-fields"><a class="docs-anchor" href="#reserved-fields" aria-label="Link to reserved-fields" data-pagefind-ignore>#</a>Reserved Fields</h2>
 <p>Some config fields are defined but not yet implemented. They are marked <code>(RESERVED)</code> in the default config and accept values without effect. Config files stay forward-compatible: settings start having an effect when the feature ships, with no edit needed.</p>
