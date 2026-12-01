@@ -477,7 +477,7 @@ console, JSON, or SARIF output with their <code>triage_state</code> and optional
 --severity <span class="hljs-string">&quot;&gt;= low&quot;</span>         <span class="hljs-comment"># All severities (case-insensitive)</span></code></pre>
 <p><strong>Deprecated aliases</strong>: <code>--high-only</code> (use <code>--severity HIGH</code>), <code>--include-nonprod</code> (use <code>--keep-nonprod-severity</code>).</p>
 <p><code>--fail-on</code> returns a non-zero exit code when the threshold trips, so CI jobs fail without further wiring:</p>
-<p align="center"><img src="assets/screenshots/docs/cli-failon.png" alt="nyx scan with --fail-on HIGH against a small fixture: three HIGH taint findings printed, followed by exit=1 from the shell" width="900"/></p><p>Quality-category and rollup-prone Low findings are filtered down by default. The footer tells you exactly what got dropped and which knob to turn:</p>
+<p align="center"><img src="assets/screenshots/docs/cli-failon.png" alt="Nyx reports high-severity findings in ledger-service. The shell shows exit status 1 for --fail-on HIGH." width="900"/></p><p>Quality-category and rollup-prone Low findings are filtered down by default. The footer tells you exactly what got dropped and which knob to turn:</p>
 <p align="center"><img src="assets/screenshots/docs/cli-rollup-tail.png" alt="nyx scan tail: warning '*' generated 57 issues; Suppressed 92 LOW/Quality findings; Active filters max_low=20, max_low_per_file=1, max_low_per_rule=10; Use --include-quality, --max-low, or --all to adjust" width="900"/></p><h3 id="analysis-engine-toggles"><a class="docs-anchor" href="#analysis-engine-toggles" aria-label="Link to analysis-engine-toggles" data-pagefind-ignore>#</a>Analysis Engine Toggles</h3>
 <p>Override the corresponding <code>[analysis.engine]</code> values in <code>nyx.conf</code> for a single run.  All default <strong>on</strong>; pass the <code>--no-*</code> variant to disable.</p>
 <table>
@@ -768,7 +768,7 @@ passed through.</p>
 <h3 id="nyx-index-status"><a class="docs-anchor" href="#nyx-index-status" aria-label="Link to nyx-index-status" data-pagefind-ignore>#</a><code>nyx index status</code></h3>
 <pre><code class="hljs language-plain">nyx <span class="hljs-built_in">index</span> <span class="hljs-keyword">status</span> [PATH]</code></pre>
 <p>Display index statistics (file count, size, last modified) for the given path.</p>
-<p align="center"><img src="assets/screenshots/docs/cli-idxstatus.png" alt="nyx index status output: project name, index path under the platform config dir, exists/size/modified fields" width="900"/></p><hr>
+<p align="center"><img src="assets/screenshots/docs/cli-idxstatus.png" alt="Nyx shows the ledger-service SQLite index path, last indexed time, and file size." width="900"/></p><hr>
 <h2 id="nyx-list"><a class="docs-anchor" href="#nyx-list" aria-label="Link to nyx-list" data-pagefind-ignore>#</a><code>nyx list</code></h2>
 <pre><code class="hljs language-plain"><span class="hljs-attribute">nyx</span> list<span class="hljs-meta"> [-v]</span></code></pre>
 <p>List all indexed projects.</p>
@@ -892,8 +892,8 @@ passed through.</p>
 <h2 id="nyx-config"><a class="docs-anchor" href="#nyx-config" aria-label="Link to nyx-config" data-pagefind-ignore>#</a><code>nyx config</code></h2>
 <p>Manage configuration.</p>
 <h3 id="nyx-config-show"><a class="docs-anchor" href="#nyx-config-show" aria-label="Link to nyx-config-show" data-pagefind-ignore>#</a><code>nyx config show</code></h3>
-<p>Print the effective merged configuration as TOML. Useful for sanity-checking what the scanner is actually using after <code>nyx.conf</code> and <code>nyx.local</code> merge:</p>
-<p align="center"><img src="assets/screenshots/docs/cli-configshow.png" alt="nyx config show output: TOML dump of the merged scanner config showing [scanner] mode/min_severity/excluded_extensions/excluded_directories, [database] settings, and resolved engine toggles" width="900"/></p><h3 id="nyx-config-path"><a class="docs-anchor" href="#nyx-config-path" aria-label="Link to nyx-config-path" data-pagefind-ignore>#</a><code>nyx config path</code></h3>
+<p>Show configuration overrides as TOML. Use <code>nyx config show --all</code> to see the full effective configuration.</p>
+<p align="center"><img src="assets/screenshots/docs/cli-configshow.png" alt="Nyx lists four overrides for backwards analysis, the low-severity finding limit, minimum severity, and scan mode." width="900"/></p><h3 id="nyx-config-path"><a class="docs-anchor" href="#nyx-config-path" aria-label="Link to nyx-config-path" data-pagefind-ignore>#</a><code>nyx config path</code></h3>
 <p>Print the configuration directory path.</p>
 <h3 id="nyx-config-add-rule"><a class="docs-anchor" href="#nyx-config-add-rule" aria-label="Link to nyx-config-add-rule" data-pagefind-ignore>#</a><code>nyx config add-rule</code></h3>
 <pre><code class="hljs language-plain">nyx config<span class="hljs-built_in"> add-rule </span>--lang &lt;LANG&gt; --matcher &lt;MATCHER&gt; --kind &lt;KIND&gt; --cap &lt;CAP&gt;</code></pre>

@@ -261,7 +261,7 @@
 <pre><code class="hljs language-bash">nyx scan ./my-project</code></pre>
 <p>First run builds a SQLite index under <code>.nyx/</code>; later runs skip files whose content hash hasn&#39;t changed. Default builds also verify Medium and High confidence findings in a sandbox. Use <code>--no-verify</code> when you want a static-only local loop.</p>
 <h2 id="what-a-finding-looks-like"><a class="docs-anchor" href="#what-a-finding-looks-like" aria-label="Link to what-a-finding-looks-like" data-pagefind-ignore>#</a>What a finding looks like</h2>
-<p align="center"><img src="assets/screenshots/cli-scan.png" alt="nyx scan output: HIGH taint flows from req.params.user, req.query.url, and req.query.path into exec/fetch/fs.readFileSync, framed by the brand mint-cyan gradient" width="900"/></p><p>The same scan in console form:</p>
+<p align="center"><img src="assets/screenshots/cli-scan.png" alt="Terminal output from scanning ledger-service shows findings in its TypeScript source." width="900"/></p><p>The same scan in console form:</p>
 <pre><code class="hljs language-plain">/tmp/demo/cmdi_direct<span class="hljs-selector-class">.py</span>
   <span class="hljs-number">6</span>:<span class="hljs-number">5</span>  ✖ <span class="hljs-selector-attr">[HIGH]</span> taint-unsanitised-<span class="hljs-attribute">flow</span> (source <span class="hljs-number">5</span>:<span class="hljs-number">11</span>)  (Score: <span class="hljs-number">81</span>, Confidence: High)
       Unsanitised user <span class="hljs-selector-tag">input</span> flows from request<span class="hljs-selector-class">.args</span><span class="hljs-selector-class">.get</span> → os<span class="hljs-selector-class">.system</span>
