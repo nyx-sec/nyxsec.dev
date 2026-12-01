@@ -51,7 +51,7 @@ const DOC_SETS = [
     licenseUrl: "https://spdx.org/licenses/GPL-3.0-or-later.html",
     packageUrl: "https://crates.io/crates/nyx-scanner",
     rustdocsUrl: "https://docs.rs/nyx-scanner/latest/nyx_scanner/",
-    releaseNotesUrl: `${SITE_URL}/news/nyx-0-7-0`,
+    releaseNotesUrl: `${SITE_URL}/docs/nyx/changelog`,
     featureList: [
       "Cross-file interprocedural taint analysis",
       "Local browser triage UI",

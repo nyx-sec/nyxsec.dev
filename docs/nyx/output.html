@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Output Formats | Nyx docs</title>
     <meta name="description" content="Nyx supports three output formats, selected with --format or output.defaultformat in config." />
-    <meta name="keywords" content="Nyx, Nyx scanner, SAST, static analysis, Rust security scanner, local-first SAST, Using nyx, Output Formats, go, taint, cfg, Taint" />
+    <meta name="keywords" content="Nyx, Nyx scanner, SAST, static analysis, Rust security scanner, local-first SAST, Using nyx, Output Formats, go, Taint, JSON, json" />
     <meta name="author" content="Eli Peter" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -135,7 +135,7 @@
       "downloadUrl": "https://crates.io/crates/nyx-scanner",
       "installUrl": "https://nyxsec.dev/docs/nyx/installation",
       "softwareHelp": "https://nyxsec.dev/docs/nyx/",
-      "releaseNotes": "https://nyxsec.dev/news/nyx-0-7-0",
+      "releaseNotes": "https://nyxsec.dev/docs/nyx/changelog",
       "license": "https://spdx.org/licenses/GPL-3.0-or-later.html",
       "description": "Documentation for Nyx Scanner, the open-source, local-first SAST scanner written in Rust. Quickstart, CLI reference, detectors, configuration, and language coverage.",
       "featureList": [
@@ -261,12 +261,10 @@
 <p>Nyx supports three output formats, selected with <code>--format</code> or <code>output.default_format</code> in config.</p>
 <h2 id="console-default"><a class="docs-anchor" href="#console-default" aria-label="Link to console-default" data-pagefind-ignore>#</a>Console (default)</h2>
 <p>Human-readable, color-coded output to stdout. Status messages go to stderr.</p>
-<pre><code class="hljs language-plain"><span class="hljs-selector-attr">[HIGH]</span>   <span class="hljs-selector-tag">taint-unsanitised-flow</span> (source <span class="hljs-number">5</span>:<span class="hljs-number">11</span>)  <span class="hljs-selector-tag">src</span>/<span class="hljs-selector-tag">handler</span><span class="hljs-selector-class">.rs</span>:<span class="hljs-number">12</span>:<span class="hljs-number">5</span> (<span class="hljs-attribute">Score</span>: <span class="hljs-number">76</span>, <span class="hljs-attribute">Confidence</span>: High)
-         <span class="hljs-selector-tag">Source</span>: <span class="hljs-selector-tag">env</span>::<span class="hljs-selector-tag">var</span>(<span class="hljs-string">&quot;CMD&quot;</span>) → <span class="hljs-selector-tag">Command</span>::<span class="hljs-selector-tag">new</span>(<span class="hljs-string">&quot;sh&quot;</span>)<span class="hljs-selector-class">.arg</span>(<span class="hljs-string">&quot;-c&quot;</span>)
-
-<span class="hljs-selector-attr">[MEDIUM]</span> <span class="hljs-selector-tag">cfg-unguarded-sink</span>                    <span class="hljs-selector-tag">src</span>/<span class="hljs-selector-tag">handler</span><span class="hljs-selector-class">.rs</span>:<span class="hljs-number">12</span>:<span class="hljs-number">5</span> (<span class="hljs-attribute">Score</span>: <span class="hljs-number">35</span>, <span class="hljs-attribute">Confidence</span>: Medium)
-
-<span class="hljs-selector-attr">[LOW]</span>    <span class="hljs-selector-tag">rs</span><span class="hljs-selector-class">.quality</span><span class="hljs-selector-class">.unwrap</span>                     <span class="hljs-selector-tag">src</span>/<span class="hljs-selector-tag">lib</span><span class="hljs-selector-class">.rs</span>:<span class="hljs-number">88</span>:<span class="hljs-number">5</span> (<span class="hljs-attribute">Score</span>: <span class="hljs-number">10</span>, <span class="hljs-attribute">Confidence</span>: High)</code></pre>
+<p>For example, <code>--include-quality</code> includes this finding from the <a href="quickstart#what-a-finding-looks-like">quick start</a>. The file path is shortened here.</p>
+<pre><code class="hljs language-text">/work/ledger/lib.rs
+  2:11  ● [LOW] rs.quality.unwrap  (Score: 14, Confidence: High)
+      .unwrap() panics on None/Err</code></pre>
 <h3 id="severity-indicators"><a class="docs-anchor" href="#severity-indicators" aria-label="Link to severity-indicators" data-pagefind-ignore>#</a>Severity indicators</h3>
 <table>
 <thead>
@@ -315,14 +313,14 @@
 </tr>
 </tbody></table>
 <h3 id="score"><a class="docs-anchor" href="#score" aria-label="Link to score" data-pagefind-ignore>#</a>Score</h3>
-<p>With attack-surface ranking enabled (the default), each finding shows a <code>Score</code>; higher scores mean greater exploitability. Scoring formula: <a href="detectors">Detector Overview</a>.</p>
+<p>With attack-surface ranking enabled (the default), higher scores indicate higher review priority. The score combines severity with available evidence, including route exposure when known. <a href="detectors">Detector overview</a></p>
 <h3 id="rollup-findings"><a class="docs-anchor" href="#rollup-findings" aria-label="Link to rollup-findings" data-pagefind-ignore>#</a>Rollup findings</h3>
 <p>High-frequency LOW Quality findings (e.g. <code>rs.quality.unwrap</code>) are grouped by <code>(file, rule)</code>:</p>
 <pre><code class="hljs language-plain">  <span class="hljs-number">21</span>:<span class="hljs-number">10</span>  ● <span class="hljs-selector-attr">[LOW]</span>   rs<span class="hljs-selector-class">.quality</span><span class="hljs-selector-class">.unwrap</span>
       rs<span class="hljs-selector-class">.quality</span><span class="hljs-selector-class">.unwrap</span> (<span class="hljs-number">38</span> occurrences)
       Examples: <span class="hljs-number">21</span>:<span class="hljs-number">10</span>, <span class="hljs-number">50</span>:<span class="hljs-number">10</span>, <span class="hljs-number">79</span>:<span class="hljs-number">10</span>, <span class="hljs-number">105</span>:<span class="hljs-number">10</span>, <span class="hljs-number">134</span>:<span class="hljs-number">10</span>
       Run: nyx scan <span class="hljs-attr">--show-instances</span> rs<span class="hljs-selector-class">.quality</span>.unwrap</code></pre>
-<p>A rollup counts as <strong>one finding</strong> for LOW budget enforcement. <code>--show-instances &lt;RULE&gt;</code> expands a specific rule; <code>--all</code> disables rollups entirely.</p>
+<p>A rollup counts as one finding toward the LOW budgets. For a Quality rule, pass <code>--include-quality --show-instances &lt;RULE&gt;</code> to expand the group. The LOW budgets still apply. Use <code>--all</code> to disable both budgets and rollups.</p>
 <h3 id="suppression-footer"><a class="docs-anchor" href="#suppression-footer" aria-label="Link to suppression-footer" data-pagefind-ignore>#</a>Suppression footer</h3>
 <p>When the prioritization pipeline suppresses findings, a footer is shown:</p>
 <pre><code class="hljs language-plain"><span class="hljs-attribute">Suppressed</span> <span class="hljs-number">195</span> LOW/Quality findings.
@@ -365,55 +363,26 @@
 <td>Baseline comparison, only when <code>--baseline</code> is used</td>
 </tr>
 </tbody></table>
+<p>Selected fields from the same static scan:</p>
 <pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
   <span class="hljs-attr">&quot;findings&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
     <span class="hljs-punctuation">{</span>
-      <span class="hljs-attr">&quot;path&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;src/handler.rs&quot;</span><span class="hljs-punctuation">,</span>
-      <span class="hljs-attr">&quot;line&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">12</span><span class="hljs-punctuation">,</span>
-      <span class="hljs-attr">&quot;col&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5</span><span class="hljs-punctuation">,</span>
-      <span class="hljs-attr">&quot;severity&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;High&quot;</span><span class="hljs-punctuation">,</span>
-      <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;taint-unsanitised-flow (source 5:11)&quot;</span><span class="hljs-punctuation">,</span>
-      <span class="hljs-attr">&quot;path_validated&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
-      <span class="hljs-attr">&quot;labels&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
-        <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;Source&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;env::var(\&quot;CMD\&quot;) at 5:11&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
-        <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;Sink&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;Command::new(\&quot;sh\&quot;).arg(\&quot;-c\&quot;)&quot;</span><span class="hljs-punctuation">]</span>
-      <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;path&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/work/ledger/lib.rs&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;line&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;col&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">11</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;severity&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Low&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;rs.quality.unwrap&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;category&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Quality&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;message&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;.unwrap() panics on None/Err&quot;</span><span class="hljs-punctuation">,</span>
       <span class="hljs-attr">&quot;confidence&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;High&quot;</span><span class="hljs-punctuation">,</span>
-      <span class="hljs-attr">&quot;evidence&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
-        <span class="hljs-attr">&quot;source&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
-          <span class="hljs-attr">&quot;path&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;src/handler.rs&quot;</span><span class="hljs-punctuation">,</span>
-          <span class="hljs-attr">&quot;line&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5</span><span class="hljs-punctuation">,</span>
-          <span class="hljs-attr">&quot;col&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">11</span><span class="hljs-punctuation">,</span>
-          <span class="hljs-attr">&quot;kind&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;source&quot;</span><span class="hljs-punctuation">,</span>
-          <span class="hljs-attr">&quot;snippet&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;env::var(\&quot;CMD\&quot;)&quot;</span>
-        <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
-        <span class="hljs-attr">&quot;sink&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
-          <span class="hljs-attr">&quot;path&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;src/handler.rs&quot;</span><span class="hljs-punctuation">,</span>
-          <span class="hljs-attr">&quot;line&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">12</span><span class="hljs-punctuation">,</span>
-          <span class="hljs-attr">&quot;col&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5</span><span class="hljs-punctuation">,</span>
-          <span class="hljs-attr">&quot;kind&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;sink&quot;</span><span class="hljs-punctuation">,</span>
-          <span class="hljs-attr">&quot;snippet&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Command::new(\&quot;sh\&quot;)&quot;</span>
-        <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
-        <span class="hljs-attr">&quot;notes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;source_kind:EnvironmentConfig&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
-        <span class="hljs-attr">&quot;dynamic_verdict&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
-          <span class="hljs-attr">&quot;finding_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;a3b12f0c91e04420&quot;</span><span class="hljs-punctuation">,</span>
-          <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Confirmed&quot;</span><span class="hljs-punctuation">,</span>
-          <span class="hljs-attr">&quot;triggered_payload&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;cmdi-echo-marker&quot;</span>
-        <span class="hljs-punctuation">}</span>
-      <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
-      <span class="hljs-attr">&quot;rank_score&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">76.0</span><span class="hljs-punctuation">,</span>
-      <span class="hljs-attr">&quot;rank_reason&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
-        <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;severity_base&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;60&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
-        <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;analysis_kind&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;10&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
-        <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;source_kind&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;5&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
-        <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;evidence_count&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">]</span>
-      <span class="hljs-punctuation">]</span>
+      <span class="hljs-attr">&quot;rank_score&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">14.0</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;rank_reason&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">[</span><span class="hljs-string">&quot;severity&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;10&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;evidence&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;1&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;confidence&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;3&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">]</span>
     <span class="hljs-punctuation">}</span>
   <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">&quot;chains&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">&quot;dynamic_verification&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
-    <span class="hljs-attr">&quot;total&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
-    <span class="hljs-attr">&quot;confirmed&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;total&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;confirmed&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;partially_confirmed&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;not_confirmed&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;inconclusive&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
@@ -434,7 +403,7 @@
 <td><code>path</code></td>
 <td>string</td>
 <td>yes</td>
-<td>File path relative to scan root</td>
+<td>Reported file path. CLI scans can emit absolute paths</td>
 </tr>
 <tr>
 <td><code>line</code></td>
@@ -482,7 +451,7 @@
 <td><code>message</code></td>
 <td>string</td>
 <td>no</td>
-<td>Human-readable context (state analysis findings)</td>
+<td>Human-readable description of the finding</td>
 </tr>
 <tr>
 <td><code>labels</code></td>
@@ -521,6 +490,36 @@
 <td>Rollup data when findings are grouped (see below)</td>
 </tr>
 <tr>
+<td><code>stable_hash</code></td>
+<td>integer</td>
+<td>no</td>
+<td>64-bit baseline key derived from rule ID, reported path, location, and sink capabilities</td>
+</tr>
+<tr>
+<td><code>finding_id</code></td>
+<td>string</td>
+<td>no</td>
+<td>Finding identifier used to reference taint paths</td>
+</tr>
+<tr>
+<td><code>alternative_finding_ids</code></td>
+<td>array</td>
+<td>no</td>
+<td>Identifiers of related taint paths</td>
+</tr>
+<tr>
+<td><code>exposure</code></td>
+<td>object</td>
+<td>no</td>
+<td>Route that can reach the finding</td>
+</tr>
+<tr>
+<td><code>triage_state</code>, <code>triage_note</code></td>
+<td>string</td>
+<td>no</td>
+<td>Repository review state and note, when present</td>
+</tr>
+<tr>
 <td><code>chain_member_of</code></td>
 <td>int</td>
 <td>no</td>
@@ -538,7 +537,7 @@
 </thead>
 <tbody><tr>
 <td><code>High</code></td>
-<td>Strong signal: taint-confirmed flow, definite state violation</td>
+<td>Strong evidence for the reported condition, such as a definite state violation</td>
 </tr>
 <tr>
 <td><code>Medium</code></td>
@@ -546,7 +545,7 @@
 </tr>
 <tr>
 <td><code>Low</code></td>
-<td>Weak signal: AST pattern match, possible resource leak, degraded analysis</td>
+<td>Weak or degraded evidence, such as a possible resource leak</td>
 </tr>
 </tbody></table>
 <h3 id="evidence-object"><a class="docs-anchor" href="#evidence-object" aria-label="Link to evidence-object" data-pagefind-ignore>#</a>Evidence object</h3>
@@ -583,6 +582,21 @@
 <td><code>state</code></td>
 <td>object</td>
 <td>State-machine evidence (machine, subject, from_state, to_state)</td>
+</tr>
+<tr>
+<td><code>source_kind</code></td>
+<td>string</td>
+<td>Classification of the taint source when known</td>
+</tr>
+<tr>
+<td><code>flow_steps</code></td>
+<td>array</td>
+<td>Recorded steps from the source to the sink</td>
+</tr>
+<tr>
+<td><code>engine_notes</code></td>
+<td>array</td>
+<td>Analysis events such as widening, truncation, or parse timeout</td>
 </tr>
 <tr>
 <td><code>notes</code></td>
@@ -701,7 +715,7 @@
 <h2 id="sarif-static-analysis-results-interchange-format"><a class="docs-anchor" href="#sarif-static-analysis-results-interchange-format" aria-label="Link to sarif-static-analysis-results-interchange-format" data-pagefind-ignore>#</a>SARIF (Static Analysis Results Interchange Format)</h2>
 <p>SARIF 2.1.0 JSON, suitable for GitHub Code Scanning and other SARIF-compatible tools.</p>
 <pre><code class="hljs language-bash">nyx scan . --format sarif &gt; results.sarif</code></pre>
-<p>The output carries tool metadata (Nyx name and version), a rule entry per rule
+<p>SARIF uses project-relative artifact URIs when possible. The output carries tool metadata (Nyx name and version), a rule entry per rule
 ID with description and severity mapping, and one result per finding with
 location, message, and properties. Result properties include <code>category</code> and
 optionally <code>confidence</code>, <code>rollup.count</code>, and <code>nyx_dynamic_verdict</code>. A dynamic
@@ -710,13 +724,27 @@ verdict status, when present, is added as
 locations in <code>relatedLocations</code>, and file paths referenced by findings are
 emitted as artifacts.</p>
 <h3 id="github-code-scanning-integration"><a class="docs-anchor" href="#github-code-scanning-integration" aria-label="Link to github-code-scanning-integration" data-pagefind-ignore>#</a>GitHub Code Scanning integration</h3>
-<pre><code class="hljs language-yaml"><span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Run</span> <span class="hljs-string">Nyx</span>
-  <span class="hljs-attr">run:</span> <span class="hljs-string">nyx</span> <span class="hljs-string">scan</span> <span class="hljs-string">.</span> <span class="hljs-string">--format</span> <span class="hljs-string">sarif</span> <span class="hljs-string">&gt;</span> <span class="hljs-string">results.sarif</span>
+<p>Save this workflow under <code>.github/workflows/nyx.yml</code> in a repository with GitHub Code Scanning enabled.</p>
+<pre><code class="hljs language-yaml"><span class="hljs-attr">name:</span> <span class="hljs-string">Nyx</span>
+<span class="hljs-attr">on:</span> [<span class="hljs-string">push</span>, <span class="hljs-string">pull_request</span>]
 
-<span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Upload</span> <span class="hljs-string">SARIF</span>
-  <span class="hljs-attr">uses:</span> <span class="hljs-string">github/codeql-action/upload-sarif@v3</span>
-  <span class="hljs-attr">with:</span>
-    <span class="hljs-attr">sarif_file:</span> <span class="hljs-string">results.sarif</span></code></pre>
+<span class="hljs-attr">permissions:</span>
+  <span class="hljs-attr">contents:</span> <span class="hljs-string">read</span>
+  <span class="hljs-attr">security-events:</span> <span class="hljs-string">write</span>
+
+<span class="hljs-attr">jobs:</span>
+  <span class="hljs-attr">scan:</span>
+    <span class="hljs-attr">runs-on:</span> <span class="hljs-string">ubuntu-latest</span>
+    <span class="hljs-attr">steps:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">uses:</span> <span class="hljs-string">actions/checkout@v7</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Install</span> <span class="hljs-string">Nyx</span>
+        <span class="hljs-attr">run:</span> <span class="hljs-string">cargo</span> <span class="hljs-string">install</span> <span class="hljs-string">--locked</span> <span class="hljs-string">nyx-scanner</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Scan</span>
+        <span class="hljs-attr">run:</span> <span class="hljs-string">nyx</span> <span class="hljs-string">scan</span> <span class="hljs-string">.</span> <span class="hljs-string">--no-verify</span> <span class="hljs-string">--format</span> <span class="hljs-string">sarif</span> <span class="hljs-string">&gt;</span> <span class="hljs-string">results.sarif</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Upload</span> <span class="hljs-string">SARIF</span>
+        <span class="hljs-attr">uses:</span> <span class="hljs-string">github/codeql-action/upload-sarif@v4</span>
+        <span class="hljs-attr">with:</span>
+          <span class="hljs-attr">sarif_file:</span> <span class="hljs-string">results.sarif</span></code></pre>
 <hr>
 <h2 id="exit-codes"><a class="docs-anchor" href="#exit-codes" aria-label="Link to exit-codes" data-pagefind-ignore>#</a>Exit Codes</h2>
 <table>
@@ -728,19 +756,19 @@ emitted as artifacts.</p>
 </thead>
 <tbody><tr>
 <td><code>0</code></td>
-<td>Scan completed successfully; no findings matched <code>--fail-on</code> threshold</td>
+<td>Successful scan with no gate violations</td>
 </tr>
 <tr>
 <td><code>1</code></td>
-<td><code>--fail-on</code> threshold breached (at least one finding meets or exceeds the specified severity)</td>
+<td>An active finding met <code>--fail-on</code>, or the command failed (for example, an unreadable path or invalid config)</td>
 </tr>
 <tr>
 <td><code>2</code></td>
-<td><code>--gate</code> policy tripped (e.g. <code>no-new-confirmed</code> saw a new Confirmed finding, or <code>resolve-all-confirmed</code> saw a previously Confirmed finding still open)</td>
+<td>A baseline <code>--gate</code> policy was violated, or the CLI rejected the arguments</td>
 </tr>
 <tr>
 <td>Other non-zero</td>
-<td>Error (I/O, config, database, parse error)</td>
+<td>Command failure</td>
 </tr>
 </tbody></table>
 <p>Without <code>--fail-on</code> or <code>--gate</code>, Nyx always exits <code>0</code> on a successful scan regardless of findings count.</p>
@@ -755,7 +783,7 @@ checkout paths in local runs and CI.</p>
 <li><code>false_positive</code>, <code>accepted_risk</code>, <code>suppressed</code>, and <code>fixed</code> findings are
 excluded from output and <code>--fail-on</code> checks by default.</li>
 <li><code>--show-suppressed</code> includes terminal triage findings and emits
-<code>triage_state</code> plus <code>triage_note</code> when present.</li>
+<code>triage_state</code> plus <code>triage_note</code> when present. They remain excluded from <code>--fail-on</code>.</li>
 </ul>
 <p><code>nyx serve</code> reads and writes the same file when triage sync is enabled, so
 browser triage and CI gating use the same decisions.</p>
@@ -786,12 +814,21 @@ browser triage and CI gating use the same decisions.</p>
 </tr>
 </tbody></table>
 <h3 id="non-production-severity-downgrade"><a class="docs-anchor" href="#non-production-severity-downgrade" aria-label="Link to non-production-severity-downgrade" data-pagefind-ignore>#</a>Non-production severity downgrade</h3>
-<p>By default, findings in paths matching common non-production patterns (<code>tests/</code>, <code>test/</code>, <code>vendor/</code>, <code>build/</code>, <code>examples/</code>, <code>benchmarks/</code>) are downgraded by one tier:</p>
+<p>By default, findings in non-production files are downgraded by one tier:</p>
 <ul>
 <li>High → Medium</li>
 <li>Medium → Low</li>
 <li>Low → Low (unchanged)</li>
 </ul>
+<p>A file counts as non-production when its path <strong>relative to the scan root</strong> has:</p>
+<ul>
+<li>a directory such as <code>tests/</code>, <code>test/</code>, <code>__tests__/</code>, <code>fixtures/</code>, <code>vendor/</code>, <code>build/</code>, <code>scripts/</code>, <code>docs/</code>, <code>examples/</code>, <code>benches/</code> or <code>benchmarks/</code>;</li>
+<li>for Ruby and JS/TS files, a <code>spec/</code> directory (RSpec, Jasmine); for Ruby files, Cucumber&#39;s <code>features/step_definitions/</code> or <code>features/support/</code>;</li>
+<li>a test file name: <code>_test.go</code>, <code>_spec.rb</code>, <code>_test.rb</code>, <code>*.test.ts</code>, <code>*.spec.js</code>, <code>test_*.py</code>, <code>*_test.py</code>, <code>conftest.py</code>, <code>*Test.java</code>, <code>*Test.php</code>, and the other language conventions.</li>
+</ul>
+<p>Directories above the scan root do not count, so scanning a checkout under <code>/opt/build/repo</code> or <code>~/test/app</code> keeps full severity.</p>
+<p>The downgrade follows the file the flow was found in: a flow whose source is in a test file keeps the downgrade even when its reported location is the callee&#39;s sink in a production file.</p>
+<p>Go auth findings (<code>go.auth.*</code>) are not reported in <code>_test.go</code> files: Go never builds them into a non-test binary, so no request can reach them. <code>--keep-nonprod-severity</code> reports them as well.</p>
 <p>Use <code>--keep-nonprod-severity</code> to disable this behavior.</p>
 <hr>
 <h2 id="inline-suppressions"><a class="docs-anchor" href="#inline-suppressions" aria-label="Link to inline-suppressions" data-pagefind-ignore>#</a>Inline Suppressions</h2>
@@ -817,10 +854,12 @@ browser triage and CI gating use the same decisions.</p>
 <td><code>// nyx:ignore ...</code>, <code># nyx:ignore ...</code>, or <code>/* nyx:ignore ... */</code></td>
 </tr>
 </tbody></table>
+<p>Directives work in every file extension Nyx scans for the language (<code>.jsx</code>, <code>.tsx</code>, <code>.cc</code>, <code>.cxx</code>, <code>.hpp</code>, <code>.hh</code>, and so on). Rust lifetimes (<code>&amp;&#39;static str</code>) on the same line do not hide a directive.</p>
+<p>Inline suppressions apply to every scan front end: <code>nyx scan</code> (indexed or not) and <code>nyx serve</code>, where suppressed findings show with the <code>suppressed</code> status.</p>
 <h3 id="directive-forms"><a class="docs-anchor" href="#directive-forms" aria-label="Link to directive-forms" data-pagefind-ignore>#</a>Directive forms</h3>
-<pre><code class="hljs language-python">x = dangerous()  <span class="hljs-comment"># nyx:ignore taint-unsanitised-flow     (suppresses this line)</span>
-<span class="hljs-comment"># nyx:ignore-next-line taint-unsanitised-flow</span>
-x = dangerous()                                           (suppressed by the comment above)</code></pre>
+<pre><code class="hljs language-rust"><span class="hljs-keyword">let</span> <span class="hljs-variable">a</span> = first.<span class="hljs-title function_ invoke__">unwrap</span>(); <span class="hljs-comment">// nyx:ignore rs.quality.unwrap</span>
+<span class="hljs-comment">// nyx:ignore-next-line rs.quality.unwrap</span>
+<span class="hljs-keyword">let</span> <span class="hljs-variable">b</span> = second.<span class="hljs-title function_ invoke__">unwrap</span>();</code></pre>
 <ul>
 <li><code>nyx:ignore &lt;RULE_ID&gt;</code> suppresses findings on the <strong>same line</strong> as the comment.</li>
 <li><code>nyx:ignore-next-line &lt;RULE_ID&gt;</code> suppresses findings on the <strong>next line</strong>.</li>
@@ -834,9 +873,9 @@ x = dangerous()                                           (suppressed by the com
 <li>Taint IDs are canonicalized: <code>nyx:ignore taint-unsanitised-flow</code> matches <code>taint-unsanitised-flow (source 5:1)</code> (parenthetical suffix stripped).</li>
 </ul>
 <h3 id="console-behavior"><a class="docs-anchor" href="#console-behavior" aria-label="Link to console-behavior" data-pagefind-ignore>#</a>Console behavior</h3>
-<p>Suppressed findings are hidden entirely by default. With <code>--show-suppressed</code> they appear dimmed with a <code>[SUPPRESSED]</code> tag, and the summary shows <code>&quot;N issues (M suppressed)&quot;</code>.</p>
+<p>Suppressed findings are hidden entirely by default. With <code>--show-suppressed</code> they appear dimmed with a <code>[SUPPRESSED]</code> tag, and the summary includes the suppressed/triaged count.</p>
 <h3 id="json-sarif-behavior"><a class="docs-anchor" href="#json-sarif-behavior" aria-label="Link to json-sarif-behavior" data-pagefind-ignore>#</a>JSON / SARIF behavior</h3>
-<p>Suppressed findings are excluded from JSON/SARIF output by default. <code>--show-suppressed</code> includes them with these additional fields:</p>
+<p>Both formats omit inline-suppressed findings by default. With <code>--show-suppressed</code>, JSON includes the following metadata. SARIF includes the result without the inline suppression metadata.</p>
 <pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
   <span class="hljs-attr">&quot;suppressed&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">&quot;suppression&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>

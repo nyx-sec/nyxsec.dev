@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Changelog | Nyx docs</title>
     <meta name="description" content="All notable changes to Nyx are documented here. The format is based on Keep a Changelog and the project follows Semantic Versioning. For where Nyx is going..." />
-    <meta name="keywords" content="Nyx, Nyx scanner, SAST, static analysis, Rust security scanner, local-first SAST, Project, Changelog, Go, WebSocket, JSON, json" />
+    <meta name="keywords" content="Nyx, Nyx scanner, SAST, static analysis, Rust security scanner, local-first SAST, Project, Changelog, FastAPI, Rust, Java, java" />
     <meta name="author" content="Eli Peter" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -134,7 +134,7 @@
       "downloadUrl": "https://crates.io/crates/nyx-scanner",
       "installUrl": "https://nyxsec.dev/docs/nyx/installation",
       "softwareHelp": "https://nyxsec.dev/docs/nyx/",
-      "releaseNotes": "https://nyxsec.dev/news/nyx-0-7-0",
+      "releaseNotes": "https://nyxsec.dev/docs/nyx/changelog",
       "license": "https://spdx.org/licenses/GPL-3.0-or-later.html",
       "description": "Documentation for Nyx Scanner, the open-source, local-first SAST scanner written in Rust. Quickstart, CLI reference, detectors, configuration, and language coverage.",
       "featureList": [
@@ -258,6 +258,99 @@
           <div class="docs-prose" data-pagefind-body>
 <h1 id="changelog"><a class="docs-anchor" href="#changelog" aria-label="Link to changelog" data-pagefind-ignore>#</a>Changelog</h1>
 <p>All notable changes to Nyx are documented here. The format is based on <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a> and the project follows <a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>. For where Nyx is going, see the <a href="roadmap">Roadmap</a>.</p>
+<h2 id="090---2026-12-01"><a class="docs-anchor" href="#090---2026-12-01" aria-label="Link to 090---2026-12-01" data-pagefind-ignore>#</a>[0.9.0] - 2026-12-01</h2>
+<p>Nyx now checks independent files in parallel. A full scan of Keycloak went from 11 minutes to about 30 seconds, Ghost from 304 seconds to about 19, and Strapi from 140 seconds to about 14. Gogs and Roundcube finished within the scan timeout. <a href="https://github.com/nyx-sec/nyx/pull/124">Full-scan measurements</a> · <a href="https://github.com/nyx-sec/nyx/pull/127">Follow-up measurements</a></p>
+<p>Indexed scans also reuse work between runs. On Strapi, a rescan with no edits took 1.6 seconds, down from 12.1 seconds. After a one-file edit it took 1.8 to 2.1 seconds. <a href="https://github.com/nyx-sec/nyx/pull/131">Indexed rescan measurements</a></p>
+<p>Across 23 repositories, the accuracy changes reduced reported Security findings from 4,220 to 2,714 (35.7%). Nyx recognizes more parameterized SQL calls and follows request data through FastAPI models and NestJS decorators. <a href="https://github.com/nyx-sec/nyx/pull/127">Accuracy comparison</a></p>
+<h3 id="static-only-builds"><a class="docs-anchor" href="#static-only-builds" aria-label="Link to static-only-builds" data-pagefind-ignore>#</a>Static-only builds</h3>
+<p>These changes apply to builds compiled without the <code>dynamic</code> Cargo feature. The published binaries use the default features. In those binaries, <code>--no-verify</code> skips runtime verification for a scan.</p>
+<ul>
+<li>Generic Rust narrowing casts (<code>rs.memory.narrow_cast</code>) and Java reflective calls (<code>java.reflection.method_invoke</code>) now appear under Quality. Use <code>--all</code> to include them. On the 23 development repositories this moved 134 findings to Quality. All 21 previously detected development CVEs still had a non-Quality finding at the registered sites. <a href="https://github.com/nyx-sec/nyx/pull/136">Category changes</a></li>
+<li>Injection checks distinguish environment values set by the operator and the project’s own build settings from external input. Request data, standard input, and modeled command-line inputs such as Python’s <code>sys.argv</code> can still reach a finding.</li>
+<li>A <code>cfg-unguarded-sink</code> finding based only on a formal parameter moves to Quality when its callers supply no evidence of external input. PHP <code>filter_var</code> clears only the risks covered by the selected filter.</li>
+<li>Weak hashes used only for ETags or memoization keys, and weak random numbers used only for timer jitter, no longer trigger security findings.</li>
+<li>Method resolution follows more production calls. Test files add no new dispatch edges. Nyx follows Go archive and SSH request data, more Rust receiver methods, C resource aliases, and Java exception cleanup paths.</li>
+<li>Symbolic analysis still reports whether a path is feasible. Findings in this build omit concrete input examples.</li>
+<li>Static-only builds now keep their indexes and target registry in the <code>nyx-static</code> data directory (index schema 8). If you specify a database path, use a separate one for each build.</li>
+</ul>
+<h3 id="behaviour-changes"><a class="docs-anchor" href="#behaviour-changes" aria-label="Link to behaviour-changes" data-pagefind-ignore>#</a>Behaviour changes</h3>
+<ul>
+<li><strong>Building Nyx from source requires Rust 1.89</strong> (previously 1.88).</li>
+<li><strong>JSON responses are not XSS sinks.</strong> Express <code>res.json(..)</code> and a Koa <code>ctx.body</code> set to an object or array literal are sent as <code>application/json</code>, so they no longer report as HTML injection. A <code>res.json</code> in a handler that sets a <code>text/html</code> content type, <code>res.send</code>, and a string <code>ctx.body</code> still do.</li>
+<li><strong>Test mocks no longer report on production code.</strong> A mock request built in a test file (<code>req.query = {..}</code>) that reaches a sink in a production file is no longer reported; the production flow is reported from the production file&#39;s own sources. <code>--keep-nonprod-severity</code> (alias <code>--include-nonprod</code>) keeps these findings.</li>
+<li><strong>Test and non-production paths are classified relative to the scan root.</strong> A checkout under <code>/opt/build</code> or <code>~/test</code> is no longer downgraded as a whole, and <code>_test.go</code>, <code>_spec.rb</code>, RSpec and JS <code>spec/</code> trees and Cucumber step definitions now count as test code wherever they live.</li>
+<li><strong><code>.mjs</code>, <code>.cjs</code>, <code>.mts</code> and <code>.cts</code> files are scanned.</strong></li>
+<li><strong>Inline <code>nyx:ignore</code> covers more files and entry points.</strong> It now applies in <code>.jsx</code> and C++ headers, on Rust lines containing a lifetime, and in <code>nyx serve</code> and library scans.</li>
+<li><strong>Findings come out in a stable order.</strong> Output order, which duplicate flow survives and <code>max_results</code> truncation no longer depend on the run&#39;s call-graph batch order.</li>
+<li><strong>Existing default indexes rebuild their cached summaries on upgrade.</strong> The default build uses schema 7. Indexed scans also drop cached summaries when analysis settings change. Adding a custom sink in <code>nyx.conf</code>, a framework to a manifest, or switching mode no longer leaves unchanged files on stale summaries.</li>
+<li><strong>Finding chains now have distinct IDs for distinct sinks.</strong> If two chains share the same findings but end at different sinks, both are reported. Saved chain IDs from 0.8.0 can change.</li>
+</ul>
+<h3 id="performance"><a class="docs-anchor" href="#performance" aria-label="Link to performance" data-pagefind-ignore>#</a>Performance</h3>
+<ul>
+<li><strong>Full scans.</strong> Independent files are checked in parallel once their callees have been analyzed. Mutually recursive files are analyzed together.</li>
+<li><strong>Indexed rescans.</strong> Nyx builds the index during the first scan. On later scans it can reuse findings when a file and the cross-file information it used are unchanged. Appending a comment to a helper can leave all its callers reusable. If the helper’s behavior changes, Nyx rechecks the callers that depend on that change. Mutually recursive files share a cache entry. On Gitea, a rescan with no edits went from 9.7 seconds to 1.2 seconds. Scans after a one-file edit took 1.2 to 1.8 seconds.</li>
+<li><strong>CPU time.</strong> Nyx schedules larger files first, reuses cross-file lookups, and decodes cached function bodies only when a file needs them. Static scans also spend less time parsing syntax nodes and propagating constants.</li>
+<li><strong>Index size.</strong> In the measured repositories the extra cached data increased the index size by 10% to 45%. <code>NYX_INCREMENTAL_EXPLAIN=1</code> logs which cross-file lookups triggered a recheck. <code>NYX_INCREMENTAL_VERIFY=1</code> checks reused results against a fresh analysis.</li>
+</ul>
+<h3 id="browser-ui"><a class="docs-anchor" href="#browser-ui" aria-label="Link to browser-ui" data-pagefind-ignore>#</a>Browser UI</h3>
+<ul>
+<li>The browser UI keeps findings tied to their original project and scan, opens cross-file trace steps at the recorded line, and preserves review notes when changing status.</li>
+<li>Finding details lead with the recorded code or state transition. Notes can be saved without changing status, and returning to the queue restores the active filters. Scan history shows up to eight recent scans. Scan comparisons flag edited traces in Changed findings and link to the recorded steps.</li>
+<li>Triage titles name the operation behind each finding. Explorer opens on code, groups analysis tools by file and function, and lists nested files in Hotspots before their folders are opened. Select an indexed function to see which inputs reach its return value.</li>
+<li>Overview restores the grade banner with a visual score breakdown, aligned repository charts, and a compact table of open findings. The grade follows the evidence in the latest scan and stays stable as findings move through triage. Findings rows show the issue, repository-relative location, and verification result at desktop and mobile widths.</li>
+<li>Browser-started full, CFG, and taint scans reuse the project index. Scan metrics show reused and reanalyzed groups, and Explorer loads the selected project&#39;s indexed symbols without running graph analysis in Code view.</li>
+</ul>
+<h3 id="fewer-false-positives"><a class="docs-anchor" href="#fewer-false-positives" aria-label="Link to fewer-false-positives" data-pagefind-ignore>#</a>Fewer false positives</h3>
+<ul>
+<li><strong>Taint sources.</strong> Writing to <code>req.path</code> or <code>req.headers[k]</code> no longer makes them a source. Caught exceptions only reach output, header, template, format and shell sinks, not SQL, file, SSRF, redirect or prototype-pollution sinks. Java <code>getContextPath()</code> is not request input. Rails <code>*_path</code> helpers, <code>URL.searchParams</code> writes and the page&#39;s own <code>location.origin</code> no longer count as redirect sources.</li>
+<li><strong>JS/TS closures.</strong> Variables local to one handler no longer leak into sibling closures through the file&#39;s top-level scope. <code>this.field</code> writes are not globals. Reading <code>obj[key]</code> takes the taint of <code>obj</code>, not of <code>key</code>. Params with handler-like names are only seeded when the function has no known caller.</li>
+<li><strong>Validation.</strong> <code>startsWith(root) === false</code> and similar negated or sentinel checks are read the right way round. Allowlists checked with <code>==</code>, comma-ok, <code>slices.Contains</code> or a ternary now validate the value they test. Multiline and alternation regexes are not treated as anchored.</li>
+<li><strong>Path containment.</strong> A string prefix check only proves containment when the root ends in a separator, since <code>/srv/data</code> also admits <code>/srv/data-x</code>. <code>Path.startsWith</code>, <code>Path::starts_with</code> and <code>is_relative_to</code> compare components, so any root works. The check has to hold after <code>..</code> is normalised away.</li>
+<li><strong>SSRF and redirects.</strong> Origin locks have to hold on every path to the sink, and now follow URL builders and more fixed-host string shapes. A same-host check on a parsed URL clears both redirect and SSRF taint. Open redirect needs a protocol-relative rejection (<code>//evil.com</code>) before it is cleared. Host denylists and <code>IsHostnameInternal</code> / <code>safe_for_redirect</code> style helpers count as guards.</li>
+<li><strong>Authorization ownership.</strong> These now count as owned: ids read off a row the handler already loaded or just inserted, gitea <code>ctx.Repo</code>, session user ids, the signed-in user, Redmine <code>Model.visible</code> scopes, querysets scoped to the caller, and owner checks on a fetched or parent row.</li>
+<li><strong>Authorization frameworks.</strong> Rust <code>is_admin(..)?</code> gates, axum and actix-web layers, Spring security annotations (including role alternatives), Rails <code>only:</code> / <code>except:</code> filter lists, CanCanCan class macros, Django view decorators and DRF class views without a <code>urls.py</code>. Route-level authorization middleware is recognized in Express, Koa, Fastify, Gin and Echo. A React frontend in the same repository no longer hides Python or Go authorization checks. Django migrations, private helpers, Mirage mock servers and JS/TS test files no longer report.</li>
+<li><strong>Resource leaks.</strong> Null and error branches are pruned. A handle that is returned, stored, wrapped or added to a collection counts as handed off. Releases inside <code>if</code> conditions count. Python cursors are treated like JDBC statements. Same-file close wrappers, sub-object aliases, cast views and <code>pipe</code> hand-offs are followed. Use after close only reports the handle that was closed.</li>
+<li><strong><code>cfg-unguarded-sink</code>.</strong> Ruby ActiveRecord chains are checked as a whole statement, so <code>reorder(nil)</code>, Arel, <code>select(1)</code> and table-name-only SQL stay quiet. So do project methods named <code>eval</code>, Go <code>db.Exec(ctx, sql, ..)</code>, constant collections in interpolation, constant <code>Sequelize.literal</code> calls, PHP numeric casts, Ruby <code>shellescape</code> and writes to a declared file stream.</li>
+<li><strong>Control flow.</strong> <code>finally</code> and <code>ensure</code> run on return paths. <code>match</code>, <code>select</code>, <code>case</code> and arrow <code>switch</code> are exclusive branches. <code>x += 1</code> and <code>x++</code> read <code>x</code> before writing it. Framework abort helpers end the request. <code>err == nil</code> is a success check in <code>cfg-error-fallthrough</code>.</li>
+<li><strong>Pattern rules.</strong> Java <code>execute(..)</code> concat needs a SQL-shaped call. <code>java.reflection.method_invoke</code> needs a <code>Method</code> receiver. Ruby <code>send</code> over a fixed set of literals, lossless Rust narrowing casts, and <code>res.sendFile</code> / <code>res.download</code> with a literal root stay quiet. File-write sinks check the path, not the content written. The CORS, <code>secure: false</code>, location, cookie and error patterns, and EJS partials, skip their safe forms.</li>
+<li><strong>Per language.</strong> JS/TS <code>child_process</code> sinks need the import. Go HTTP clients, response writers and request sources are typed from their declarations. Python labels follow <code>from</code> imports and DB-API <code>execute</code> is gated on the query argument. Bound SQLAlchemy statements and bound Rust SQL parameters are not injection. JS/TS query builders, tagged SQL and config-object queries are checked for where the values come from, and <code>orderBy</code> keys must be static.</li>
+</ul>
+<h3 id="new-detections"><a class="docs-anchor" href="#new-detections" aria-label="Link to new-detections" data-pagefind-ignore>#</a>New detections</h3>
+<ul>
+<li><strong>PHP.</strong> <code>echo</code> / <code>print</code> / <code>&lt;?=</code> of a direct superglobal (<code>echo $_GET[&#39;q&#39;]</code>) now reports, as do ternary <code>echo</code> operands. FILE_IO builtins (<code>unlink</code>, <code>rename</code>, <code>mkdir</code>, <code>readfile</code>, <code>file</code>, <code>scandir</code> and more), dbFacile SQL helpers with the parameter array as the safe channel, and <code>$x = !call(..)</code> are modelled.</li>
+<li><strong>C/C++.</strong> Pointer-returning function declarators (<code>char *f(char *x)</code>) keep their parameters, a call assigned inside a condition (<code>if ((x = getenv(..)) == NULL)</code>) is lowered, functions inside <code>#if</code> groups are analysed, arity-suffixed wrapper macros keep their argument layout, and calls through local function pointers no longer resolve to unrelated globals.</li>
+<li><strong>Java.</strong> Statement-form <code>StringBuilder.append</code>, Spring handlers that return HTML, Netty file sinks, path-view <code>startsWith</code> chains, path taint through <code>File</code> and <code>String</code> constructors, and <code>Paths.get</code> as a static call.</li>
+<li><strong>JS/TS.</strong> Decorated request parameters such as NestJS <code>@Body()</code> and <code>@Query()</code> are tracked as input. Member paths longer than three segments (<code>event.node.req.url</code>), Koa <code>this.redirect</code> and prototype handlers, Astro sources, <code>$fetch</code> sinks, missing Node sinks, browser redirects as open redirects, and header setters as header injection.</li>
+<li><strong>Python and Ruby.</strong> <code>Popen</code> shell arrays and shell kwargs, FastAPI query parameters, default markers and Pydantic bodies as sources, Ruby optional and keyword parameters bound by name, ActiveRecord <code>connection.execute</code> chains, and bare zero-arity calls as sink arguments. Ruby argv-form <code>system</code> is not a shell.</li>
+<li><strong>Go and Rust.</strong> Origin locks through <code>strings.Trim</code>, <code>ReplaceAll</code> and <code>Sprintf</code>, struct fields declared as requests, missing Go sinks, Rust reads from an open <code>File</code> as a source, <code>toml</code> / <code>ron</code> decode into a <code>dyn</code> target through a <code>let</code> annotation, rusqlite handles in struct fields and <code>Arc&lt;Mutex&lt;Connection&gt;&gt;</code>, and every path spelling of the unsafe memory primitives.</li>
+<li><strong>Mongoose.</strong> An actor id in the update document of <code>findOneAndUpdate</code> / <code>updateOne</code> no longer suppresses the missing ownership check on the filter.</li>
+</ul>
+<h3 id="benchmark-and-cve-coverage"><a class="docs-anchor" href="#benchmark-and-cve-coverage" aria-label="Link to benchmark-and-cve-coverage" data-pagefind-ignore>#</a>Benchmark and CVE coverage</h3>
+<ul>
+<li>The default corpus grew from 674 to 1,279 cases (14 disabled). Of the 1,265 enabled cases, 655 were correctly flagged and 610 correctly stayed quiet at both file and rule level. <a href="https://github.com/nyx-sec/nyx/actions/runs/46314990388/job/141509741024">Benchmark results</a></li>
+<li>The static-only corpus has 1,572 cases (15 disabled). All 1,557 enabled cases passed at file and rule level (824 positives and 733 negatives). Three location-level misses remain. <a href="https://github.com/nyx-sec/nyx/pull/136">Static-only results</a></li>
+<li>The corpus adds 23 pairs of vulnerable and patched revisions drawn from upstream CVE fixes. Nyx detected 19 of the 23 vulnerable revisions in the accuracy comparison. <a href="https://github.com/nyx-sec/nyx/pull/127">CVE results</a></li>
+</ul>
+<details>
+<summary>CVEs covered by the new pairs</summary><p>CVE-2022-48624, CVE-2024-23819, CVE-2024-32461, CVE-2024-42352, CVE-2024-49760, CVE-2025-15379, CVE-2025-53623, CVE-2025-54314, CVE-2025-58179, CVE-2025-6023, CVE-2025-62595, CVE-2025-66645, CVE-2025-71405, CVE-2025-8129, CVE-2026-112049, CVE-2026-25554, CVE-2026-28415, CVE-2026-34375, CVE-2026-41058, CVE-2026-46671, CVE-2026-8274, CVE-2026-85396, CVE-2026-85439.</p>
+</details><h3 id="fixes"><a class="docs-anchor" href="#fixes" aria-label="Link to fixes" data-pagefind-ignore>#</a>Fixes</h3>
+<ul>
+<li>Builds using <code>--features smt-system-z3</code> now enable the constraint solver with a system-installed Z3 4.13.3 or newer.</li>
+<li>Symbolic analysis now gives consistent verdicts on repeated scans. A Go value with a known type can still be nil, and the two sides of a boolean branch are checked separately. These fixes prevent incorrect confidence downgrades on reachable paths. <a href="https://github.com/nyx-sec/nyx/pull/132">Path analysis fix</a></li>
+<li>AST-pattern rules fire on both <code>.ts</code> and <code>.tsx</code> files. The two share a language slug but not a grammar, and the compiled query cache was keyed by slug only, so one of the two file types got no AST-rule hits.</li>
+<li>A PHP file with a long chain of <code>@</code>, unary operator or parenthesis wrappers no longer hangs the scan. The call search visited each level of the chain once per path to it, so the time grew exponentially with its length.</li>
+<li><code>nyx scan &lt;file&gt;</code> no longer fails with &quot;triage sync failed: scan root is not a directory&quot;. A single-file scan reads the triage file of the enclosing project (nearest <code>.nyx/triage.json</code>, stopping at the repository root).</li>
+</ul>
+<h3 id="dependencies"><a class="docs-anchor" href="#dependencies" aria-label="Link to dependencies" data-pagefind-ignore>#</a>Dependencies</h3>
+<ul>
+<li><code>chrono</code> is replaced by <code>jiff</code> 1.0 (timestamps keep the <code>+00:00</code> RFC 3339 format). <code>rusqlite</code> 0.41 (with <code>r2d2_sqlite</code> 0.36), <code>tokio</code> 1.54, and <code>h2</code> 0.4.20 for RUSTSEC-2026-0258.</li>
+</ul>
+<h3 id="known-limitations"><a class="docs-anchor" href="#known-limitations" aria-label="Link to known-limitations" data-pagefind-ignore>#</a>Known limitations</h3>
+<ul>
+<li>Command-line coverage varies by language. Nyx models Python’s <code>sys.argv</code>. C and C++ <code>main</code> arguments and Ruby’s <code>ARGV</code> still lack equivalent coverage.</li>
+<li>Path containment reasoning assumes POSIX separators.</li>
+<li>Known false positives: <code>describe</code> / <code>it</code> closure flows in express tests, mastodon <code>redirect_to streaming_api_url</code>, redmine <code>order(options[:order])</code> on caller-supplied options, and <code>window.location.origin + pathname</code>.</li>
+</ul>
 <h2 id="080---2026-08-13"><a class="docs-anchor" href="#080---2026-08-13" aria-label="Link to 080---2026-08-13" data-pagefind-ignore>#</a>[0.8.0] - 2026-08-13</h2>
 <p>The dynamic-verification release. An attack-surface map, a sandboxed dynamic verifier, a framework adapter registry that grounds both, the per-language build infrastructure that makes per-finding verification affordable at corpus scale, and the first real-corpus acceptance gates.</p>
 <p>Alongside it, a static-engine accuracy and throughput campaign. Measured against the previous engine on an identical 669-case corpus, false positives drop from 43 to 0 and false negatives from 20 to 1 (rule-level F1 0.906 to 0.998), while a full scan of a 492-file Go service runs 1.35x faster and reports more findings than before.</p>
@@ -298,7 +391,7 @@
 <li><strong>Differential rule v2 and partial confirmations.</strong> A finding confirms when <em>any</em> vulnerable payload in the set fires and <em>every</em> paired benign control stays clean, replacing the strict pair-wise rule so a single missing control no longer downgrades a confirmable finding. A new <code>PartiallyConfirmed</code> verdict marks findings where the sink is reached but the exploit chain does not complete (no marker written, no callback observed), so engine work can ratchet without the tool overstating what it proved.</li>
 <li><strong>Spec derivation v2.</strong> Every derivation strategy now runs and is scored on flow-step depth, framework binding, cross-file source resolution via <code>GlobalSummaries</code>, and payload availability; the highest-scoring candidate wins and the runner-up ranking lands in the trace so engine gaps stay visible. Cross-file seeding walks the call graph (max depth 5) until a <code>Source</code> step or framework binding is found. New <code>EntryKind</code> adapters auto-recover the entry surface from framework decorators and annotations.</li>
 </ul>
-<h3 id="performance"><a class="docs-anchor" href="#performance" aria-label="Link to performance" data-pagefind-ignore>#</a>Performance</h3>
+<h3 id="performance-2"><a class="docs-anchor" href="#performance-2" aria-label="Link to performance-2" data-pagefind-ignore>#</a>Performance</h3>
 <ul>
 <li><strong>Per-language build pools.</strong> A warm <code>javac</code> daemon compiles batched harness sources in one long-lived JVM (Track O headline, Phase 22); Node, PHP, Ruby, Go, Rust, C, and C++ reuse shared module / package / object caches; Python layers a read-only venv per <code>requirements_hash</code> with a warmed bytecode cache. Target per-finding harness build: P50 ≤ 200ms hot, ≤ 1.5s cold. Pools self-skip when a toolchain is absent so toolchain-less CI rows stay green.</li>
 <li><strong>Copy-on-write workdirs.</strong> Per-finding workdir setup uses <code>clonefile</code> on macOS and <code>reflink</code> / <code>copy_file_range</code> on Linux instead of copying every harness file, cutting setup cost to single-digit milliseconds.</li>
@@ -497,7 +590,7 @@ directories.</li>
 <li><code>RuleListItem</code> and <code>RuleDetailView</code> carry the new <code>is_class</code> flag so the dashboard&#39;s Rules page can group cap-class entries separately.</li>
 <li>README and docs screenshots and GIFs regenerated against the new UI at 1600x992, saving raw originals before framing and adding CLI GIF plus combined CLI-to-serve demo GIF capture. The capture workflow gained mint-led framing copy, optional <code>nyxsec.dev</code> asset mirroring, WebP regeneration for mirrored PNGs, raw <code>_raw</code> image / GIF outputs.</li>
 </ul>
-<h3 id="performance-2"><a class="docs-anchor" href="#performance-2" aria-label="Link to performance-2" data-pagefind-ignore>#</a>Performance</h3>
+<h3 id="performance-3"><a class="docs-anchor" href="#performance-3" aria-label="Link to performance-3" data-pagefind-ignore>#</a>Performance</h3>
 <ul>
 <li><code>collect_top_level_units</code> hoisted out of the per-extractor loop in <code>extract_authorization_model</code>. Multi-extractor languages (Go gin+echo, JS/TS express+koa+fastify, Python flask+django, Rust axum+actix_web+rocket, Ruby sinatra) had been re-walking the whole AST and rebuilding the <code>Function</code>-kind unit set per extractor, then deduping by span. New <code>AuthExtractor::requires_top_level_units()</code> opt-out for Spring / Rails, which build their own. Was 46% of <code>extract_authorization_model</code> wall-clock on the mattermost/server/channels/app subtree.</li>
 <li>Single <code>AuthorizationModel</code> build per file in fused mode. The diag path and the per-file summary path each ran their own <code>extract_authorization_model</code>, duplicating the hoisted unit pass and every framework extractor&#39;s AST walk. Auth summaries now extract from the base model (pre var-types, pre helper-lifting), so the persisted per-file summary matches the legacy <code>extract_auth_summaries_by_key</code> path bit-for-bit.</li>
@@ -783,7 +876,7 @@ directories.</li>
 <li>Resource leak detection for Python, Ruby, PHP, JavaScript, and TypeScript (file handles, sockets, locks, mysqli, curl, fs streams).</li>
 <li>Progress bars and quiet mode: Indicatif-driven progress for discovery, Pass 1, and Pass 2 (auto-hidden in JSON/SARIF/quiet modes).</li>
 </ul>
-<h3 id="performance-3"><a class="docs-anchor" href="#performance-3" aria-label="Link to performance-3" data-pagefind-ignore>#</a>Performance</h3>
+<h3 id="performance-4"><a class="docs-anchor" href="#performance-4" aria-label="Link to performance-4" data-pagefind-ignore>#</a>Performance</h3>
 <ul>
 <li>Single fused parse+CFG pass replaces the previous two-parse summary extraction.</li>
 <li>Light-weight dataflow sweep in CFG builder is now O(N) per function instead of O(N²) over the whole file.</li>

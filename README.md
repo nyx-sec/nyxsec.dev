@@ -88,7 +88,7 @@ The same files can also be served by GitHub Pages, Vercel, Netlify, or any stati
 ## Source links
 
 - Site: `https://nyxsec.dev`
-- Scanner GitHub: `https://github.com/elicpeter/nyx`
+- Scanner GitHub: `https://github.com/nyx-sec/nyx`
 - Agent GitHub: `https://github.com/nyx-sec/nyx-agent`
 - Scanner docs: `https://nyxsec.dev/docs/nyx/`
 - Agent docs: `https://nyxsec.dev/docs/agent/`

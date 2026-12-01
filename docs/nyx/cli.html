@@ -135,7 +135,7 @@
       "downloadUrl": "https://crates.io/crates/nyx-scanner",
       "installUrl": "https://nyxsec.dev/docs/nyx/installation",
       "softwareHelp": "https://nyxsec.dev/docs/nyx/",
-      "releaseNotes": "https://nyxsec.dev/news/nyx-0-7-0",
+      "releaseNotes": "https://nyxsec.dev/docs/nyx/changelog",
       "license": "https://spdx.org/licenses/GPL-3.0-or-later.html",
       "description": "Documentation for Nyx Scanner, the open-source, local-first SAST scanner written in Rust. Quickstart, CLI reference, detectors, configuration, and language coverage.",
       "featureList": [
@@ -264,8 +264,8 @@ nyx <span class="hljs-attr">--version</span>
 nyx <span class="hljs-attr">--help</span></code></pre>
 <hr>
 <h2 id="nyx-scan"><a class="docs-anchor" href="#nyx-scan" aria-label="Link to nyx-scan" data-pagefind-ignore>#</a><code>nyx scan</code></h2>
-<p>Run a security scan on a directory.</p>
-<pre><code class="hljs language-plain">nyx scan <span class="hljs-selector-attr">[PATH]</span> <span class="hljs-selector-attr">[OPTIONS]</span></code></pre>
+<p>Scan a directory or a single source file.</p>
+<pre><code class="hljs language-plain">nyx scan <span class="hljs-selector-attr">[OPTIONS]</span> <span class="hljs-selector-attr">[PATH]</span></code></pre>
 <p><strong>PATH</strong> defaults to <code>.</code> (current directory).</p>
 <h3 id="analysis-mode"><a class="docs-anchor" href="#analysis-mode" aria-label="Link to analysis-mode" data-pagefind-ignore>#</a>Analysis Mode</h3>
 <table>
@@ -291,15 +291,15 @@ nyx <span class="hljs-attr">--help</span></code></pre>
 </thead>
 <tbody><tr>
 <td><code>full</code></td>
-<td>AST patterns + CFG structural analysis + taint analysis</td>
+<td>AST patterns, framework authorization, CFG structural checks, taint, and enabled state checks</td>
 </tr>
 <tr>
 <td><code>ast</code></td>
-<td>AST patterns only (fastest, no CFG or taint)</td>
+<td>AST patterns and framework authorization checks</td>
 </tr>
 <tr>
 <td><code>cfg</code> / <code>taint</code></td>
-<td>CFG + taint analysis only (no AST patterns)</td>
+<td>CFG structural checks, taint, and enabled state checks</td>
 </tr>
 </tbody></table>
 <p><strong>Deprecated aliases</strong>: <code>--ast-only</code> (use <code>--mode ast</code>), <code>--cfg-only</code> (use <code>--mode cfg</code>), <code>--all-targets</code> (use <code>--mode full</code>).</p>
@@ -338,6 +338,7 @@ nyx <span class="hljs-attr">--help</span></code></pre>
 <td>Force rebuild index before scanning</td>
 </tr>
 </tbody></table>
+<p>With the index, a rescan only re-analyses what changed. Pass 1 skips files whose bytes are unchanged, and pass 2 reuses a file&#39;s result when its bytes and every cross-file summary it looked up are unchanged. An edit that leaves a function&#39;s summary as it was re-analyses only the edited file. Set <code>NYX_INCREMENTAL_VERIFY=1</code> to re-analyse reused files anyway and log any difference from the cached result; it costs a full pass 2 and is meant for debugging. <code>NYX_INCREMENTAL_EXPLAIN=1</code> logs, for every file pass 2 analyses again, the lookups whose answers changed.</p>
 <p><strong>Deprecated aliases</strong>: <code>--no-index</code> (use <code>--index off</code>), <code>--rebuild-index</code> (use <code>--index rebuild</code>).</p>
 <h3 id="output"><a class="docs-anchor" href="#output" aria-label="Link to output" data-pagefind-ignore>#</a>Output</h3>
 <table>
@@ -381,7 +382,7 @@ nyx <span class="hljs-attr">--help</span></code></pre>
 <tbody><tr>
 <td><code>--profile &lt;NAME&gt;</code></td>
 <td><em>(none)</em></td>
-<td>Apply a named scan profile. Built-ins: <code>quick</code>, <code>full</code>, <code>ci</code>, <code>taint_only</code>, <code>conservative_large_repo</code>. User-defined profiles override built-ins with the same name. CLI flags still take precedence over profile values</td>
+<td>Apply a named scan profile. Built-ins: <code>quick</code>, <code>full</code>, <code>ci</code>, <code>taint_only</code>, <code>conservative_large_repo</code>. User-defined profiles override built-ins with the same name. For a profile with AST or taint mode, also pass <code>--mode ast</code> or <code>--mode taint</code> because the CLI supplies <code>--mode full</code> when omitted</td>
 </tr>
 </tbody></table>
 <h3 id="filtering"><a class="docs-anchor" href="#filtering" aria-label="Link to filtering" data-pagefind-ignore>#</a>Filtering</h3>
@@ -431,7 +432,7 @@ nyx <span class="hljs-attr">--help</span></code></pre>
 <tr>
 <td><code>--all</code></td>
 <td>off</td>
-<td>Disable category filtering, rollups, and LOW budgets. Shows everything</td>
+<td>Disable category filtering, rollups, and LOW budgets. Severity, confidence, and suppression filters still apply</td>
 </tr>
 <tr>
 <td><code>--include-quality</code></td>
@@ -465,7 +466,8 @@ nyx <span class="hljs-attr">--help</span></code></pre>
 </tr>
 </tbody></table>
 <p><code>nyx scan</code> automatically reads <code>.nyx/triage.json</code> from the scan root when the
-file exists. Terminal triage states written by <code>nyx serve</code> (<code>false_positive</code>,
+file exists. For a single file, Nyx looks up the directory tree for the nearest
+triage file, stopping at the Git root. Terminal triage states written by <code>nyx serve</code> (<code>false_positive</code>,
 <code>accepted_risk</code>, <code>suppressed</code>, and <code>fixed</code>) are hidden from CLI output and do
 not trigger <code>--fail-on</code> by default. Use <code>--show-suppressed</code> to include them in
 console, JSON, or SARIF output with their <code>triage_state</code> and optional
@@ -479,7 +481,7 @@ console, JSON, or SARIF output with their <code>triage_state</code> and optional
 <p><code>--fail-on</code> returns a non-zero exit code when the threshold trips, so CI jobs fail without further wiring:</p>
 <p align="center"><img src="assets/screenshots/docs/cli-failon.png" alt="Nyx reports high-severity findings in ledger-service. The shell shows exit status 1 for --fail-on HIGH." width="900"/></p><p>Quality-category and rollup-prone Low findings are filtered down by default. The footer tells you exactly what got dropped and which knob to turn:</p>
 <p align="center"><img src="assets/screenshots/docs/cli-rollup-tail.png" alt="nyx scan tail: warning '*' generated 57 issues; Suppressed 92 LOW/Quality findings; Active filters max_low=20, max_low_per_file=1, max_low_per_rule=10; Use --include-quality, --max-low, or --all to adjust" width="900"/></p><h3 id="analysis-engine-toggles"><a class="docs-anchor" href="#analysis-engine-toggles" aria-label="Link to analysis-engine-toggles" data-pagefind-ignore>#</a>Analysis Engine Toggles</h3>
-<p>Override the corresponding <code>[analysis.engine]</code> values in <code>nyx.conf</code> for a single run.  All default <strong>on</strong>; pass the <code>--no-*</code> variant to disable.</p>
+<p>These flags override <code>[analysis.engine]</code> in <code>nyx.local</code> for a single scan. With the built-in settings, backwards analysis is off. The other Boolean switches are on, with SMT available in solver-enabled builds.</p>
 <table>
 <thead>
 <tr>
@@ -521,12 +523,12 @@ console, JSON, or SARIF output with their <code>triage_state</code> and optional
 <tr>
 <td><code>--smt</code> / <code>--no-smt</code></td>
 <td><code>symex.smt</code></td>
-<td>Skip the SMT backend (still a no-op without the <code>smt</code> feature)</td>
+<td>Skip the SMT backend (requires the <code>smt</code> or <code>smt-system-z3</code> build feature)</td>
 </tr>
 <tr>
 <td><code>--backwards-analysis</code> / <code>--no-backwards-analysis</code></td>
 <td><code>backwards_analysis</code></td>
-<td>Demand-driven backwards taint walk from sinks (default <strong>off</strong>)</td>
+<td>Skip the demand-driven backwards taint walk from sinks (default off)</td>
 </tr>
 <tr>
 <td><code>--parse-timeout-ms &lt;N&gt;</code></td>
@@ -547,56 +549,73 @@ console, JSON, or SARIF output with their <code>triage_state</code> and optional
 <tbody><tr>
 <td><code>--max-origins &lt;N&gt;</code></td>
 <td><code>32</code></td>
-<td>Max taint origins retained per lattice value. Raise on very wide codebases where truncation is observed; lower only when lattice width is a measured bottleneck. Also set via <code>NYX_MAX_ORIGINS</code></td>
+<td>Max taint origins retained per lattice value. Raise on very wide codebases where truncation is observed; lower only when lattice width is a measured bottleneck.</td>
 </tr>
 <tr>
 <td><code>--max-pointsto &lt;N&gt;</code></td>
 <td><code>32</code></td>
-<td>Max abstract heap objects retained per points-to set. Raise on factory-heavy codebases where truncation is observed. Also set via <code>NYX_MAX_POINTSTO</code></td>
+<td>Max abstract heap objects retained per points-to set. Raise on factory-heavy codebases where truncation is observed.</td>
 </tr>
 </tbody></table>
-<p>See <a href="configuration#analysisengine">configuration.md</a> for the full schema.</p>
+<p>See the <a href="configuration#analysisengine">engine settings</a> for configuration keys.</p>
 <h3 id="engine-depth-profile"><a class="docs-anchor" href="#engine-depth-profile" aria-label="Link to engine-depth-profile" data-pagefind-ignore>#</a>Engine-Depth Profile</h3>
 <p>Individual engine toggles are fine-grained but hard to remember in combination.  The <code>--engine-profile</code> shortcut sets the whole stack in one shot, and individual flags are layered on top after the profile is applied.</p>
 <table>
 <thead>
 <tr>
-<th>Profile</th>
-<th>Backwards</th>
-<th>Symex</th>
-<th>Abstract-interp</th>
-<th>Context-sensitive</th>
+<th>Engine selection</th>
+<th>Constraints</th>
+<th>Abstract interpretation</th>
+<th>Context sensitivity</th>
+<th>Symbolic execution</th>
+<th>Backwards analysis</th>
+<th>SMT</th>
 </tr>
 </thead>
 <tbody><tr>
+<td>No profile, built-in config</td>
+<td>on</td>
+<td>on</td>
+<td>on</td>
+<td>on</td>
+<td>off</td>
+<td>on if compiled</td>
+</tr>
+<tr>
 <td><code>fast</code></td>
 <td>off</td>
 <td>off</td>
 <td>off</td>
 <td>off</td>
+<td>off</td>
+<td>off</td>
 </tr>
 <tr>
-<td><code>balanced</code> (default)</td>
-<td>off</td>
-<td>off</td>
+<td><code>balanced</code></td>
 <td>on</td>
 <td>on</td>
+<td>on</td>
+<td>off</td>
+<td>off</td>
+<td>off</td>
 </tr>
 <tr>
 <td><code>deep</code></td>
 <td>on</td>
-<td>on (cross-file + interprocedural)</td>
 <td>on</td>
 <td>on</td>
+<td>on</td>
+<td>on</td>
+<td>off</td>
 </tr>
 </tbody></table>
-<p>All three profiles build the AST, CFG, and SSA lattice and run forward taint; the columns above show which additional analyses each profile enables.  SMT (<code>symex.smt</code>) is always off unless Nyx was built with <code>--features smt</code>.</p>
+<p>When symbolic execution is on in this table, cross-file and interprocedural execution are also on. <code>--mode</code> selects which analyses run. <code>--engine-profile</code> sets engine options within that mode.</p>
 <p>Individual flags override the profile.  For example, <code>--engine-profile fast --backwards-analysis</code> runs the fast stack but with backwards analysis on.</p>
 <h3 id="explain-effective-engine"><a class="docs-anchor" href="#explain-effective-engine" aria-label="Link to explain-effective-engine" data-pagefind-ignore>#</a>Explain Effective Engine</h3>
-<p><code>--explain-engine</code> prints the resolved engine configuration (profile + config + CLI overrides + env-var fallbacks) to stdout and exits without scanning.  Useful for sanity-checking a CI invocation.</p>
+<p><code>--explain-engine</code> prints the engine settings after applying the configuration, engine profile and individual flags. It then exits without scanning.</p>
 <pre><code class="hljs language-bash">nyx scan --engine-profile deep --no-smt --explain-engine</code></pre>
 <p align="center"><img src="assets/screenshots/docs/cli-explain-engine.png" alt="nyx scan --engine-profile deep --explain-engine output: resolved config showing every analysis pass, its current state, and the CLI flag/env var that controls it" width="900"/></p><h3 id="dynamic-verification"><a class="docs-anchor" href="#dynamic-verification" aria-label="Link to dynamic-verification" data-pagefind-ignore>#</a>Dynamic verification</h3>
-<p>Available in default builds, or in custom builds with <code>--features dynamic</code>. See <a href="dynamic">dynamic.md</a> for the full pipeline and verdict semantics.</p>
+<p>Default builds include the <code>dynamic</code> feature. Builds compiled without it run static checks and use a separate local index. See <a href="dynamic">dynamic.md</a> for the full pipeline and verdict semantics.</p>
 <table>
 <thead>
 <tr>
@@ -653,12 +672,12 @@ console, JSON, or SARIF output with their <code>triage_state</code> and optional
 <tbody><tr>
 <td><code>--baseline &lt;FILE&gt;</code></td>
 <td><em>(none)</em></td>
-<td>Read a prior scan&#39;s JSON (or a stripped <code>.nyx/baseline.json</code>) and diff it against this scan on <code>stable_hash</code>. Reports <code>New</code> / <code>Resolved</code> / <code>FlippedConfirmed</code> / <code>FlippedNotConfirmed</code> transitions</td>
+<td>Compare by <code>stable_hash</code> with a file created by <code>--baseline-write</code> or the <code>.findings</code> array extracted from a prior JSON report</td>
 </tr>
 <tr>
 <td><code>--baseline-write &lt;FILE&gt;</code></td>
 <td><em>(none)</em></td>
-<td>After scanning, write a stripped baseline (only <code>stable_hash</code>, <code>dynamic_verdict</code>, <code>severity</code>, <code>path</code>, <code>rule_id</code>; no source). Safe to commit</td>
+<td>After scanning, write a stripped baseline (only <code>stable_hash</code>, <code>dynamic_verdict</code>, <code>severity</code>, <code>path</code>, <code>rule_id</code>). Paths can include the absolute checkout location</td>
 </tr>
 <tr>
 <td><code>--gate &lt;GATE&gt;</code></td>
@@ -666,6 +685,7 @@ console, JSON, or SARIF output with their <code>triage_state</code> and optional
 <td>CI gate to enforce when <code>--baseline</code> is active. <code>no-new-confirmed</code> exits 2 on any new Confirmed finding; <code>resolve-all-confirmed</code> exits 2 if any baseline-Confirmed finding is not fully resolved</td>
 </tr>
 </tbody></table>
+<p>To use a full JSON report, extract the array with <code>jq &#39;.findings&#39; report.json &gt; findings.json</code> and pass <code>--baseline findings.json</code>. Use the same checkout path for both scans. The baseline hash includes the reported file path, rule ID, location, and sink capabilities.</p>
 <h3 id="examples"><a class="docs-anchor" href="#examples" aria-label="Link to examples" data-pagefind-ignore>#</a>Examples</h3>
 <pre><code class="hljs language-bash"><span class="hljs-comment"># Basic scan</span>
 nyx scan
@@ -688,13 +708,13 @@ nyx scan . --min-score 50
 <span class="hljs-comment"># Only medium+ confidence findings</span>
 nyx scan . --min-confidence medium
 
-<span class="hljs-comment"># Show everything (no filtering, no rollups)</span>
+<span class="hljs-comment"># Show Quality findings and remove rollups and LOW budgets</span>
 nyx scan . --all
 
 <span class="hljs-comment"># Include quality findings but keep rollups and budgets</span>
 nyx scan . --include-quality
 
-<span class="hljs-comment"># See all unwrap findings expanded</span>
+<span class="hljs-comment"># Expand unwrap groups within the LOW budgets</span>
 nyx scan . --include-quality --show-instances rs.quality.unwrap
 
 <span class="hljs-comment"># Allow more LOW findings</span>
@@ -752,7 +772,7 @@ passed through.</p>
 <p>Manage the SQLite file index.</p>
 <h3 id="nyx-index-build"><a class="docs-anchor" href="#nyx-index-build" aria-label="Link to nyx-index-build" data-pagefind-ignore>#</a><code>nyx index build</code></h3>
 <pre><code class="hljs language-plain">nyx <span class="hljs-keyword">index</span> <span class="hljs-keyword">build</span> [<span class="hljs-keyword">PATH</span>] [--<span class="hljs-keyword">force</span>]</code></pre>
-<p>Build or update the index for the given path (default: <code>.</code>).</p>
+<p>Build an index for the given path (default <code>.</code>). With an existing index, the command exits immediately unless you pass <code>--force</code>.</p>
 <table>
 <thead>
 <tr>
@@ -767,7 +787,7 @@ passed through.</p>
 </tbody></table>
 <h3 id="nyx-index-status"><a class="docs-anchor" href="#nyx-index-status" aria-label="Link to nyx-index-status" data-pagefind-ignore>#</a><code>nyx index status</code></h3>
 <pre><code class="hljs language-plain">nyx <span class="hljs-built_in">index</span> <span class="hljs-keyword">status</span> [PATH]</code></pre>
-<p>Display index statistics (file count, size, last modified) for the given path.</p>
+<p>Display the database path, whether it exists, and its size and modification time when present.</p>
 <p align="center"><img src="assets/screenshots/docs/cli-idxstatus.png" alt="Nyx shows the ledger-service SQLite index path, last indexed time, and file size." width="900"/></p><hr>
 <h2 id="nyx-list"><a class="docs-anchor" href="#nyx-list" aria-label="Link to nyx-list" data-pagefind-ignore>#</a><code>nyx list</code></h2>
 <pre><code class="hljs language-plain"><span class="hljs-attribute">nyx</span> list<span class="hljs-meta"> [-v]</span></code></pre>
@@ -797,18 +817,18 @@ passed through.</p>
 </thead>
 <tbody><tr>
 <td><code>PROJECT</code></td>
-<td>Project name or path to clean</td>
+<td>Index name shown by <code>nyx list</code>. Omit this argument to clean the current project</td>
 </tr>
 <tr>
 <td><code>--all</code></td>
-<td>Clean all indexed projects</td>
+<td>Remove the entire local index data directory, including all project databases and the target registry</td>
 </tr>
 </tbody></table>
 <hr>
 <h2 id="nyx-surface"><a class="docs-anchor" href="#nyx-surface" aria-label="Link to nyx-surface" data-pagefind-ignore>#</a><code>nyx surface</code></h2>
 <p>Print the project&#39;s attack-surface map.</p>
 <pre><code class="hljs language-plain">nyx surface <span class="hljs-selector-attr">[PATH]</span> <span class="hljs-selector-attr">[--format &lt;FMT&gt;]</span> <span class="hljs-selector-attr">[--build]</span></code></pre>
-<p>Loads the <code>SurfaceMap</code> persisted by the most recent indexed scan when available; otherwise runs the per-language framework probes against the on-disk source to produce an entry-points-only map. Pass <code>--build</code> to force a full inline build (pass-1 summary extraction + call-graph construction) on an unscanned project, which adds <code>DataStore</code> / <code>ExternalService</code> / <code>DangerousLocal</code> nodes the entry-points-only fallback omits.</p>
+<p>Loads the <code>SurfaceMap</code> persisted by the most recent indexed scan when available; otherwise runs the per-language framework probes against the on-disk source to produce an entry-points-only map. Pass <code>--build</code> to recompute the map from current source, including pass-1 summaries, the call graph and reachable sinks.</p>
 <table>
 <thead>
 <tr>
@@ -825,7 +845,7 @@ passed through.</p>
 <tr>
 <td><code>--build</code></td>
 <td>off</td>
-<td>Force a full SurfaceMap build inline when no indexed scan exists. Same cost as <code>nyx index build</code></td>
+<td>Build from current source even when a persisted map exists</td>
 </tr>
 </tbody></table>
 <p>Pipe <code>dot</code> output through <code>dot -Tsvg</code> for a renderable graph, or use <code>--format svg</code> for a one-step render when graphviz is installed.</p>
@@ -955,11 +975,11 @@ passed through.</p>
 </tr>
 <tr>
 <td><code>--json</code></td>
-<td>Emit JSON instead of the human-readable table. Schema matches the <code>/api/rules</code> response.</td>
+<td>Emit JSON instead of the human-readable table. Returns an array of rule records. Finding counts and suppression rates are available through the browser API.</td>
 </tr>
 </tbody></table>
 <p>Examples:</p>
-<pre><code class="hljs language-bash"><span class="hljs-comment"># Browse the seven new vulnerability classes</span>
+<pre><code class="hljs language-bash"><span class="hljs-comment"># Browse vulnerability classes</span>
 nyx rules list --class-only
 
 <span class="hljs-comment"># All Java sinks</span>
@@ -967,10 +987,10 @@ nyx rules list --lang java --kind sink
 
 <span class="hljs-comment"># JSON output for scripted filtering</span>
 nyx rules list --json | jq <span class="hljs-string">&#x27;.[] | select(.cap == &quot;ldap_injection&quot;)&#x27;</span></code></pre>
-<p>The <code>enabled</code> column reflects the <code>analysis.disabled_rules</code> overlay from your config, so a rule disabled in <code>nyx.local</code> shows up here too. Custom rules added via <code>nyx config add-rule</code> appear at the end with <code>is_custom: true</code>.</p>
+<p>Custom rules added via <code>nyx config add-rule</code> appear at the end with <code>is_custom: true</code>.</p>
 <hr>
 <h2 id="exit-codes"><a class="docs-anchor" href="#exit-codes" aria-label="Link to exit-codes" data-pagefind-ignore>#</a>Exit codes</h2>
-<p>See <a href="output#exit-codes">output.md</a>. Summary: <code>0</code> on success (including findings without <code>--fail-on</code>), <code>1</code> when <code>--fail-on</code> trips, non-zero on scan errors.</p>
+<p>A successful scan exits with <code>0</code>. A severity threshold violation exits with <code>1</code> and a baseline gate violation with <code>2</code>. Errors can also return these codes. <a href="output#exit-codes">Exit codes</a></p>
 <hr>
 <h2 id="environment-variables"><a class="docs-anchor" href="#environment-variables" aria-label="Link to environment-variables" data-pagefind-ignore>#</a>Environment variables</h2>
 <p>Runtime behaviour:</p>
@@ -990,7 +1010,7 @@ nyx rules list --json | jq <span class="hljs-string">&#x27;.[] | select(.cap == 
 <td>Disable ANSI color output</td>
 </tr>
 </tbody></table>
-<p>Engine toggles (legacy, still honored; prefer CLI flags or <code>[analysis.engine]</code> config):</p>
+<p>Library consumers that have not installed engine options can use the following environment variables. The CLI installs its resolved options from configuration and flags.</p>
 <table>
 <thead>
 <tr>
@@ -1016,7 +1036,7 @@ nyx rules list --json | jq <span class="hljs-string">&#x27;.[] | select(.cap == 
 </tr>
 <tr>
 <td><code>NYX_SMT</code></td>
-<td><code>--smt</code> (no-op without the <code>smt</code> feature)</td>
+<td><code>--smt</code> (requires a solver-enabled build)</td>
 </tr>
 <tr>
 <td><code>NYX_BACKWARDS</code></td>
