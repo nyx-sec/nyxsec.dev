@@ -14,6 +14,8 @@ const ROOT = path.resolve(__dirname, "..");
 const SRC_ROOT = path.join(ROOT, "docs-src");
 const OUT = path.join(ROOT, "docs");
 const SITE_URL = "https://nyxsec.dev";
+const scannerOnly = process.argv.includes("--scanner-only");
+const scannerCapabilities = JSON.parse(fs.readFileSync(path.join(SRC_ROOT, "nyx", "capabilities.json"), "utf8"));
 
 const HUB_DESC =
   "Documentation for Nyx Scanner and Nyx Agent: local source-to-sink scanning, local pentesting, CLI usage, configuration, APIs, and operations.";
@@ -28,12 +30,9 @@ const DOC_SETS = [
     sidebarTitle: "Nyx docs",
     indexTitle: "Nyx Scanner Documentation",
     indexHeading: "Nyx Scanner documentation",
-    indexLede:
-      "Deterministic local-first SAST for source-to-sink taint, browser triage, SARIF, CI, configuration, and detector internals.",
-    description:
-      "Documentation for Nyx Scanner, the open-source, local-first SAST scanner written in Rust. Quickstart, CLI reference, detectors, configuration, and language coverage.",
-    productDescription:
-      "Deterministic source-to-sink scanning for local code. No cloud, no account, no telemetry.",
+    indexLede: scannerCapabilities.description,
+    description: scannerCapabilities.description,
+    productDescription: scannerCapabilities.description,
     keywordsBase: [
       "Nyx",
       "Nyx scanner",
@@ -60,7 +59,7 @@ const DOC_SETS = [
     ],
     licenseLine: "Nyx is licensed under GPL-3.0-or-later.",
     ogAlt: "Nyx Scanner local-first security documentation",
-    suggestedLinks: ["quickstart.html", "installation.html", "cli.html"],
+    suggestedLinks: ["quickstart.html", "languages.html", "competitive-comparison.html"],
   },
   {
     id: "agent",
@@ -916,16 +915,19 @@ function toUrlPath(rel) {
   return rel.split(path.sep).join("/");
 }
 
-function buildDocSet(set) {
+function readNavigation(set) {
   const summaryPath = path.join(set.sourceDir, "SUMMARY.md");
   if (!fs.existsSync(summaryPath)) {
-    throw new Error(`${summaryPath} missing - run \`npm run docs:sync\` first.`);
+    throw new Error(`${summaryPath} missing - run npm run docs:sync first.`);
   }
 
-  const summaryRaw = fs.readFileSync(summaryPath, "utf8");
-  const sections = parseSummary(summaryRaw);
+  const sections = parseSummary(fs.readFileSync(summaryPath, "utf8"));
   const flat = flattenNav(sections);
-  const flatPages = uniquePages(flat);
+  return { set, sections, flat, flatPages: uniquePages(flat) };
+}
+
+function buildDocSet(set) {
+  const { sections, flat, flatPages } = readNavigation(set);
   const navMap = navIndex(flatPages);
   const mdFiles = markdownFilesFromNav(set, flat);
 
@@ -993,7 +995,7 @@ function buildDocSet(set) {
 
   writeSetIndex(set, sections, flatPages);
   copyAssets(set);
-  copySetRootFiles(set, ["mermaid.css", "mermaid-init.js"]);
+  copySetRootFiles(set, ["mermaid.css", "mermaid-init.js", "capabilities.json"]);
 
   return { set, pageCount: mdFiles.length, sections, flatPages };
 }
@@ -1143,17 +1145,28 @@ function build() {
     process.exit(1);
   }
 
-  fs.rmSync(OUT, { recursive: true, force: true });
-  fs.mkdirSync(OUT, { recursive: true });
+  if (scannerOnly) {
+    if (!fs.existsSync(path.join(OUT, "agent", "index.html"))) {
+      throw new Error("Published Agent documentation is missing. Run a full docs build first.");
+    }
+    fs.rmSync(path.join(OUT, "nyx"), { recursive: true, force: true });
+    fs.rmSync(path.join(OUT, "pagefind"), { recursive: true, force: true });
+  } else {
+    fs.rmSync(OUT, { recursive: true, force: true });
+    fs.mkdirSync(OUT, { recursive: true });
+  }
 
-  const results = DOC_SETS.map(buildDocSet);
+  const results = DOC_SETS.map((set) => {
+    if (!scannerOnly || set.id === "nyx") return buildDocSet(set);
+    return { ...readNavigation(set), pageCount: 0 };
+  });
   writeHubIndex(results);
 
   copySearchScript();
   runPagefind();
   checkInternalLinks();
 
-  const count = results.reduce((sum, result) => sum + result.pageCount + 1, 1);
+  const count = 1 + results.filter((result) => result.pageCount > 0).reduce((sum, result) => sum + result.pageCount + 1, 0);
   console.log(`Built ${count} docs pages -> ${OUT}`);
 }
 

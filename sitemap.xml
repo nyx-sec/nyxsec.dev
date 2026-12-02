@@ -2,13 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://nyxsec.dev/</loc>
-    <lastmod>2026-05-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://nyxsec.dev/scanner</loc>
-    <lastmod>2026-05-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -86,129 +84,8 @@
   </url>
   <url>
     <loc>https://nyxsec.dev/docs/</loc>
-    <lastmod>2026-05-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://nyxsec.dev/docs/nyx/</loc>
-    <lastmod>2026-05-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://nyxsec.dev/docs/nyx/quickstart</loc>
-    <lastmod>2026-05-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://nyxsec.dev/docs/nyx/installation</loc>
-    <lastmod>2026-05-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://nyxsec.dev/docs/nyx/cli</loc>
-    <lastmod>2026-05-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://nyxsec.dev/docs/nyx/serve</loc>
-    <lastmod>2026-05-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://nyxsec.dev/docs/nyx/dynamic</loc>
-    <lastmod>2026-05-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://nyxsec.dev/docs/nyx/configuration</loc>
-    <lastmod>2026-05-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://nyxsec.dev/docs/nyx/output</loc>
-    <lastmod>2026-05-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://nyxsec.dev/docs/nyx/language-maturity</loc>
-    <lastmod>2026-05-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://nyxsec.dev/docs/nyx/rules</loc>
-    <lastmod>2026-05-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://nyxsec.dev/docs/nyx/auth</loc>
-    <lastmod>2026-05-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://nyxsec.dev/docs/nyx/how-it-works</loc>
-    <lastmod>2026-05-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://nyxsec.dev/docs/nyx/advanced-analysis</loc>
-    <lastmod>2026-05-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://nyxsec.dev/docs/nyx/detectors</loc>
-    <lastmod>2026-05-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://nyxsec.dev/docs/nyx/detectors/patterns</loc>
-    <lastmod>2026-05-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://nyxsec.dev/docs/nyx/detectors/cfg</loc>
-    <lastmod>2026-05-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://nyxsec.dev/docs/nyx/detectors/state</loc>
-    <lastmod>2026-05-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://nyxsec.dev/docs/nyx/detectors/taint</loc>
-    <lastmod>2026-05-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://nyxsec.dev/docs/nyx/roadmap</loc>
-    <lastmod>2026-05-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://nyxsec.dev/docs/nyx/changelog</loc>
-    <lastmod>2026-05-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://nyxsec.dev/docs/agent/</loc>
@@ -342,4 +219,54 @@
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
+  <url><loc>https://nyxsec.dev/docs/nyx/</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/advanced-analysis</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/architecture</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/auth</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/benchmarks</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/changelog</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/cli</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/compare/codeql</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/compare/joern</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/compare/opengrep</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/compare/semgrep</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/compare/sighthound</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/compare/sonarqube</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/competitive-comparison</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/configuration</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/detectors</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/detectors/cfg</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/detectors/patterns</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/detectors/state</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/detectors/taint</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/dynamic</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/features/cross-file-analysis</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/features/incremental-scanning</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/features/local-dashboard</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/features/runtime-verification</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/features/symbolic-execution</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/features/taint-analysis</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/how-it-works</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/installation</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/integrations</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/language-maturity</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/languages</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/languages/c</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/languages/cpp</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/languages/go</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/languages/java</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/languages/javascript</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/languages/php</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/languages/python</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/languages/ruby</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/languages/rust</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/languages/typescript</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/limitations</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/output</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/privacy</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/quickstart</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/roadmap</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/rules</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/security-research</loc></url>
+  <url><loc>https://nyxsec.dev/docs/nyx/serve</loc></url>
 </urlset>

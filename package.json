@@ -7,7 +7,10 @@
     "format:check": "prettier --check \"*.html\" \"news/*.html\" \"*.css\"",
     "docs:sync": "bash tools/sync-docs.sh",
     "docs:build": "node tools/build-docs.js",
-    "docs": "npm run docs:sync && npm run docs:build"
+    "docs": "npm run docs:sync && npm run docs:build && npm run discovery:sync",
+    "discovery:sync": "node tools/scanner-discovery.js --write",
+    "discovery:check": "node tools/scanner-discovery.js",
+    "docs:scanner": "npm run docs:sync && npm run docs:build -- --scanner-only && npm run discovery:sync"
   },
   "devDependencies": {
     "highlight.js": "^11.11.1",

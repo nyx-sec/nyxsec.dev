@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Installation | Nyx docs</title>
-    <meta name="description" content="Download a release archive for your platform, or install the published crate with Cargo. Run nyx --version to check which version you installed. This guide..." />
-    <meta name="keywords" content="Nyx, Nyx scanner, SAST, static analysis, Rust security scanner, local-first SAST, Getting started, Installation, Rust" />
+    <meta name="description" content="Download a prebuilt release archive for your platform and add the executable to your PATH. If you have cargo-binstall, it can fetch and install the release..." />
+    <meta name="keywords" content="Nyx, Nyx scanner, SAST, static analysis, Rust security scanner, local-first SAST, Getting started, Installation, SBOM, Rust, toml" />
     <meta name="author" content="Eli Peter" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -14,7 +14,7 @@
     <link rel="alternate" hreflang="en" href="https://nyxsec.dev/docs/nyx/installation" />
     <link rel="alternate" hreflang="x-default" href="https://nyxsec.dev/docs/nyx/installation" />
     <link rel="prev" href="quickstart" />
-    <link rel="next" href="cli" />
+    <link rel="next" href="integrations" />
     <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png" />
     <link rel="icon" type="image/png" sizes="64x64" href="../../favicon-64.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="../../favicon-180.png" />
@@ -32,7 +32,7 @@
     <meta property="og:site_name" content="Nyx" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content="Installation" />
-    <meta property="og:description" content="Download a release archive for your platform, or install the published crate with Cargo. Run nyx --version to check which version you installed. This guide..." />
+    <meta property="og:description" content="Download a prebuilt release archive for your platform and add the executable to your PATH. If you have cargo-binstall, it can fetch and install the release..." />
     <meta property="og:url" content="https://nyxsec.dev/docs/nyx/installation" />
     <meta property="og:image" content="https://nyxsec.dev/og-image.png" />
     <meta property="og:image:type" content="image/png" />
@@ -41,7 +41,7 @@
     <meta property="og:image:alt" content="Nyx Scanner local-first security documentation" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Installation" />
-    <meta name="twitter:description" content="Download a release archive for your platform, or install the published crate with Cargo. Run nyx --version to check which version you installed. This guide..." />
+    <meta name="twitter:description" content="Download a prebuilt release archive for your platform and add the executable to your PATH. If you have cargo-binstall, it can fetch and install the release..." />
     <meta name="twitter:image" content="https://nyxsec.dev/og-image.png" />
     <meta name="twitter:image:alt" content="Nyx Scanner local-first security documentation" />
     <meta name="theme-color" content="#F9F8F4" />
@@ -137,7 +137,7 @@
       "softwareHelp": "https://nyxsec.dev/docs/nyx/",
       "releaseNotes": "https://nyxsec.dev/docs/nyx/changelog",
       "license": "https://spdx.org/licenses/GPL-3.0-or-later.html",
-      "description": "Documentation for Nyx Scanner, the open-source, local-first SAST scanner written in Rust. Quickstart, CLI reference, detectors, configuration, and language coverage.",
+      "description": "Nyx Scanner is an open-source, local-first SAST scanner written in Rust, with cross-file taint analysis for multiple languages.",
       "featureList": [
         "Cross-file interprocedural taint analysis",
         "Local browser triage UI",
@@ -167,7 +167,7 @@
       "headline": "Installation",
       "name": "Installation",
       "url": "https://nyxsec.dev/docs/nyx/installation",
-      "description": "Download a release archive for your platform, or install the published crate with Cargo. Run nyx --version to check which version you installed. This guide...",
+      "description": "Download a prebuilt release archive for your platform and add the executable to your PATH. If you have cargo-binstall, it can fetch and install the release...",
       "inLanguage": "en-US",
       "articleSection": "Getting started",
       "isPartOf": {
@@ -242,7 +242,7 @@
 
     <main id="main" class="docs-page">
       <div class="docs-shell">
-        <nav class="docs-sidebar" aria-label="Documentation"><a class="docs-sidebar__brand" href="./">Nyx docs</a><a class="docs-sidebar__home" href="../">All docs</a><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Getting started</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="quickstart">Quickstart</a></li><li><a class="docs-sidebar__link" href="installation" aria-current="page">Installation</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Using nyx</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="cli">CLI reference</a></li><li><a class="docs-sidebar__link" href="serve">Browser UI</a></li><li><a class="docs-sidebar__link" href="dynamic">Dynamic verification</a></li><li><a class="docs-sidebar__link" href="configuration">Configuration</a></li><li><a class="docs-sidebar__link" href="output">Output formats</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Coverage</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="language-maturity">Language maturity</a></li><li><a class="docs-sidebar__link" href="rules">Rules</a></li><li><a class="docs-sidebar__link" href="auth">Auth analysis</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Under the hood</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="how-it-works">How it works</a></li><li><a class="docs-sidebar__link" href="advanced-analysis">Advanced analysis</a></li><li><a class="docs-sidebar__link" href="detectors">Detectors</a><ul class="docs-sidebar__sublist"><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="detectors/patterns">Patterns</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="detectors/cfg">CFG</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="detectors/state">State</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="detectors/taint">Taint</a></li></ul></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Project</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="roadmap">Roadmap</a></li><li><a class="docs-sidebar__link" href="changelog">Changelog</a></li></ul></div></nav>
+        <nav class="docs-sidebar" aria-label="Documentation"><a class="docs-sidebar__brand" href="./">Nyx docs</a><a class="docs-sidebar__home" href="../">All docs</a><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Getting started</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="quickstart">Quickstart</a></li><li><a class="docs-sidebar__link" href="installation" aria-current="page">Installation</a></li><li><a class="docs-sidebar__link" href="integrations">CI and pre-commit</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Using Nyx</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="cli">CLI reference</a></li><li><a class="docs-sidebar__link" href="serve">Browser UI</a></li><li><a class="docs-sidebar__link" href="dynamic">Dynamic verification</a></li><li><a class="docs-sidebar__link" href="configuration">Configuration</a></li><li><a class="docs-sidebar__link" href="output">Output formats</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Coverage</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="languages">Language guides</a><ul class="docs-sidebar__sublist"><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/python">Python</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/javascript">JavaScript</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/typescript">TypeScript</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/go">Go</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/java">Java</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/php">PHP</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/ruby">Ruby</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/rust">Rust</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/c">C</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/cpp">C++</a></li></ul></li><li><a class="docs-sidebar__link" href="language-maturity">Language maturity</a></li><li><a class="docs-sidebar__link" href="rules">Rules</a></li><li><a class="docs-sidebar__link" href="auth">Auth analysis</a></li><li><a class="docs-sidebar__link" href="limitations">Known limitations</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Analysis guides</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="features/cross-file-analysis">Cross-file taint</a></li><li><a class="docs-sidebar__link" href="features/taint-analysis">Taint analysis</a></li><li><a class="docs-sidebar__link" href="features/symbolic-execution">Symbolic execution</a></li><li><a class="docs-sidebar__link" href="features/incremental-scanning">Incremental scans</a></li><li><a class="docs-sidebar__link" href="features/local-dashboard">Local dashboard</a></li><li><a class="docs-sidebar__link" href="features/runtime-verification">Runtime verification</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Evaluate Nyx</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="competitive-comparison">Compare SAST scanners</a><ul class="docs-sidebar__sublist"><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="compare/semgrep">Semgrep</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="compare/opengrep">Opengrep</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="compare/codeql">CodeQL</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="compare/sighthound">Sighthound</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="compare/sonarqube">SonarQube</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="compare/joern">Joern</a></li></ul></li><li><a class="docs-sidebar__link" href="benchmarks">Benchmarks</a></li><li><a class="docs-sidebar__link" href="security-research">Security research</a></li><li><a class="docs-sidebar__link" href="privacy">Privacy and release trust</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Under the hood</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="architecture">Architecture</a></li><li><a class="docs-sidebar__link" href="how-it-works">How it works</a></li><li><a class="docs-sidebar__link" href="advanced-analysis">Advanced analysis</a></li><li><a class="docs-sidebar__link" href="detectors">Detectors</a><ul class="docs-sidebar__sublist"><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="detectors/patterns">Patterns</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="detectors/cfg">CFG</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="detectors/state">State</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="detectors/taint">Taint</a></li></ul></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Project</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="roadmap">Roadmap</a></li><li><a class="docs-sidebar__link" href="changelog">Changelog</a></li></ul></div></nav>
         <article class="docs-content">
           <div class="docs-search docs-search--content" data-docs-search>
     <label class="visually-hidden" for="docs-search-input">Search docs</label>
@@ -258,8 +258,8 @@
   </div>
           <div class="docs-prose" data-pagefind-body>
 <h1 id="installation"><a class="docs-anchor" href="#installation" aria-label="Link to installation" data-pagefind-ignore>#</a>Installation</h1>
-<p>Download a <a href="https://github.com/nyx-sec/nyx/releases">release archive</a> for your platform, or install the published crate with Cargo. Run <code>nyx --version</code> to check which version you installed. This guide follows the 0.9.0 source tree, which requires Rust 1.89 or later.</p>
-<pre><code class="hljs language-bash">cargo install --locked nyx-scanner
+<p>Download a <a href="https://github.com/nyx-sec/nyx/releases">prebuilt release archive</a> for your platform and add the executable to your <code>PATH</code>. If you have <a href="https://github.com/cargo-bins/cargo-binstall">cargo-binstall</a>, it can fetch and install the release binary.</p>
+<pre><code class="hljs language-bash">cargo binstall nyx-scanner
 nyx --version</code></pre>
 <h2 id="supported-platforms"><a class="docs-anchor" href="#supported-platforms" aria-label="Link to supported-platforms" data-pagefind-ignore>#</a>Supported platforms</h2>
 <p>Release binaries are published for:</p>
@@ -293,7 +293,7 @@ nyx --version</code></pre>
 </tbody></table>
 <p>On Linux and macOS the archive contains <code>target/&lt;target&gt;/release/nyx</code>. Extract it and put that executable on your <code>PATH</code>. The Windows archive contains <code>nyx.exe</code> at its root.</p>
 <h2 id="verify-the-download"><a class="docs-anchor" href="#verify-the-download" aria-label="Link to verify-the-download" data-pagefind-ignore>#</a>Verify the download</h2>
-<p>The release workflow publishes <code>SHA256SUMS</code>, Sigstore bundles, and GitHub build attestations. For example, verify the Linux x86_64 archive with GitHub CLI:</p>
+<p>The release workflow publishes <code>SHA256SUMS</code>, Sigstore bundles, GitHub build attestations, and a CycloneDX SBOM. For example, verify the Linux x86_64 archive with GitHub CLI:</p>
 <pre><code class="hljs language-bash">gh attestation verify nyx-x86_64-unknown-linux-gnu.zip --repo nyx-sec/nyx</code></pre>
 <p>To check the download against <code>SHA256SUMS</code>, compare the line for your archive with the output of <code>sha256sum &lt;archive&gt;</code> on Linux, <code>shasum -a 256 &lt;archive&gt;</code> on macOS, or <code>Get-FileHash &lt;archive&gt; -Algorithm SHA256</code> in PowerShell.</p>
 <h2 id="windows"><a class="docs-anchor" href="#windows" aria-label="Link to windows" data-pagefind-ignore>#</a>Windows</h2>
@@ -301,6 +301,9 @@ nyx --version</code></pre>
 <span class="hljs-comment"># Run from the extracted directory, or add it to your user PATH.</span>
 .\nyx.exe <span class="hljs-literal">--version</span></code></pre>
 <h2 id="build-from-source"><a class="docs-anchor" href="#build-from-source" aria-label="Link to build-from-source" data-pagefind-ignore>#</a>Build from source</h2>
+<p>Use the Rust toolchain minimum listed in the <a href="https://github.com/nyx-sec/nyx/blob/master/Cargo.toml">crate manifest</a>. To compile the published crate and install the executable with Cargo, run:</p>
+<pre><code class="hljs language-bash">cargo install --locked nyx-scanner</code></pre>
+<p>To build from a checkout:</p>
 <pre><code class="hljs language-bash">git <span class="hljs-built_in">clone</span> https://github.com/nyx-sec/nyx.git
 <span class="hljs-built_in">cd</span> nyx
 cargo build --locked --release --bin nyx
@@ -338,9 +341,9 @@ cargo build --locked --release --bin nyx
           <nav class="docs-prevnext" aria-label="Page navigation"><a class="docs-prevnext__link docs-prevnext__link--prev" href="quickstart">
         <span class="docs-prevnext__label">Previous</span>
         <span class="docs-prevnext__title">Quickstart</span>
-      </a><a class="docs-prevnext__link docs-prevnext__link--next" href="cli">
+      </a><a class="docs-prevnext__link docs-prevnext__link--next" href="integrations">
         <span class="docs-prevnext__label">Next</span>
-        <span class="docs-prevnext__title">CLI reference</span>
+        <span class="docs-prevnext__title">CI and pre-commit</span>
       </a></nav>
         </article>
       </div>

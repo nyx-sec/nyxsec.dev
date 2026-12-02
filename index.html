@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Nyx | Local security tools</title>
+    <title>Nyx | Open-source SAST and Local Security Tools</title>
     <meta
       name="description"
-      content="Nyx builds local security tools for developers: deterministic source-to-sink scanning with Nyx, and live local testing with Nyx Agent."
+      content="Nyx Scanner is an open-source SAST scanner with cross-file taint analysis. Nyx Agent adds live local testing for development apps."
     />
     <meta name="author" content="Eli Peter" />
     <meta name="application-name" content="Nyx" />
@@ -39,10 +39,10 @@
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Nyx" />
-    <meta property="og:title" content="Nyx | Local security tools" />
+    <meta property="og:title" content="Nyx | Open-source SAST and Local Security Tools" />
     <meta
       property="og:description"
-      content="Choose deterministic source-to-sink scanning with Nyx, or live local testing with Nyx Agent."
+      content="Run cross-file static analysis with Nyx Scanner and live testing with Nyx Agent."
     />
     <meta property="og:url" content="https://nyxsec.dev/" />
     <meta property="og:image" content="https://nyxsec.dev/og-image.png" />
@@ -51,8 +51,11 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Nyx local security stack for developers" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Nyx | Local security tools" />
-    <meta name="twitter:description" content="Local security tooling for deterministic scanning and live testing." />
+    <meta name="twitter:title" content="Nyx | Open-source SAST and Local Security Tools" />
+    <meta
+      name="twitter:description"
+      content="Open-source static analysis with cross-file taint tracking and local security testing."
+    />
     <meta name="twitter:image" content="https://nyxsec.dev/og-image.png" />
     <meta name="twitter:image:alt" content="Nyx local security stack for developers" />
     <meta name="twitter:domain" content="nyxsec.dev" />
@@ -60,7 +63,6 @@
     <meta name="theme-color" content="#F9F8F4" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:image:secure_url" content="https://nyxsec.dev/og-image.png" />
-    <meta property="og:updated_time" content="2026-05-28T00:00:00-05:00" />
 
     <script type="application/ld+json">
       {
@@ -72,7 +74,7 @@
             "url": "https://nyxsec.dev/",
             "name": "Nyx",
             "alternateName": "nyxsec.dev",
-            "description": "Local security tooling for deterministic scanning and live testing.",
+            "description": "Open-source static analysis with cross-file taint tracking and local security testing.",
             "inLanguage": "en-US",
             "publisher": {
               "@id": "https://nyxsec.dev/#organization"
@@ -85,8 +87,8 @@
             "@type": "WebPage",
             "@id": "https://nyxsec.dev/#webpage",
             "url": "https://nyxsec.dev/",
-            "name": "Nyx | Local security tools",
-            "description": "Nyx builds local security tools for developers: deterministic source-to-sink scanning with Nyx, and live local testing with Nyx Agent.",
+            "name": "Nyx | Open-source SAST and Local Security Tools",
+            "description": "Nyx Scanner is an open-source SAST scanner with cross-file taint analysis. Nyx Agent adds live local testing for development apps.",
             "isPartOf": {
               "@id": "https://nyxsec.dev/#website"
             },
@@ -96,7 +98,6 @@
               "width": 1200,
               "height": 630
             },
-            "dateModified": "2026-05-28",
             "inLanguage": "en-US",
             "mainEntity": {
               "@id": "https://nyxsec.dev/#products"
@@ -154,8 +155,8 @@
                 "item": {
                   "@type": ["SoftwareApplication", "SoftwareSourceCode"],
                   "@id": "https://nyxsec.dev/scanner#software",
-                  "name": "Nyx",
-                  "alternateName": ["Nyx Scanner", "nyx-scanner"],
+                  "name": "Nyx Scanner",
+                  "alternateName": ["Nyx", "Nyx SAST", "nyx-scanner"],
                   "url": "https://nyxsec.dev/scanner",
                   "applicationCategory": "SecurityApplication",
                   "applicationSubCategory": "Static Application Security Testing",
@@ -165,9 +166,9 @@
                   "downloadUrl": "https://crates.io/crates/nyx-scanner",
                   "installUrl": "https://nyxsec.dev/docs/nyx/installation",
                   "softwareHelp": "https://nyxsec.dev/docs/nyx/",
-                  "releaseNotes": "https://nyxsec.dev/news/nyx-0-7-0",
+                  "releaseNotes": "https://github.com/nyx-sec/nyx/releases/latest",
                   "license": "https://spdx.org/licenses/GPL-3.0-or-later.html",
-                  "description": "Nyx is a deterministic local-first security scanner for source-to-sink analysis, browser triage, SARIF, and CI.",
+                  "description": "Nyx Scanner is an open-source, local-first SAST scanner written in Rust, with cross-file taint analysis for multiple languages.",
                   "featureList": [
                     "Cross-file interprocedural taint analysis",
                     "Local browser triage UI",
@@ -244,35 +245,31 @@
     </header>
 
     <main id="main" class="product-home">
-      <h1 class="visually-hidden">Nyx local security products</h1>
-
       <section class="product-split" aria-label="Choose a Nyx product">
         <article class="product-pane product-pane--scanner" aria-labelledby="scanner-title">
           <div class="product-pane__copy">
-            <h2 id="scanner-title">Nyx Scanner</h2>
-            <p>Deterministic source-to-sink scanning for local code. No cloud, no account, no telemetry.</p>
+            <h1 id="scanner-title">Nyx Scanner</h1>
+            <p>
+              Nyx Scanner is an open-source, local-first SAST scanner written in Rust, with cross-file taint analysis
+              for multiple languages.
+            </p>
 
             <div class="button-row product-actions" aria-label="Nyx scanner links">
-              <a class="button button--primary" href="scanner">Open scanner</a>
+              <a class="button button--primary" href="scanner">Explore Nyx Scanner</a>
+              <a class="button" href="docs/nyx/quickstart">Run your first scan</a>
             </div>
           </div>
 
-          <div class="product-pane__media" aria-hidden="true">
+          <div class="product-pane__media">
             <div class="app-frame">
               <div class="app-frame__bar"><span></span><span></span><span></span></div>
-              <video
+              <img
                 width="960"
                 height="596"
-                autoplay
-                muted
-                loop
-                playsinline
-                preload="metadata"
-                poster="assets/screenshots/demo-combo-poster.webp"
-              >
-                <source src="assets/screenshots/demo-combo.webm" type="video/webm" />
-                <source src="assets/screenshots/demo-combo.mp4" type="video/mp4" />
-              </video>
+                src="assets/screenshots/demo-combo-poster.webp"
+                alt=""
+                fetchpriority="high"
+              />
             </div>
           </div>
         </article>
@@ -290,17 +287,17 @@
             </div>
           </div>
 
-          <div class="product-pane__media" aria-hidden="true">
+          <div class="product-pane__media">
             <div class="app-frame">
               <div class="app-frame__bar"><span></span><span></span><span></span></div>
               <video
+                aria-label="Nyx Agent dashboard demo"
                 width="960"
                 height="594"
-                autoplay
+                controls
                 muted
-                loop
                 playsinline
-                preload="metadata"
+                preload="none"
                 poster="assets/screenshots/nyx-agent-demo-poster.webp"
               >
                 <source src="assets/screenshots/nyx-agent-demo.webm" type="video/webm" />

@@ -44,6 +44,12 @@ if [ -d "$NYX_REPO/assets/screenshots" ]; then
   fi
 fi
 
+# Keep the independent benchmark evidence available as direct downloads.
+if [ -d "$NYX_REPO/assets/benchmarks" ]; then
+  mkdir -p "$NYX_DEST/assets/benchmarks"
+  cp "$NYX_REPO/assets/benchmarks/"* "$NYX_DEST/assets/benchmarks/"
+fi
+
 # Stub files use mdbook {{#include ../CHANGELOG.md}}; copy targets too.
 [ -f "$NYX_REPO/CHANGELOG.md" ] && cp "$NYX_REPO/CHANGELOG.md" "$NYX_DEST/CHANGELOG.md"
 [ -f "$NYX_REPO/ROADMAP.md" ] && cp "$NYX_REPO/ROADMAP.md" "$NYX_DEST/ROADMAP.md"

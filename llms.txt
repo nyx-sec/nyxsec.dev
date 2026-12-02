@@ -8,7 +8,7 @@ Nyx Scanner analyzes source code locally, follows data across files, and present
 
 Nyx Agent is the live pentesting layer around Nyx Scanner. It reads the repo, launches or attaches to the local target, maps routes/forms/auth/API shape, turns static and runtime signals into candidates, sends scoped live checks, and stores request/response evidence, traces, verified vulnerabilities, and triage state locally.
 
-The scanner guide follows the 0.9.0 source tree (Rust 1.89+). As of December 1, 2026, the latest published GitHub release is v0.8.0 (Rust 1.88+). [Scanner releases](https://github.com/nyx-sec/nyx/releases)
+Check the [latest scanner release](https://github.com/nyx-sec/nyx/releases/latest) for binary downloads and the required Rust toolchain.
 
 ## Entity map
 
@@ -86,7 +86,7 @@ Use `nyx scan . --no-verify --format sarif` for a static SARIF report. Add `--fa
 
 ## Language coverage and detectors
 
-The 0.9.0 static analysis tiers list Python, JavaScript, TypeScript, Go, Java, PHP, Ruby, and Rust as Stable. C and C++ are Preview. Checks cover cross-file taint flows, control flow, resource handling, syntax patterns, and framework authorization. [Language coverage](https://nyxsec.dev/docs/nyx/language-maturity) · [Detector guide](https://nyxsec.dev/docs/nyx/detectors)
+See the per-language guides below for framework coverage, supported extensions, and maturity. [Detector guide](https://nyxsec.dev/docs/nyx/detectors)
 
 ## Browser review and storage
 
@@ -122,39 +122,28 @@ Analysis coverage varies by language and framework. See the [scanner guide](http
 
 Nyx Agent is pre-MVP. The core local pentest loop works, and the agent can be installed with `cargo install nyx-agent`. Destructive and unsafe attack-agent modes can mutate data, create accounts, submit payloads, corrupt fixtures, or knock over the dev app; use them only against disposable targets you own.
 
-## Key topics
 
-- local-first security scanner
-- open-source SAST
-- static application security testing
-- source-to-sink taint analysis
-- cross-file interprocedural taint
-- no cloud security scanner
-- offline security scanner
-- developer security workflow
-- Rust security tooling
-- SARIF output
-- GitHub Actions security
-- browser triage UI
-- no code upload scanner
-- privacy-preserving SAST
-- security scanner without account
-- alternative to Semgrep
-- alternative to CodeQL
-- alternative to Snyk
-- local pentesting
-- autonomous pentesting
-- enterprise pentesting
-- local AI pentesting
-- free AI pentesting
-- open-source pentesting agent
-- AI pentesting without SaaS
-- live appsec verification
-- verified vulnerabilities
-- stored evidence
-- attack graph
-- business logic testing
-- IDOR testing
-- authorization testing
-- exploit chain reasoning
-- local LLM security testing
+## Scanner evaluation and coverage
+
+Nyx Scanner is an open-source, local-first SAST scanner written in Rust, with cross-file taint analysis for multiple languages.
+
+- [Capabilities JSON](https://nyxsec.dev/docs/nyx/capabilities.json)
+- [Compare static analysis scanners](https://nyxsec.dev/docs/nyx/competitive-comparison)
+- [Reproducible benchmark results](https://nyxsec.dev/docs/nyx/benchmarks)
+- [Architecture](https://nyxsec.dev/docs/nyx/architecture)
+- [Limitations](https://nyxsec.dev/docs/nyx/limitations)
+- [Privacy and release trust](https://nyxsec.dev/docs/nyx/privacy)
+- [Public advisory regressions](https://nyxsec.dev/docs/nyx/security-research)
+
+<!-- scanner:languages:start -->
+- [Python security scanning](https://nyxsec.dev/docs/nyx/languages/python) (Stable)
+- [JavaScript security scanning](https://nyxsec.dev/docs/nyx/languages/javascript) (Stable)
+- [TypeScript security scanning](https://nyxsec.dev/docs/nyx/languages/typescript) (Stable)
+- [Go security scanning](https://nyxsec.dev/docs/nyx/languages/go) (Stable)
+- [Java security scanning](https://nyxsec.dev/docs/nyx/languages/java) (Stable)
+- [PHP security scanning](https://nyxsec.dev/docs/nyx/languages/php) (Stable)
+- [Ruby security scanning](https://nyxsec.dev/docs/nyx/languages/ruby) (Stable)
+- [Rust security scanning](https://nyxsec.dev/docs/nyx/languages/rust) (Stable)
+- [C security scanning](https://nyxsec.dev/docs/nyx/languages/c) (Preview)
+- [C++ security scanning](https://nyxsec.dev/docs/nyx/languages/cpp) (Preview)
+<!-- scanner:languages:end -->

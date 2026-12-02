@@ -44,3 +44,34 @@
 /docs/changelog /docs/nyx/changelog 301
 /docs/changelog.html /docs/nyx/changelog 301
 /docs/assets/* /docs/nyx/assets/:splat 301
+
+# Scanner guide aliases (generated)
+/languages /docs/nyx/languages 301
+/compare /docs/nyx/competitive-comparison 301
+/benchmarks /docs/nyx/benchmarks 301
+/architecture /docs/nyx/architecture 301
+/limitations /docs/nyx/limitations 301
+/integrations /docs/nyx/integrations 301
+/security-research /docs/nyx/security-research 301
+/compare/codeql /docs/nyx/compare/codeql 301
+/compare/joern /docs/nyx/compare/joern 301
+/compare/opengrep /docs/nyx/compare/opengrep 301
+/compare/semgrep /docs/nyx/compare/semgrep 301
+/compare/sighthound /docs/nyx/compare/sighthound 301
+/compare/sonarqube /docs/nyx/compare/sonarqube 301
+/features/cross-file-analysis /docs/nyx/features/cross-file-analysis 301
+/features/incremental-scanning /docs/nyx/features/incremental-scanning 301
+/features/local-dashboard /docs/nyx/features/local-dashboard 301
+/features/runtime-verification /docs/nyx/features/runtime-verification 301
+/features/symbolic-execution /docs/nyx/features/symbolic-execution 301
+/features/taint-analysis /docs/nyx/features/taint-analysis 301
+/languages/c /docs/nyx/languages/c 301
+/languages/cpp /docs/nyx/languages/cpp 301
+/languages/go /docs/nyx/languages/go 301
+/languages/java /docs/nyx/languages/java 301
+/languages/javascript /docs/nyx/languages/javascript 301
+/languages/php /docs/nyx/languages/php 301
+/languages/python /docs/nyx/languages/python 301
+/languages/ruby /docs/nyx/languages/ruby 301
+/languages/rust /docs/nyx/languages/rust 301
+/languages/typescript /docs/nyx/languages/typescript 301

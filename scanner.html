@@ -3,17 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Nyx Scanner | Deterministic local-first security scanning</title>
+    <title>Nyx Scanner | Open-source SAST with Cross-file Taint Analysis</title>
     <meta
       name="description"
-      content="Nyx Scanner is open-source local-first SAST for source-to-sink attack paths, browser triage, SARIF, and CI without uploading code."
+      content="Nyx Scanner is an open-source, local-first SAST scanner written in Rust, with cross-file taint analysis for multiple languages."
     />
     <meta name="author" content="Eli Peter" />
     <meta name="application-name" content="Nyx" />
-    <meta
-      name="keywords"
-      content="Nyx, nyx-scanner, deterministic security scanner, open-source SAST, static application security testing, local-first security scanner, source-to-sink taint analysis, SARIF, Rust security tooling"
-    />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://nyxsec.dev/scanner" />
     <link rel="alternate" type="text/plain" href="https://nyxsec.dev/llms.txt" title="llms.txt" />
@@ -33,56 +29,54 @@
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Nyx" />
-    <meta property="og:title" content="Nyx Scanner | Deterministic local-first security scanning" />
+    <meta property="og:title" content="Nyx Scanner | Open-source SAST with Cross-file Taint Analysis" />
     <meta
       property="og:description"
-      content="Open-source deterministic security scanning with source-to-sink analysis, local browser triage, SARIF, and CI support."
+      content="Nyx Scanner is an open-source, local-first SAST scanner written in Rust, with cross-file taint analysis for multiple languages."
     />
     <meta property="og:url" content="https://nyxsec.dev/scanner" />
     <meta property="og:image" content="https://nyxsec.dev/og-image.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Nyx local-first security scanner for developers" />
+    <meta property="og:image:alt" content="Nyx Scanner, open-source SAST with cross-file taint analysis" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Nyx Scanner | Deterministic local-first security scanning" />
+    <meta name="twitter:title" content="Nyx Scanner | Open-source SAST with Cross-file Taint Analysis" />
     <meta
       name="twitter:description"
-      content="Open-source deterministic security scanning with source-to-sink analysis, local browser triage, SARIF, and CI support."
+      content="Nyx Scanner is an open-source, local-first SAST scanner written in Rust, with cross-file taint analysis for multiple languages."
     />
     <meta name="twitter:image" content="https://nyxsec.dev/og-image.png" />
-    <meta name="twitter:image:alt" content="Nyx local-first security scanner for developers" />
+    <meta name="twitter:image:alt" content="Nyx Scanner, open-source SAST with cross-file taint analysis" />
     <meta name="twitter:domain" content="nyxsec.dev" />
     <meta name="twitter:url" content="https://nyxsec.dev/scanner" />
     <meta name="theme-color" content="#F9F8F4" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:image:secure_url" content="https://nyxsec.dev/og-image.png" />
-    <meta property="og:updated_time" content="2026-05-28T00:00:00-05:00" />
 
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": ["SoftwareApplication", "SoftwareSourceCode"],
         "@id": "https://nyxsec.dev/scanner#software",
-        "name": "Nyx",
-        "alternateName": ["Nyx Scanner", "nyx-scanner"],
+        "name": "Nyx Scanner",
+        "alternateName": ["Nyx", "Nyx SAST", "nyx-scanner"],
         "url": "https://nyxsec.dev/scanner",
         "mainEntityOfPage": {
           "@id": "https://nyxsec.dev/scanner#webpage"
         },
         "applicationCategory": "SecurityApplication",
         "applicationSubCategory": "Static Application Security Testing",
-        "operatingSystem": "Cross-platform",
+        "operatingSystem": "Linux, macOS, Windows",
         "programmingLanguage": "Rust",
-        "softwareVersion": "0.8.0",
         "softwareRequirements": "See the crate manifest for the Rust version required by each release",
         "codeRepository": "https://github.com/nyx-sec/nyx",
         "downloadUrl": "https://crates.io/crates/nyx-scanner",
         "installUrl": "https://nyxsec.dev/docs/nyx/installation",
         "softwareHelp": "https://nyxsec.dev/docs/nyx/",
-        "releaseNotes": "https://nyxsec.dev/news/nyx-0-7-0",
+        "releaseNotes": "https://github.com/nyx-sec/nyx/releases/latest",
         "license": "https://spdx.org/licenses/GPL-3.0-or-later.html",
-        "description": "Nyx is an open-source, deterministic local-first security scanner for developers. Find source-to-sink attack paths, inspect evidence in a browser UI, export SARIF, and run scans in CI.",
+        "description": "Nyx Scanner is an open-source, local-first SAST scanner written in Rust, with cross-file taint analysis for multiple languages.",
         "keywords": [
           "open-source SAST",
           "static application security testing",
@@ -99,7 +93,7 @@
           "SARIF output for GitHub Code Scanning",
           "GitHub Actions integration",
           "No code upload, no account required",
-          "Runs fully offline",
+          "Static-only scans work offline after installation",
           "SQL injection detection",
           "Command injection detection",
           "Path traversal detection",
@@ -108,7 +102,7 @@
           "Unsafe deserialization detection",
           "Python, JavaScript, TypeScript, Go, Java, PHP, Ruby, Rust, C, C++ support"
         ],
-        "screenshot": "https://nyxsec.dev/og-image.png",
+        "screenshot": "https://nyxsec.dev/assets/screenshots/overview.webp",
         "author": {
           "@type": "Person",
           "name": "Eli Peter",
@@ -171,8 +165,8 @@
             "@type": "WebPage",
             "@id": "https://nyxsec.dev/scanner#webpage",
             "url": "https://nyxsec.dev/scanner",
-            "name": "Nyx Scanner | Deterministic local-first security scanning",
-            "description": "Nyx is an open-source, deterministic local-first security scanner for developers. Find source-to-sink attack paths, inspect evidence in a browser UI, export SARIF, and run scans in CI.",
+            "name": "Nyx Scanner | Open-source SAST with Cross-file Taint Analysis",
+            "description": "Nyx Scanner is an open-source, local-first SAST scanner written in Rust, with cross-file taint analysis for multiple languages.",
             "isPartOf": {
               "@id": "https://nyxsec.dev/#website"
             },
@@ -185,7 +179,6 @@
               "width": 1200,
               "height": 630
             },
-            "dateModified": "2026-05-28",
             "inLanguage": "en-US",
             "mainEntity": {
               "@id": "https://nyxsec.dev/scanner#software"
@@ -235,55 +228,6 @@
         ]
       }
     </script>
-
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Does Nyx upload my source code anywhere?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Static scans and browser review run locally. Runtime verification may download a sandbox image."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What languages does Nyx support?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Python, JavaScript, TypeScript, Go, Java, PHP, Ruby and Rust have stable support. C and C++ are in preview. Coverage varies by framework and library."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What kinds of bugs does Nyx find?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Nyx traces data from inputs to sensitive operations across files. It also reports authorization gaps, resource-lifetime errors and unsafe API patterns."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I use Nyx in CI without sending code to a third party?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Run nyx scan . --no-verify --format sarif on your runner. The nyx-sec/nyx Action exposes the report path as sarif-file. Add an upload step if you want the results in GitHub Code Scanning."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is Nyx free?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Nyx is licensed under GPL-3.0-or-later. Install it with cargo install nyx-scanner."
-            }
-          }
-        ]
-      }
-    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -309,10 +253,9 @@
       <section class="hero" aria-labelledby="hero-title">
         <div class="container hero__inner">
           <div class="hero__copy">
-            <h1 id="hero-title" class="hero__subtitle">Local-first security scanning for developers.</h1>
+            <h1 id="hero-title" class="hero__subtitle">Open-source SAST with cross-file taint analysis</h1>
             <p class="hero__body">
-              Find source-to-sink attack paths, inspect evidence in a browser UI, and keep triage decisions with your
-              code.
+              Follow data through functions and files, review findings in a local dashboard, and export SARIF for CI.
             </p>
 
             <div class="button-row" aria-label="Primary links">
@@ -346,7 +289,6 @@
               <li>Source-to-sink taint analysis</li>
               <li>Browser triage UI</li>
               <li>SARIF and GitHub Actions</li>
-              <!--              <li>3 CVEs reported</li>-->
             </ul>
           </div>
         </div>
@@ -367,11 +309,10 @@
             <video
               width="960"
               height="596"
-              autoplay
+              controls
               muted
-              loop
               playsinline
-              preload="metadata"
+              preload="none"
               poster="assets/screenshots/demo-combo-poster.webp"
               aria-label="Nyx demo showing CLI scan output and browser triage for source-to-sink findings"
             >
@@ -389,8 +330,8 @@
       <section class="section" id="install" aria-labelledby="install-title">
         <div class="container install-layout">
           <div class="install-copy">
-            <h2 id="install-title">Start with Cargo.</h2>
-            <p>Install the crate, scan a repository, then open the local review UI.</p>
+            <h2 id="install-title">Install and scan</h2>
+            <p>Download a prebuilt binary or install with Cargo. Run your first scan from a project root.</p>
           </div>
 
           <div class="terminal" aria-label="Nyx install commands">
@@ -402,7 +343,8 @@
               id="install-commands"
               class="terminal__field"
               type="text"
-              value="cargo install nyx-scanner && nyx serve"
+              aria-label="Install and scan command"
+              value="cargo install --locked nyx-scanner &amp;&amp; nyx scan . --no-verify"
               readonly
               spellcheck="false"
             />
@@ -410,80 +352,59 @@
 
           <div class="inline-links" aria-label="Install resources">
             <a href="https://crates.io/crates/nyx-scanner">crates.io package</a>
-            <a href="docs/nyx/installation">installation docs</a>
+            <a href="docs/nyx/installation">Installation guide</a>
+            <a href="docs/nyx/quickstart#try-a-scan-in-60-seconds">Try a 60-second scan</a>
             <a href="https://github.com/nyx-sec/nyx/releases">GitHub releases</a>
           </div>
         </div>
       </section>
 
-      <!-- Why + Compare (merged) -->
-      <section class="section section--tinted" id="compare" aria-labelledby="compare-title">
+      <section class="section section--tinted" id="languages" aria-labelledby="languages-title">
         <div class="container">
-          <div class="section-intro">
-            <h2 id="compare-title">Private code should stay private.</h2>
+          <div class="section-intro section-intro--wide">
+            <h2 id="languages-title">Security scanning by language</h2>
+            <p>See the rules, frameworks, and data flows Nyx models for each language.</p>
+          </div>
+          <!-- scanner:languages:start -->
+          <ul class="scanner-resource-list">
+            <li><a href="/docs/nyx/languages/python">Python</a> · Stable</li>
+            <li><a href="/docs/nyx/languages/javascript">JavaScript</a> · Stable</li>
+            <li><a href="/docs/nyx/languages/typescript">TypeScript</a> · Stable</li>
+            <li><a href="/docs/nyx/languages/go">Go</a> · Stable</li>
+            <li><a href="/docs/nyx/languages/java">Java</a> · Stable</li>
+            <li><a href="/docs/nyx/languages/php">PHP</a> · Stable</li>
+            <li><a href="/docs/nyx/languages/ruby">Ruby</a> · Stable</li>
+            <li><a href="/docs/nyx/languages/rust">Rust</a> · Stable</li>
+            <li><a href="/docs/nyx/languages/c">C</a> · Preview</li>
+            <li><a href="/docs/nyx/languages/cpp">C++</a> · Preview</li>
+          </ul>
+          <!-- scanner:languages:end -->
+          <div class="inline-links">
+            <a href="/docs/nyx/language-maturity">How coverage tiers are assigned</a>
+            <a href="/docs/nyx/capabilities.json">Machine-readable capabilities</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="compare" aria-labelledby="compare-title">
+        <div class="container">
+          <div class="section-intro section-intro--wide">
+            <h2 id="compare-title">Evaluate Nyx on your code</h2>
             <p>
-              Most security scanners require a build environment, a cloud account, or both. Nyx runs analysis locally,
-              shows the full source-to-sink path, and keeps triage state in your repo. No uploads, no signups. It has
-              already found and reported three vulnerabilities in widely-used open-source projects.
+              Trace a finding across files, inspect the limits of the analysis, and reproduce measurements on your
+              hardware.
             </p>
           </div>
-
-          <div class="compare-table-wrap">
-            <table class="compare-table" aria-label="Comparison of Nyx with Semgrep, CodeQL, Snyk, and Bandit">
-              <thead>
-                <tr>
-                  <th scope="col">Feature</th>
-                  <th scope="col">Nyx</th>
-                  <th scope="col">Semgrep</th>
-                  <th scope="col">CodeQL</th>
-                  <th scope="col">Snyk</th>
-                  <th scope="col">Bandit / ESLint</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Cross-file taint tracking</td>
-                  <td class="cell--yes">Yes</td>
-                  <td class="cell--partial">Pro only</td>
-                  <td class="cell--yes">Yes</td>
-                  <td class="cell--yes">Yes</td>
-                  <td class="cell--no">No</td>
-                </tr>
-                <tr>
-                  <td>Runs fully offline</td>
-                  <td class="cell--yes">Yes</td>
-                  <td class="cell--yes">Yes</td>
-                  <td class="cell--partial">Local (needs CodeQL CLI + build)</td>
-                  <td class="cell--no">No</td>
-                  <td class="cell--yes">Yes</td>
-                </tr>
-                <tr>
-                  <td>No code upload</td>
-                  <td class="cell--yes">Yes</td>
-                  <td class="cell--yes">Yes</td>
-                  <td class="cell--partial">Needs GitHub or local build step</td>
-                  <td class="cell--no">No (cloud analysis)</td>
-                  <td class="cell--yes">Yes</td>
-                </tr>
-                <tr>
-                  <td>No account required</td>
-                  <td class="cell--yes">Yes</td>
-                  <td class="cell--partial">Free tier needs signup</td>
-                  <td class="cell--partial">Needs GitHub account</td>
-                  <td class="cell--no">No</td>
-                  <td class="cell--yes">Yes</td>
-                </tr>
-                <tr>
-                  <td>Browser triage UI</td>
-                  <td class="cell--yes">Yes (local)</td>
-                  <td class="cell--no">No</td>
-                  <td class="cell--no">No</td>
-                  <td class="cell--yes">Yes (cloud only)</td>
-                  <td class="cell--no">No</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <ul class="scanner-resource-list">
+            <li><a href="/docs/nyx/features/cross-file-analysis">Two-file taint example</a></li>
+            <li><a href="/docs/nyx/competitive-comparison">Compare SAST scanners</a></li>
+            <li><a href="/docs/nyx/benchmarks">Benchmark results and evidence</a></li>
+            <li><a href="/docs/nyx/architecture">Analysis architecture</a></li>
+            <li><a href="/docs/nyx/limitations">Analysis limitations</a></li>
+            <li><a href="/docs/nyx/integrations">CI and pre-commit guides</a></li>
+            <li><a href="/docs/nyx/security-research">Public advisory regressions</a></li>
+            <li><a href="/docs/nyx/privacy">Privacy and release trust</a></li>
+          </ul>
         </div>
       </section>
 
@@ -491,20 +412,22 @@
       <section class="section" id="faq" aria-labelledby="faq-title">
         <div class="container">
           <div class="section-intro">
-            <h2 id="faq-title">Frequently asked questions.</h2>
+            <h2 id="faq-title">Scanner FAQ</h2>
           </div>
 
           <div class="faq-list">
             <details class="faq-item">
-              <summary><h3>Does Nyx upload my source code anywhere?</h3></summary>
-              <p>No. Static scans and browser review run locally. Runtime verification may download a sandbox image.</p>
+              <summary><h3>Can I scan private code offline?</h3></summary>
+              <p>
+                Static-only scans and browser review run locally after installation. Runtime verification may download a
+                sandbox image. <a href="/docs/nyx/privacy">See how Nyx handles scan data.</a>
+              </p>
             </details>
 
             <details class="faq-item">
               <summary><h3>What languages does Nyx support?</h3></summary>
               <p>
-                Python, JavaScript, TypeScript, Go, Java, PHP, Ruby and Rust have stable support. C and C++ are in
-                preview. Coverage varies by framework and library.
+                See <a href="#languages">each language guide</a> for its coverage tier, modeled frameworks, and limits.
               </p>
             </details>
 
@@ -517,11 +440,11 @@
             </details>
 
             <details class="faq-item">
-              <summary><h3>Can I use it in CI without sending code to a third party?</h3></summary>
+              <summary><h3>How do I use Nyx in CI?</h3></summary>
               <p>
-                Yes. Run <code>nyx scan . --no-verify --format sarif</code> on your runner. The
+                Run <code>nyx scan . --no-verify --format sarif</code> on your runner. The
                 <code>nyx-sec/nyx</code> Action exposes the report path as <code>sarif-file</code>. Add an upload step
-                if you want the results in GitHub Code Scanning.
+                to share the report with GitHub Code Scanning.
               </p>
             </details>
 

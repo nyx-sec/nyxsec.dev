@@ -79,6 +79,7 @@ Documentation:
 Release notes:
 - News index: https://nyxsec.dev/news/
 - Nyx Agent launch: https://nyxsec.dev/news/nyx-agent
+- Nyx 0.9.0: https://nyxsec.dev/news/nyx-0-9-0
 - Nyx 0.8.0: https://nyxsec.dev/news/nyx-0-8-0
 - Nyx 0.7.0: https://nyxsec.dev/news/nyx-0-7-0
 - Nyx 0.6.0: https://nyxsec.dev/news/nyx-0-6-0
@@ -102,7 +103,7 @@ External:
 ## Project metadata
 
 - Source guide: `nyx-scanner` 0.9.0, Rust 1.89+
-- Latest GitHub release as of December 1, 2026: v0.8.0, Rust 1.88+
+- Latest GitHub release and toolchain notes: https://github.com/nyx-sec/nyx/releases/latest
 - Primary site: https://nyxsec.dev
 - Scanner page: https://nyxsec.dev/scanner
 - Source code: https://github.com/nyx-sec/nyx
@@ -269,7 +270,7 @@ The CLI inherits engine switches from configuration unless passed an explicit en
 
 ## Coverage and benchmarks
 
-The 0.9.0 static analysis tiers list Python, JavaScript, TypeScript, Go, Java, PHP, Ruby, and Rust as Stable. C and C++ are Preview. Cross-language calls, runtime reflection, and deep pointer aliasing can leave gaps. The project publishes corpus results for specific builds and checks vulnerable and patched advisory revisions at the registered locations. [Language coverage](https://nyxsec.dev/docs/nyx/language-maturity) · [Benchmark results](https://github.com/nyx-sec/nyx/blob/master/tests/benchmark/RESULTS.md) · [Release notes](https://nyxsec.dev/docs/nyx/changelog)
+The language guides describe static coverage and maturity for every supported language. Cross-language calls, runtime reflection, and deep pointer aliasing can leave gaps. [Language guides](https://nyxsec.dev/docs/nyx/languages) · [Capability metadata](https://nyxsec.dev/docs/nyx/capabilities.json) · [Benchmark evidence](https://nyxsec.dev/docs/nyx/benchmarks) · [Release notes](https://nyxsec.dev/docs/nyx/changelog)
 
 ## Scanner UI and configuration
 
@@ -354,3 +355,5 @@ Support the project: https://github.com/sponsors/elicpeter
 - HMAC webhook security scans
 - cron security scans
 - disposable dev app testing
+
+The [language guides](https://nyxsec.dev/docs/nyx/languages) cover every supported language. See [capability metadata](https://nyxsec.dev/docs/nyx/capabilities.json), the [tool comparison](https://nyxsec.dev/docs/nyx/competitive-comparison), and [benchmark evidence](https://nyxsec.dev/docs/nyx/benchmarks).

@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nyx and other static analysis tools | Nyx docs</title>
+    <meta name="description" content="Nyx is a local source-code scanner. It follows data across files within a supported language, saves scan results and triage on the machine running it, and..." />
+    <meta name="keywords" content="Nyx, Nyx scanner, SAST, static analysis, Rust security scanner, local-first SAST, Evaluate Nyx, Nyx and other static analysis tools, SARIF, taint, Python, JavaScript" />
+    <meta name="author" content="Eli Peter" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://nyxsec.dev/docs/nyx/competitive-comparison" />
+    <link rel="sitemap" type="application/xml" href="https://nyxsec.dev/sitemap.xml" />
+    <link rel="alternate" hreflang="en" href="https://nyxsec.dev/docs/nyx/competitive-comparison" />
+    <link rel="alternate" hreflang="x-default" href="https://nyxsec.dev/docs/nyx/competitive-comparison" />
+    <link rel="prev" href="features/runtime-verification" />
+    <link rel="next" href="compare/semgrep" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="64x64" href="../../favicon-64.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../../favicon-180.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="alternate" type="application/rss+xml" title="Nyx | News &amp; release notes" href="/news/feed.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="../../docs/nyx/mermaid.css" />
+    <script defer src="../../docs/search.js"></script>
+    <script defer src="../../docs/nyx/mermaid-init.js"></script>
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Nyx" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Nyx and other static analysis tools" />
+    <meta property="og:description" content="Nyx is a local source-code scanner. It follows data across files within a supported language, saves scan results and triage on the machine running it, and..." />
+    <meta property="og:url" content="https://nyxsec.dev/docs/nyx/competitive-comparison" />
+    <meta property="og:image" content="https://nyxsec.dev/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Nyx Scanner local-first security documentation" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Nyx and other static analysis tools" />
+    <meta name="twitter:description" content="Nyx is a local source-code scanner. It follows data across files within a supported language, saves scan results and triage on the machine running it, and..." />
+    <meta name="twitter:image" content="https://nyxsec.dev/og-image.png" />
+    <meta name="twitter:image:alt" content="Nyx Scanner local-first security documentation" />
+    <meta name="theme-color" content="#F9F8F4" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://nyxsec.dev/#person",
+      "name": "Eli Peter",
+      "url": "https://github.com/elicpeter",
+      "sameAs": [
+        "https://github.com/elicpeter",
+        "https://github.com/sponsors/elicpeter"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://nyxsec.dev/#organization",
+      "name": "Nyx",
+      "alternateName": [
+        "Nyx Scanner",
+        "Nyx Agent",
+        "NyxSec",
+        "nyxsec.dev"
+      ],
+      "url": "https://nyxsec.dev/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://nyxsec.dev/assets/logo.png",
+        "width": 512,
+        "height": 512
+      },
+      "founder": {
+        "@id": "https://nyxsec.dev/#person"
+      },
+      "sameAs": [
+        "https://github.com/nyx-sec/nyx",
+        "https://github.com/nyx-sec/nyx-agent",
+        "https://github.com/sponsors/elicpeter"
+      ],
+      "knowsAbout": [
+        "Static Application Security Testing",
+        "source-to-sink taint analysis",
+        "local pentesting",
+        "software supply chain security",
+        "SARIF"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "commercial licensing and support",
+        "email": "contact@nyxsec.dev",
+        "availableLanguage": [
+          "en"
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://nyxsec.dev/#website",
+      "url": "https://nyxsec.dev/",
+      "name": "Nyx",
+      "alternateName": "nyxsec.dev",
+      "description": "Local security tooling for deterministic scanning and live testing.",
+      "inLanguage": "en-US",
+      "publisher": {
+        "@id": "https://nyxsec.dev/#organization"
+      },
+      "creator": {
+        "@id": "https://nyxsec.dev/#person"
+      }
+    },
+    {
+      "@type": [
+        "SoftwareApplication",
+        "SoftwareSourceCode"
+      ],
+      "@id": "https://nyxsec.dev/scanner#software",
+      "name": "Nyx",
+      "alternateName": [
+        "Nyx Scanner",
+        "nyx-scanner"
+      ],
+      "url": "https://nyxsec.dev/scanner",
+      "applicationCategory": "SecurityApplication",
+      "applicationSubCategory": "Static Application Security Testing",
+      "operatingSystem": "Cross-platform",
+      "programmingLanguage": "Rust",
+      "codeRepository": "https://github.com/nyx-sec/nyx",
+      "downloadUrl": "https://crates.io/crates/nyx-scanner",
+      "installUrl": "https://nyxsec.dev/docs/nyx/installation",
+      "softwareHelp": "https://nyxsec.dev/docs/nyx/",
+      "releaseNotes": "https://nyxsec.dev/docs/nyx/changelog",
+      "license": "https://spdx.org/licenses/GPL-3.0-or-later.html",
+      "description": "Nyx Scanner is an open-source, local-first SAST scanner written in Rust, with cross-file taint analysis for multiple languages.",
+      "featureList": [
+        "Cross-file interprocedural taint analysis",
+        "Local browser triage UI",
+        "SARIF output for CI",
+        "No account or source upload required"
+      ],
+      "maintainer": {
+        "@id": "https://nyxsec.dev/#person"
+      },
+      "author": {
+        "@id": "https://nyxsec.dev/#person"
+      },
+      "publisher": {
+        "@id": "https://nyxsec.dev/#organization"
+      },
+      "isAccessibleForFree": true,
+      "sameAs": [
+        "https://github.com/nyx-sec/nyx",
+        "https://nyxsec.dev/docs/nyx/",
+        "https://crates.io/crates/nyx-scanner",
+        "https://docs.rs/nyx-scanner/latest/nyx_scanner/"
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://nyxsec.dev/docs/nyx/competitive-comparison#article",
+      "headline": "Nyx and other static analysis tools",
+      "name": "Nyx and other static analysis tools",
+      "url": "https://nyxsec.dev/docs/nyx/competitive-comparison",
+      "description": "Nyx is a local source-code scanner. It follows data across files within a supported language, saves scan results and triage on the machine running it, and...",
+      "inLanguage": "en-US",
+      "articleSection": "Evaluate Nyx",
+      "isPartOf": {
+        "@id": "https://nyxsec.dev/#website"
+      },
+      "publisher": {
+        "@id": "https://nyxsec.dev/#organization"
+      },
+      "author": {
+        "@id": "https://nyxsec.dev/#person"
+      },
+      "image": "https://nyxsec.dev/og-image.png",
+      "mainEntityOfPage": "https://nyxsec.dev/docs/nyx/competitive-comparison",
+      "about": {
+        "@id": "https://nyxsec.dev/scanner#software"
+      },
+      "mainEntity": {
+        "@id": "https://nyxsec.dev/scanner#software"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://nyxsec.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Docs",
+          "item": "https://nyxsec.dev/docs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Nyx Scanner docs",
+          "item": "https://nyxsec.dev/docs/nyx/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Nyx and other static analysis tools",
+          "item": "https://nyxsec.dev/docs/nyx/competitive-comparison"
+        }
+      ],
+      "@id": "https://nyxsec.dev/docs/nyx/competitive-comparison#breadcrumbs"
+    }
+  ]
+}
+    </script>
+  </head>
+  <body class="docs-body">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" aria-label="Primary navigation">
+      <div class="container site-header__inner">
+        <a class="brand" href="../../" aria-label="Nyx home">
+          <img src="../../assets/logo.png" alt="Nyx" class="brand-logo" />
+        </a>
+        <span class="header-wordmark">NYX</span>
+        <nav class="nav" aria-label="Main navigation">
+          <a href="../../scanner">Scanner</a>
+          <a href="../../agent">Agent</a>
+          <a href="../../news/">News</a>
+          <a href="../../docs/" aria-current="page">Docs</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="docs-page">
+      <div class="docs-shell">
+        <nav class="docs-sidebar" aria-label="Documentation"><a class="docs-sidebar__brand" href="./">Nyx docs</a><a class="docs-sidebar__home" href="../">All docs</a><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Getting started</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="quickstart">Quickstart</a></li><li><a class="docs-sidebar__link" href="installation">Installation</a></li><li><a class="docs-sidebar__link" href="integrations">CI and pre-commit</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Using Nyx</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="cli">CLI reference</a></li><li><a class="docs-sidebar__link" href="serve">Browser UI</a></li><li><a class="docs-sidebar__link" href="dynamic">Dynamic verification</a></li><li><a class="docs-sidebar__link" href="configuration">Configuration</a></li><li><a class="docs-sidebar__link" href="output">Output formats</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Coverage</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="languages">Language guides</a><ul class="docs-sidebar__sublist"><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/python">Python</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/javascript">JavaScript</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/typescript">TypeScript</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/go">Go</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/java">Java</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/php">PHP</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/ruby">Ruby</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/rust">Rust</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/c">C</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/cpp">C++</a></li></ul></li><li><a class="docs-sidebar__link" href="language-maturity">Language maturity</a></li><li><a class="docs-sidebar__link" href="rules">Rules</a></li><li><a class="docs-sidebar__link" href="auth">Auth analysis</a></li><li><a class="docs-sidebar__link" href="limitations">Known limitations</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Analysis guides</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="features/cross-file-analysis">Cross-file taint</a></li><li><a class="docs-sidebar__link" href="features/taint-analysis">Taint analysis</a></li><li><a class="docs-sidebar__link" href="features/symbolic-execution">Symbolic execution</a></li><li><a class="docs-sidebar__link" href="features/incremental-scanning">Incremental scans</a></li><li><a class="docs-sidebar__link" href="features/local-dashboard">Local dashboard</a></li><li><a class="docs-sidebar__link" href="features/runtime-verification">Runtime verification</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Evaluate Nyx</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="competitive-comparison" aria-current="page">Compare SAST scanners</a><ul class="docs-sidebar__sublist"><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="compare/semgrep">Semgrep</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="compare/opengrep">Opengrep</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="compare/codeql">CodeQL</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="compare/sighthound">Sighthound</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="compare/sonarqube">SonarQube</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="compare/joern">Joern</a></li></ul></li><li><a class="docs-sidebar__link" href="benchmarks">Benchmarks</a></li><li><a class="docs-sidebar__link" href="security-research">Security research</a></li><li><a class="docs-sidebar__link" href="privacy">Privacy and release trust</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Under the hood</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="architecture">Architecture</a></li><li><a class="docs-sidebar__link" href="how-it-works">How it works</a></li><li><a class="docs-sidebar__link" href="advanced-analysis">Advanced analysis</a></li><li><a class="docs-sidebar__link" href="detectors">Detectors</a><ul class="docs-sidebar__sublist"><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="detectors/patterns">Patterns</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="detectors/cfg">CFG</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="detectors/state">State</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="detectors/taint">Taint</a></li></ul></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Project</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="roadmap">Roadmap</a></li><li><a class="docs-sidebar__link" href="changelog">Changelog</a></li></ul></div></nav>
+        <article class="docs-content">
+          <div class="docs-search docs-search--content" data-docs-search>
+    <label class="visually-hidden" for="docs-search-input">Search docs</label>
+    <div class="docs-search__control">
+      <span class="docs-search__icon" aria-hidden="true"></span>
+      <input id="docs-search-input" data-docs-search-input type="search" placeholder="Search docs" autocomplete="off" autocapitalize="none" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="docs-search-results" aria-expanded="false" />
+      <kbd class="docs-search__key" aria-hidden="true">⌘K</kbd>
+    </div>
+    <div class="docs-search__panel" data-docs-search-panel hidden>
+      <div class="docs-search__status" data-docs-search-status></div>
+      <div class="docs-search__results" id="docs-search-results" data-docs-search-results role="listbox" aria-label="Search results"></div>
+    </div>
+  </div>
+          <div class="docs-prose" data-pagefind-body>
+<h1 id="nyx-and-other-static-analysis-tools"><a class="docs-anchor" href="#nyx-and-other-static-analysis-tools" aria-label="Link to nyx-and-other-static-analysis-tools" data-pagefind-ignore>#</a>Nyx and other static analysis tools</h1>
+<p>Nyx is a local source-code scanner. It follows data across files within a supported language, saves scan results and triage on the machine running it, and exports SARIF when you want to send findings to a CI dashboard. The browser UI runs on a loopback address by default. <a href="how-it-works">How Nyx works</a> · <a href="serve">Browser UI</a> · <a href="output">Output formats</a></p>
+<h2 id="analysis-and-workflow"><a class="docs-anchor" href="#analysis-and-workflow" aria-label="Link to analysis-and-workflow" data-pagefind-ignore>#</a>Analysis and workflow</h2>
+<p>Capabilities and release references checked 2026-12-02. Language parsing, bundled rules, framework models, and interprocedural analysis coverage vary independently. Check the language and framework you use before selecting a tool.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Analysis and rule authoring</th>
+<th>Deployment and review</th>
+<th>License or access</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Nyx 0.9.0</strong></td>
+<td>Source-based cross-function and cross-file taint with function summaries and paths. Ships pattern, control-flow, state, and authorization checks. Custom sources, sinks, sanitizers, and patterns are configured in <code>nyx.conf</code>. Static coverage is Stable for Python, JavaScript, TypeScript, Go, Java, PHP, Ruby, and Rust, and Preview for C and C++. <a href="language-maturity">Coverage</a> · <a href="rules">Rules</a></td>
+<td>Local CLI and browser triage, indexed rescans, and text, JSON, or SARIF output. The standard build can attach a runtime verdict to eligible findings. <a href="https://github.com/nyx-sec/nyx/releases/tag/v0.9.0">Release</a> · <a href="dynamic">Verification coverage</a></td>
+<td>GPL-3.0-or-later. <a href="https://github.com/nyx-sec/nyx/blob/v0.9.0/Cargo.toml">Package license</a></td>
+</tr>
+<tr>
+<td><strong>Semgrep CE 1.187.0</strong></td>
+<td>Structural matching and function-local taint analysis with YAML rules. Parser and rule coverage vary by language. <a href="https://github.com/semgrep/semgrep/releases/tag/v1.187.0">Release</a> · <a href="https://semgrep.dev/products/semgrep-vs-ce">Edition comparison</a></td>
+<td>Local CLI and CI. Community registry and local rule files. <a href="https://docs.semgrep.dev/supported-languages">Supported languages</a></td>
+<td>LGPL-2.1 engine. Semgrep-maintained rules under the Semgrep Rules License have internal-use terms. Check each rule source before reuse or redistribution. <a href="https://semgrep.dev/legal/terms">Engine terms</a> · <a href="https://semgrep.dev/legal/rules-license/">Rules license</a></td>
+</tr>
+<tr>
+<td><strong>Semgrep Code with Pro Engine</strong></td>
+<td>YAML rules with cross-function analysis, and configurable cross-file analysis where the Pro language matrix supports it. <a href="https://semgrep.dev/products/product-updates/cross-function-on-all-scans/">Cross-file settings</a> · <a href="https://docs.semgrep.dev/supported-languages">Language matrix</a></td>
+<td>CLI and CI scanning with the commercial AppSec Platform for central workflow and triage. The rolling Pro service feature set is separate from the CE CLI release tag. <a href="https://semgrep.dev/products/semgrep-vs-ce">Edition comparison</a> · <a href="https://semgrep.dev/pricing/">Plans</a></td>
+<td>Commercial Pro engine and Pro rules, with plan-dependent features. <a href="https://semgrep.dev/legal/terms">Terms</a></td>
+</tr>
+<tr>
+<td><strong>Opengrep 2.1.0</strong></td>
+<td>Structural and type-aware matching with YAML rules. Taint rules can opt into same-file cross-function analysis or cross-file analysis, the latter with <code>--enable-interfile</code>. Supported analysis depends on the language and rule settings. <a href="https://github.com/opengrep/opengrep/releases/tag/v2.1.0">Release</a> · <a href="https://www.opengrep.dev/docs/rule-syntax/taint-mode.html">Analysis scope</a></td>
+<td>Local CLI binaries for Linux, macOS, and Windows. Rule configuration and CI integration are driven from the CLI. <a href="https://www.opengrep.dev/">Installation</a> · <a href="https://www.opengrep.dev/docs/">CLI reference</a></td>
+<td>LGPL 2.1 engine. Check rule-pack terms separately. <a href="https://www.opengrep.dev/">Project license</a></td>
+</tr>
+<tr>
+<td><strong>Corgea Sighthound 1.0</strong></td>
+<td>Tree-sitter parsing and pattern or taint rules in RON. The 1.0 README describes multi-file taint and lists parser and bundled-rule support separately. Current main still describes multi-file taint as an area to harden. <a href="https://github.com/Corgea/Sighthound/blob/1.0/README.md">1.0 README</a> · <a href="https://github.com/Corgea/Sighthound">Current README</a></td>
+<td>Local CLI and embedded rules. The tag documents text, JSON, and CSV. Current main documents SARIF for GitHub Code Scanning. <a href="https://github.com/Corgea/Sighthound/tags">Tags</a> · <a href="https://github.com/Corgea/Sighthound#github-code-scanning">Current output docs</a></td>
+<td>MIT for the standalone scanner. Corgea&#39;s hosted platform is a separate offering. <a href="https://github.com/Corgea/Sighthound/blob/1.0/LICENSE">License</a></td>
+</tr>
+<tr>
+<td><strong>GitHub CodeQL CLI 2.27.6</strong></td>
+<td>Extracts a database for each analyzed language. Query packs and custom QL express findings, including global data flow and taint tracking. Extraction options depend on language and build mode. <a href="https://github.com/github/codeql-cli-binaries/releases/tag/v2.27.6">Release</a> · <a href="https://codeql.github.com/docs/codeql-overview/supported-languages-and-frameworks/">Language matrix</a> · <a href="https://docs.github.com/en/code-security/tutorials/customize-code-scanning/prepare-code-for-analysis">Database preparation</a></td>
+<td>Local CLI and VS Code query tooling, with SARIF and GitHub Code Scanning for centralized review. <a href="https://codeql.github.com/docs/codeql-overview/codeql-tools/">Tooling</a> · <a href="https://docs.github.com/en/code-security/concepts/code-scanning/codeql/codeql-cli">CLI documentation</a></td>
+<td>MIT query and library source. CLI binaries have separate terms. GitHub documents use on public GitHub repositories and eligibility for private repository scanning under GitHub Code Security. <a href="https://github.com/github/codeql/blob/main/LICENSE">Query license</a> · <a href="https://github.com/github/codeql-cli-binaries/blob/main/LICENSE.md">CLI terms</a></td>
+</tr>
+<tr>
+<td><strong>Joern 4.0.696</strong></td>
+<td>Code property graph query language with interprocedural data-flow traversal and custom semantics. Frontends cover multiple source languages and binary analysis. <a href="https://github.com/joernio/joern/releases/tag/v4.0.696">Release</a> · <a href="https://docs.joern.io/frontends/">Frontends</a> · <a href="https://docs.joern.io/dataflow-semantics/">Data flow</a></td>
+<td>Interactive shell, scriptable queries, and <code>joern-scan</code> for bundled security queries. <a href="https://docs.joern.io/quickstart/">Quickstart</a> · <a href="https://docs.joern.io/scan/">Scanning</a></td>
+<td>Apache-2.0. <a href="https://github.com/joernio/joern/blob/master/LICENSE">License</a></td>
+</tr>
+<tr>
+<td><strong>SonarQube Community Build 26.11.0.134175 and SonarQube Server 2026.5.6 LTA</strong></td>
+<td>Community Build supports quality rules, vulnerabilities, and security hotspots. Server Developer edition and above add taint-based injection detection for listed languages. <a href="https://docs.sonarsource.com/sonarqube-community-build/quality-standards-administration/managing-rules/rules">Community rules</a> · <a href="https://www.sonarsource.com/products/sonarqube/downloads/">Edition matrix</a></td>
+<td>Self-hosted service with scanners, quality gates and centralized review. Integrations and PR features depend on edition. <a href="https://github.com/SonarSource/sonarqube/releases/tag/26.11.0.134175">Community Build release</a> · <a href="https://community.sonarsource.com/t/sonarqube-server-2026-5-6-lta/192067">Server LTA release</a></td>
+<td>Community Build core is LGPLv3 and its bundled analyzers use the Sonar Source-Available License. Server editions are commercial. <a href="https://www.sonarsource.com/license/">Licensing</a> · <a href="https://www.sonarsource.com/products/sonarqube/downloads/">Server editions</a></td>
+</tr>
+</tbody></table>
+<h2 id="try-nyx"><a class="docs-anchor" href="#try-nyx" aria-label="Link to try-nyx" data-pagefind-ignore>#</a>Try Nyx</h2>
+<p>Install a <a href="https://github.com/nyx-sec/nyx/releases">release binary</a> or use <code>cargo binstall nyx-scanner</code>. Run a static scan from a repository root with <code>nyx scan . --no-verify</code> or use <code>nyx serve .</code> to review scan history and findings in the browser. For CI, the Nyx GitHub Action emits SARIF and supports Linux and macOS runners. <a href="installation">Installation</a> · <a href="quickstart">Quickstart</a> · <a href="https://github.com/marketplace/actions/nyx-security-scanner">GitHub Marketplace</a></p>
+<h2 id="measured-results"><a class="docs-anchor" href="#measured-results" aria-label="Link to measured-results" data-pagefind-ignore>#</a>Measured results</h2>
+<p>A separate static-only comparison used Nyx 0.9.0 and Semgrep CE 1.169.0 with pinned Java rules. The full-scan medians on 5,258 Keycloak Java files were <strong>11.03 s</strong> for Nyx and <strong>30.67 s</strong> for Semgrep CE on an Apple M2 Max. Nyx took <strong>2.24 s</strong> on a warm indexed rescan after a one-file edit. The report includes precision and recall by category on the labeled OWASP Java subset, where Nyx measured <strong>81.4% precision and 65.8% recall</strong> and Semgrep CE measured <strong>66.1% precision and 80.2% recall</strong>. These measurements apply to the recorded builds, rule settings, files, and hardware. <a href="benchmarks">Benchmark method, results, and raw data</a></p>
+
+          </div>
+          <nav class="docs-prevnext" aria-label="Page navigation"><a class="docs-prevnext__link docs-prevnext__link--prev" href="features/runtime-verification">
+        <span class="docs-prevnext__label">Previous</span>
+        <span class="docs-prevnext__title">Runtime verification</span>
+      </a><a class="docs-prevnext__link docs-prevnext__link--next" href="compare/semgrep">
+        <span class="docs-prevnext__label">Next</span>
+        <span class="docs-prevnext__title">Semgrep</span>
+      </a></nav>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <div class="site-footer__summary">
+          <span class="site-footer__brand">Nyx</span>
+          <p class="site-footer__copy">© 2026 Eli Peter · Nyx is licensed under GPL-3.0-or-later.</p>
+        </div>
+        <nav class="site-footer__nav" aria-label="Footer">
+          <div class="site-footer__group" role="group" aria-labelledby="footer-project">
+            <span id="footer-project" class="site-footer__heading">Project</span>
+            <a href="../../">Home</a>
+            <a href="../../news/">News</a>
+            <a href="../../docs/">All docs</a>
+            <a href="https://github.com/sponsors/elicpeter">Sponsor</a>
+          </div>
+          <div class="site-footer__group" role="group" aria-labelledby="footer-scanner">
+            <span id="footer-scanner" class="site-footer__heading">Scanner</span>
+            <a href="../../scanner">Overview</a>
+            <a href="../../docs/nyx/">Docs</a>
+            <a href="https://github.com/nyx-sec/nyx">GitHub</a>
+            <a href="https://crates.io/crates/nyx-scanner">crates.io</a>
+            <a href="https://docs.rs/nyx-scanner/latest/nyx_scanner/">Rustdocs</a>
+          </div>
+          <div class="site-footer__group" role="group" aria-labelledby="footer-agent">
+            <span id="footer-agent" class="site-footer__heading">Agent</span>
+            <a href="../../agent">Overview</a>
+            <a href="../../docs/agent/">Docs</a>
+            <a href="https://github.com/nyx-sec/nyx-agent">GitHub</a>
+            <a href="../../agent#support">Support</a>
+          </div>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

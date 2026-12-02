@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bounded symbolic execution for static findings | Nyx docs</title>
+    <meta name="description" content="Nyx can reason about constraints on values along a candidate flow. For example, a branch that requires mutually inconsistent conditions can make a reported..." />
+    <meta name="keywords" content="Nyx, Nyx scanner, SAST, static analysis, Rust security scanner, local-first SAST, Analysis guides, Bounded symbolic execution for static findings" />
+    <meta name="author" content="Eli Peter" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://nyxsec.dev/docs/nyx/features/symbolic-execution" />
+    <link rel="sitemap" type="application/xml" href="https://nyxsec.dev/sitemap.xml" />
+    <link rel="alternate" hreflang="en" href="https://nyxsec.dev/docs/nyx/features/symbolic-execution" />
+    <link rel="alternate" hreflang="x-default" href="https://nyxsec.dev/docs/nyx/features/symbolic-execution" />
+    <link rel="prev" href="../features/taint-analysis" />
+    <link rel="next" href="../features/incremental-scanning" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../../favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="64x64" href="../../../favicon-64.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../../../favicon-180.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="alternate" type="application/rss+xml" title="Nyx | News &amp; release notes" href="/news/feed.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../styles.css" />
+    <link rel="stylesheet" href="../../../docs/nyx/mermaid.css" />
+    <script defer src="../../../docs/search.js"></script>
+    <script defer src="../../../docs/nyx/mermaid-init.js"></script>
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Nyx" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Bounded symbolic execution for static findings" />
+    <meta property="og:description" content="Nyx can reason about constraints on values along a candidate flow. For example, a branch that requires mutually inconsistent conditions can make a reported..." />
+    <meta property="og:url" content="https://nyxsec.dev/docs/nyx/features/symbolic-execution" />
+    <meta property="og:image" content="https://nyxsec.dev/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Nyx Scanner local-first security documentation" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Bounded symbolic execution for static findings" />
+    <meta name="twitter:description" content="Nyx can reason about constraints on values along a candidate flow. For example, a branch that requires mutually inconsistent conditions can make a reported..." />
+    <meta name="twitter:image" content="https://nyxsec.dev/og-image.png" />
+    <meta name="twitter:image:alt" content="Nyx Scanner local-first security documentation" />
+    <meta name="theme-color" content="#F9F8F4" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://nyxsec.dev/#person",
+      "name": "Eli Peter",
+      "url": "https://github.com/elicpeter",
+      "sameAs": [
+        "https://github.com/elicpeter",
+        "https://github.com/sponsors/elicpeter"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://nyxsec.dev/#organization",
+      "name": "Nyx",
+      "alternateName": [
+        "Nyx Scanner",
+        "Nyx Agent",
+        "NyxSec",
+        "nyxsec.dev"
+      ],
+      "url": "https://nyxsec.dev/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://nyxsec.dev/assets/logo.png",
+        "width": 512,
+        "height": 512
+      },
+      "founder": {
+        "@id": "https://nyxsec.dev/#person"
+      },
+      "sameAs": [
+        "https://github.com/nyx-sec/nyx",
+        "https://github.com/nyx-sec/nyx-agent",
+        "https://github.com/sponsors/elicpeter"
+      ],
+      "knowsAbout": [
+        "Static Application Security Testing",
+        "source-to-sink taint analysis",
+        "local pentesting",
+        "software supply chain security",
+        "SARIF"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "commercial licensing and support",
+        "email": "contact@nyxsec.dev",
+        "availableLanguage": [
+          "en"
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://nyxsec.dev/#website",
+      "url": "https://nyxsec.dev/",
+      "name": "Nyx",
+      "alternateName": "nyxsec.dev",
+      "description": "Local security tooling for deterministic scanning and live testing.",
+      "inLanguage": "en-US",
+      "publisher": {
+        "@id": "https://nyxsec.dev/#organization"
+      },
+      "creator": {
+        "@id": "https://nyxsec.dev/#person"
+      }
+    },
+    {
+      "@type": [
+        "SoftwareApplication",
+        "SoftwareSourceCode"
+      ],
+      "@id": "https://nyxsec.dev/scanner#software",
+      "name": "Nyx",
+      "alternateName": [
+        "Nyx Scanner",
+        "nyx-scanner"
+      ],
+      "url": "https://nyxsec.dev/scanner",
+      "applicationCategory": "SecurityApplication",
+      "applicationSubCategory": "Static Application Security Testing",
+      "operatingSystem": "Cross-platform",
+      "programmingLanguage": "Rust",
+      "codeRepository": "https://github.com/nyx-sec/nyx",
+      "downloadUrl": "https://crates.io/crates/nyx-scanner",
+      "installUrl": "https://nyxsec.dev/docs/nyx/installation",
+      "softwareHelp": "https://nyxsec.dev/docs/nyx/",
+      "releaseNotes": "https://nyxsec.dev/docs/nyx/changelog",
+      "license": "https://spdx.org/licenses/GPL-3.0-or-later.html",
+      "description": "Nyx Scanner is an open-source, local-first SAST scanner written in Rust, with cross-file taint analysis for multiple languages.",
+      "featureList": [
+        "Cross-file interprocedural taint analysis",
+        "Local browser triage UI",
+        "SARIF output for CI",
+        "No account or source upload required"
+      ],
+      "maintainer": {
+        "@id": "https://nyxsec.dev/#person"
+      },
+      "author": {
+        "@id": "https://nyxsec.dev/#person"
+      },
+      "publisher": {
+        "@id": "https://nyxsec.dev/#organization"
+      },
+      "isAccessibleForFree": true,
+      "sameAs": [
+        "https://github.com/nyx-sec/nyx",
+        "https://nyxsec.dev/docs/nyx/",
+        "https://crates.io/crates/nyx-scanner",
+        "https://docs.rs/nyx-scanner/latest/nyx_scanner/"
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://nyxsec.dev/docs/nyx/features/symbolic-execution#article",
+      "headline": "Bounded symbolic execution for static findings",
+      "name": "Bounded symbolic execution for static findings",
+      "url": "https://nyxsec.dev/docs/nyx/features/symbolic-execution",
+      "description": "Nyx can reason about constraints on values along a candidate flow. For example, a branch that requires mutually inconsistent conditions can make a reported...",
+      "inLanguage": "en-US",
+      "articleSection": "Analysis guides",
+      "isPartOf": {
+        "@id": "https://nyxsec.dev/#website"
+      },
+      "publisher": {
+        "@id": "https://nyxsec.dev/#organization"
+      },
+      "author": {
+        "@id": "https://nyxsec.dev/#person"
+      },
+      "image": "https://nyxsec.dev/og-image.png",
+      "mainEntityOfPage": "https://nyxsec.dev/docs/nyx/features/symbolic-execution",
+      "about": {
+        "@id": "https://nyxsec.dev/scanner#software"
+      },
+      "mainEntity": {
+        "@id": "https://nyxsec.dev/scanner#software"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://nyxsec.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Docs",
+          "item": "https://nyxsec.dev/docs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Nyx Scanner docs",
+          "item": "https://nyxsec.dev/docs/nyx/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Bounded symbolic execution for static findings",
+          "item": "https://nyxsec.dev/docs/nyx/features/symbolic-execution"
+        }
+      ],
+      "@id": "https://nyxsec.dev/docs/nyx/features/symbolic-execution#breadcrumbs"
+    }
+  ]
+}
+    </script>
+  </head>
+  <body class="docs-body">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" aria-label="Primary navigation">
+      <div class="container site-header__inner">
+        <a class="brand" href="../../../" aria-label="Nyx home">
+          <img src="../../../assets/logo.png" alt="Nyx" class="brand-logo" />
+        </a>
+        <span class="header-wordmark">NYX</span>
+        <nav class="nav" aria-label="Main navigation">
+          <a href="../../../scanner">Scanner</a>
+          <a href="../../../agent">Agent</a>
+          <a href="../../../news/">News</a>
+          <a href="../../../docs/" aria-current="page">Docs</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="docs-page">
+      <div class="docs-shell">
+        <nav class="docs-sidebar" aria-label="Documentation"><a class="docs-sidebar__brand" href="../">Nyx docs</a><a class="docs-sidebar__home" href="../../">All docs</a><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Getting started</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="../quickstart">Quickstart</a></li><li><a class="docs-sidebar__link" href="../installation">Installation</a></li><li><a class="docs-sidebar__link" href="../integrations">CI and pre-commit</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Using Nyx</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="../cli">CLI reference</a></li><li><a class="docs-sidebar__link" href="../serve">Browser UI</a></li><li><a class="docs-sidebar__link" href="../dynamic">Dynamic verification</a></li><li><a class="docs-sidebar__link" href="../configuration">Configuration</a></li><li><a class="docs-sidebar__link" href="../output">Output formats</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Coverage</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="../languages">Language guides</a><ul class="docs-sidebar__sublist"><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="../languages/python">Python</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="../languages/javascript">JavaScript</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="../languages/typescript">TypeScript</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="../languages/go">Go</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="../languages/java">Java</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="../languages/php">PHP</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="../languages/ruby">Ruby</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="../languages/rust">Rust</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="../languages/c">C</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="../languages/cpp">C++</a></li></ul></li><li><a class="docs-sidebar__link" href="../language-maturity">Language maturity</a></li><li><a class="docs-sidebar__link" href="../rules">Rules</a></li><li><a class="docs-sidebar__link" href="../auth">Auth analysis</a></li><li><a class="docs-sidebar__link" href="../limitations">Known limitations</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Analysis guides</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="../features/cross-file-analysis">Cross-file taint</a></li><li><a class="docs-sidebar__link" href="../features/taint-analysis">Taint analysis</a></li><li><a class="docs-sidebar__link" href="../features/symbolic-execution" aria-current="page">Symbolic execution</a></li><li><a class="docs-sidebar__link" href="../features/incremental-scanning">Incremental scans</a></li><li><a class="docs-sidebar__link" href="../features/local-dashboard">Local dashboard</a></li><li><a class="docs-sidebar__link" href="../features/runtime-verification">Runtime verification</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Evaluate Nyx</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="../competitive-comparison">Compare SAST scanners</a><ul class="docs-sidebar__sublist"><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="../compare/semgrep">Semgrep</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="../compare/opengrep">Opengrep</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="../compare/codeql">CodeQL</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="../compare/sighthound">Sighthound</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="../compare/sonarqube">SonarQube</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="../compare/joern">Joern</a></li></ul></li><li><a class="docs-sidebar__link" href="../benchmarks">Benchmarks</a></li><li><a class="docs-sidebar__link" href="../security-research">Security research</a></li><li><a class="docs-sidebar__link" href="../privacy">Privacy and release trust</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Under the hood</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="../architecture">Architecture</a></li><li><a class="docs-sidebar__link" href="../how-it-works">How it works</a></li><li><a class="docs-sidebar__link" href="../advanced-analysis">Advanced analysis</a></li><li><a class="docs-sidebar__link" href="../detectors">Detectors</a><ul class="docs-sidebar__sublist"><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="../detectors/patterns">Patterns</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="../detectors/cfg">CFG</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="../detectors/state">State</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="../detectors/taint">Taint</a></li></ul></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Project</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="../roadmap">Roadmap</a></li><li><a class="docs-sidebar__link" href="../changelog">Changelog</a></li></ul></div></nav>
+        <article class="docs-content">
+          <div class="docs-search docs-search--content" data-docs-search>
+    <label class="visually-hidden" for="docs-search-input">Search docs</label>
+    <div class="docs-search__control">
+      <span class="docs-search__icon" aria-hidden="true"></span>
+      <input id="docs-search-input" data-docs-search-input type="search" placeholder="Search docs" autocomplete="off" autocapitalize="none" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="docs-search-results" aria-expanded="false" />
+      <kbd class="docs-search__key" aria-hidden="true">⌘K</kbd>
+    </div>
+    <div class="docs-search__panel" data-docs-search-panel hidden>
+      <div class="docs-search__status" data-docs-search-status></div>
+      <div class="docs-search__results" id="docs-search-results" data-docs-search-results role="listbox" aria-label="Search results"></div>
+    </div>
+  </div>
+          <div class="docs-prose" data-pagefind-body>
+<h1 id="bounded-symbolic-execution-for-static-findings"><a class="docs-anchor" href="#bounded-symbolic-execution-for-static-findings" aria-label="Link to bounded-symbolic-execution-for-static-findings" data-pagefind-ignore>#</a>Bounded symbolic execution for static findings</h1>
+<p>Nyx can reason about constraints on values along a candidate flow. For
+example, a branch that requires mutually inconsistent conditions can make a
+reported sink unreachable along that path. The analysis uses bounded static
+models, including modeled string and numeric operations.</p>
+<pre><code class="hljs language-sh">nyx scan . --explain-engine
+nyx scan . --no-verify --symex --cross-file-symex --symex-interproc</code></pre>
+<p>Review engine settings with the first command. The second explicitly enables
+symbolic analysis for eligible paths. An optional build with SMT support can
+use Z3 when enabled. Unsupported operations, unresolved calls and budgets can
+leave the result uncertain. Runtime verification is a separate stage.</p>
+<p><a href="../advanced-analysis">Analysis domains and budgets</a> ·
+<a href="../cli#analysis-engine-toggles">Engine flags</a> · <a href="../architecture">Architecture</a></p>
+
+          </div>
+          <nav class="docs-prevnext" aria-label="Page navigation"><a class="docs-prevnext__link docs-prevnext__link--prev" href="../features/taint-analysis">
+        <span class="docs-prevnext__label">Previous</span>
+        <span class="docs-prevnext__title">Taint analysis</span>
+      </a><a class="docs-prevnext__link docs-prevnext__link--next" href="../features/incremental-scanning">
+        <span class="docs-prevnext__label">Next</span>
+        <span class="docs-prevnext__title">Incremental scans</span>
+      </a></nav>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <div class="site-footer__summary">
+          <span class="site-footer__brand">Nyx</span>
+          <p class="site-footer__copy">© 2026 Eli Peter · Nyx is licensed under GPL-3.0-or-later.</p>
+        </div>
+        <nav class="site-footer__nav" aria-label="Footer">
+          <div class="site-footer__group" role="group" aria-labelledby="footer-project">
+            <span id="footer-project" class="site-footer__heading">Project</span>
+            <a href="../../../">Home</a>
+            <a href="../../../news/">News</a>
+            <a href="../../../docs/">All docs</a>
+            <a href="https://github.com/sponsors/elicpeter">Sponsor</a>
+          </div>
+          <div class="site-footer__group" role="group" aria-labelledby="footer-scanner">
+            <span id="footer-scanner" class="site-footer__heading">Scanner</span>
+            <a href="../../../scanner">Overview</a>
+            <a href="../../../docs/nyx/">Docs</a>
+            <a href="https://github.com/nyx-sec/nyx">GitHub</a>
+            <a href="https://crates.io/crates/nyx-scanner">crates.io</a>
+            <a href="https://docs.rs/nyx-scanner/latest/nyx_scanner/">Rustdocs</a>
+          </div>
+          <div class="site-footer__group" role="group" aria-labelledby="footer-agent">
+            <span id="footer-agent" class="site-footer__heading">Agent</span>
+            <a href="../../../agent">Overview</a>
+            <a href="../../../docs/agent/">Docs</a>
+            <a href="https://github.com/nyx-sec/nyx-agent">GitHub</a>
+            <a href="../../../agent#support">Support</a>
+          </div>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
