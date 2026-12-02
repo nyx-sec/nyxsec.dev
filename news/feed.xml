@@ -22,8 +22,17 @@
       <width>1200</width>
       <height>630</height>
     </image>
-    <lastBuildDate>Thu, 28 May 2026 00:00:00 -0500</lastBuildDate>
-    <pubDate>Tue, 26 May 2026 00:00:00 -0500</pubDate>
+    <lastBuildDate>Tue, 01 Dec 2026 00:00:00 -0500</lastBuildDate>
+    <pubDate>Tue, 01 Dec 2026 00:00:00 -0500</pubDate>
+
+    <item>
+      <title>Nyx 0.9.0 brings parallel scans and faster rescans</title>
+      <link>https://nyxsec.dev/news/nyx-0-9-0</link>
+      <guid isPermaLink="true">https://nyxsec.dev/news/nyx-0-9-0</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 -0500</pubDate>
+      <dc:creator>Eli Peter</dc:creator>
+      <description>Nyx 0.9.0 adds parallel full scans and indexed rescans. On an M2 Max, a full Keycloak scan went from 11 minutes to about 30 seconds.</description>
+    </item>
 
     <item>
       <title>Faster, quieter, and it can run your findings</title>
