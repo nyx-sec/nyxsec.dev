@@ -125,6 +125,21 @@
             "blogPost": [
               {
                 "@type": "BlogPosting",
+                "@id": "https://nyxsec.dev/news/nyx-0-9-0#post",
+                "headline": "Nyx 0.9.0 brings parallel scans and faster rescans",
+                "description": "Nyx 0.9.0 adds parallel full scans and indexed rescans. On an M2 Max, a full Keycloak scan went from 11 minutes to about 30 seconds.",
+                "url": "https://nyxsec.dev/news/nyx-0-9-0",
+                "mainEntityOfPage": "https://nyxsec.dev/news/nyx-0-9-0",
+                "datePublished": "2026-12-01",
+                "dateModified": "2026-12-01",
+                "inLanguage": "en-US",
+                "image": "https://nyxsec.dev/assets/news/nyx-0-9-0.png",
+                "author": { "@id": "https://nyxsec.dev/#person" },
+                "publisher": { "@id": "https://nyxsec.dev/#organization" },
+                "keywords": "Nyx 0.9.0, parallel scans, indexed rescans, SAST"
+              },
+              {
+                "@type": "BlogPosting",
                 "@id": "https://nyxsec.dev/news/nyx-0-8-0#post",
                 "headline": "Faster, quieter, and it can run your findings",
                 "description": "Nyx 0.8.0 cuts false positives to zero on the benchmark corpus, speeds up scans, and adds a beta dynamic verifier that re-runs findings in a sandbox.",
@@ -287,6 +302,25 @@
 
       <div class="container news-shell">
         <section class="news-feed" aria-label="News articles">
+          <article class="news-feed-item">
+            <a class="news-feed-item__media" href="nyx-0-9-0" aria-label="Read Nyx 0.9.0 release news">
+              <img
+                src="../assets/news/nyx-0-9-0.png"
+                alt="Nyx full scan and warm rescan flowchart"
+                loading="eager"
+                decoding="async"
+              />
+            </a>
+            <div class="news-feed-item__copy">
+              <time class="news-feed-item__date" datetime="2026-12-01">December 1, 2026</time>
+              <h2><a href="nyx-0-9-0">Nyx 0.9.0 brings parallel scans and faster rescans</a></h2>
+              <p>
+                A full Keycloak scan went from 11 minutes to about 30 seconds on an M2 Max. Indexed rescans reuse
+                findings when their inputs still match.
+              </p>
+            </div>
+          </article>
+
           <article class="news-feed-item">
             <a class="news-feed-item__media" href="nyx-0-8-0" aria-label="Read Nyx 0.8.0 release news">
               <img src="../assets/news/nyx-0-8-0.png" alt="Nyx 0.8.0 release visual" loading="eager" decoding="async" />

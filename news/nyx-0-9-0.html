@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nyx 0.9.0 brings parallel scans and faster rescans | Nyx News</title>
+    <meta
+      name="description"
+      content="Nyx 0.9.0 adds parallel full scans and indexed rescans. On an M2 Max, a full Keycloak scan went from 11 minutes to about 30 seconds."
+    />
+    <meta name="author" content="Eli Peter" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://nyxsec.dev/news/nyx-0-9-0" />
+    <link rel="sitemap" type="application/xml" href="https://nyxsec.dev/sitemap.xml" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="64x64" href="../favicon-64.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../favicon-180.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="alternate" type="application/rss+xml" title="Nyx — News &amp; release notes" href="/news/feed.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../styles.css" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Nyx" />
+    <meta property="og:title" content="Nyx 0.9.0 brings parallel scans and faster rescans" />
+    <meta
+      property="og:description"
+      content="Nyx 0.9.0 adds parallel full scans and indexed rescans. On an M2 Max, a full Keycloak scan went from 11 minutes to about 30 seconds."
+    />
+    <meta property="og:url" content="https://nyxsec.dev/news/nyx-0-9-0" />
+    <meta property="og:image" content="https://nyxsec.dev/assets/news/nyx-0-9-0.png" />
+    <meta property="article:published_time" content="2026-12-01T00:00:00-05:00" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Nyx 0.9.0 brings parallel scans and faster rescans" />
+    <meta
+      name="twitter:description"
+      content="Nyx 0.9.0 adds parallel full scans and indexed rescans. On an M2 Max, a full Keycloak scan went from 11 minutes to about 30 seconds."
+    />
+    <meta name="twitter:image" content="https://nyxsec.dev/assets/news/nyx-0-9-0.png" />
+    <meta name="theme-color" content="#F9F8F4" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "Nyx 0.9.0 brings parallel scans and faster rescans",
+        "datePublished": "2026-12-01",
+        "dateModified": "2026-12-01",
+        "author": {
+          "@type": "Person",
+          "name": "Eli Peter",
+          "url": "https://github.com/elicpeter"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "Eli Peter",
+          "url": "https://github.com/elicpeter"
+        },
+        "url": "https://nyxsec.dev/news/nyx-0-9-0",
+        "description": "Nyx 0.9.0 adds parallel full scans and indexed rescans. On an M2 Max, a full Keycloak scan went from 11 minutes to about 30 seconds."
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "@id": "https://nyxsec.dev/news/nyx-0-9-0#breadcrumbs",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://nyxsec.dev/" },
+          { "@type": "ListItem", "position": 2, "name": "News", "item": "https://nyxsec.dev/news/" },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Nyx 0.9.0 brings parallel scans and faster rescans",
+            "item": "https://nyxsec.dev/news/nyx-0-9-0"
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" aria-label="Primary navigation">
+      <div class="container site-header__inner">
+        <a class="brand" href="../" aria-label="Nyx home">
+          <img src="../assets/logo.png" alt="Nyx" class="brand-logo" />
+        </a>
+        <span class="header-wordmark">NYX</span>
+        <nav class="nav" aria-label="Main navigation">
+          <a href="../scanner">Scanner</a>
+          <a href="../agent">Agent</a>
+          <a href="./" aria-current="page">News</a>
+          <a href="../docs/">Docs</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <article>
+        <header class="article-hero">
+          <div class="container article-hero__inner">
+            <a class="article-back-link" href="./">Back to news</a>
+            <h1 class="article-title">Nyx 0.9.0 brings parallel scans and faster rescans</h1>
+            <div class="article-meta">
+              <span><time datetime="2026-12-01">December 1, 2026</time></span>
+            </div>
+          </div>
+        </header>
+
+        <div class="container">
+          <div class="article-body">
+            <p>
+              Nyx is an open-source security scanner for reviewing application code on your machine. It can trace a
+              request value through a route handler and helpers in other files to the operation it flagged. For eligible
+              findings, Nyx can also run a sandboxed check and report what it observed. You can review the trace and
+              verification result together in the local browser UI when deciding what to fix.
+            </p>
+            <p>
+              On my M2 Max, a full scan of Keycloak went from <strong>11 minutes to about 30 seconds</strong>. With a
+              warm index, Nyx rescanned Strapi after a one-file edit in <strong>1.8–2.1 seconds</strong>.
+            </p>
+
+            <h2>What changed in the scanner</h2>
+            <p>
+              Nyx summarizes files in parallel, then uses the call graph to check callees before callers. Once a shared
+              helper has been analyzed, its independent callers can be checked in parallel too.
+            </p>
+            <p>
+              On a repeat scan, Nyx reuses indexed findings when the file and the analysis it depends on are unchanged.
+              An edit to <code>storage.py</code> can leave the findings for <code>api.py</code> and <code>jobs.py</code>
+              reusable. If the edit changes something one caller relies on, Nyx rechecks that caller.
+            </p>
+            <p>Run the same command before and after an edit to try it.</p>
+            <div class="terminal" aria-label="Static scan command">
+              <div class="terminal__bar"><span></span><span></span><span></span></div>
+              <pre><code>nyx scan . --no-verify</code></pre>
+            </div>
+            <figure class="article-media">
+              <img
+                src="../assets/news/nyx-0-9-0.png"
+                width="1568"
+                height="996"
+                alt="Nyx summarizes files in parallel, checks callees first, and saves findings. A warm rescan rechecks callers whose inputs changed and reuses indexed findings for the others."
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+
+            <h2>Reviewing findings</h2>
+            <p>
+              The CLI now leads with finding messages, shows paths relative to the scan root, and summarizes
+              verification outcomes. In the browser, Overview shows the grade breakdown and open findings. Triage keeps
+              your review notes when you change a finding’s status and restores your filters when you return to the
+              queue.
+            </p>
+            <p>
+              For GitHub Code Scanning, <code>nyx-sec/nyx@v0.9.0</code> downloads the prebuilt scanner and exposes its
+              SARIF report for upload.
+              <a href="https://github.com/nyx-sec/nyx/blob/master/docs/output.md#github-code-scanning-integration"
+                >GitHub Action example</a
+              >
+            </p>
+            <figure class="article-media">
+              <video
+                width="960"
+                height="596"
+                controls
+                playsinline
+                preload="metadata"
+                poster="../assets/screenshots/demo-combo-poster.webp"
+                aria-label="Nyx walkthrough from a CLI scan to inspecting a trace and triaging a finding in the browser"
+              >
+                <source src="../assets/screenshots/demo-combo.webm" type="video/webm" />
+                <source src="../assets/screenshots/demo-combo.mp4" type="video/mp4" />
+                <a href="../assets/screenshots/demo-combo.mp4">Watch the CLI and browser walkthrough</a>
+              </video>
+            </figure>
+
+            <p class="article-release-notes">
+              <a href="https://github.com/nyx-sec/nyx/releases/tag/v0.9.0"
+                >Download Nyx 0.9.0 for Linux, macOS, or Windows</a
+              >.
+            </p>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <div class="site-footer__summary">
+          <span class="site-footer__brand">Nyx</span>
+          <p class="site-footer__copy">Nyx is an independent open-source security project.</p>
+        </div>
+        <nav class="site-footer__nav" aria-label="Footer links">
+          <div class="site-footer__group" role="group" aria-labelledby="footer-project">
+            <span id="footer-project" class="site-footer__heading">Project</span>
+            <a href="../">Home</a>
+            <a href="./">News</a>
+            <a href="../docs/">All docs</a>
+            <a href="https://github.com/sponsors/elicpeter">Sponsor</a>
+          </div>
+          <div class="site-footer__group" role="group" aria-labelledby="footer-scanner">
+            <span id="footer-scanner" class="site-footer__heading">Scanner</span>
+            <a href="../scanner">Overview</a>
+            <a href="../docs/nyx/">Docs</a>
+            <a href="https://github.com/elicpeter/nyx">GitHub</a>
+            <a href="https://crates.io/crates/nyx-scanner">crates.io</a>
+            <a href="https://docs.rs/nyx-scanner/latest/nyx_scanner/">Rustdocs</a>
+            <a href="https://github.com/elicpeter/nyx/releases">Releases</a>
+            <a href="https://github.com/elicpeter/nyx/blob/master/ROADMAP.md">Roadmap</a>
+            <a href="https://github.com/elicpeter/nyx/blob/master/SECURITY.md">Security</a>
+          </div>
+          <div class="site-footer__group" role="group" aria-labelledby="footer-agent">
+            <span id="footer-agent" class="site-footer__heading">Agent</span>
+            <a href="../agent">Overview</a>
+            <a href="../docs/agent/">Docs</a>
+            <a href="https://github.com/nyx-sec/nyx-agent">GitHub</a>
+            <a href="../agent#support">Support</a>
+          </div>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
