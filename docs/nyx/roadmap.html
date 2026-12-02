@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Roadmap | Nyx docs</title>
-    <meta name="description" content="The current focus is straightforward. Run Nyx against real open-source repositories and real CVEs, then close the gap between what it finds and what it..." />
-    <meta name="keywords" content="Nyx, Nyx scanner, SAST, static analysis, Rust security scanner, local-first SAST, Project, Roadmap, SSA, taint" />
+    <title>Nyx Scanner roadmap | Nyx docs</title>
+    <meta name="description" content="Register positive and negative expectations before changing a rule or a flow model." />
+    <meta name="keywords" content="Nyx, Nyx scanner, SAST, static analysis, Rust security scanner, local-first SAST, Project, Nyx Scanner roadmap, Java" />
     <meta name="author" content="Eli Peter" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -31,8 +31,8 @@
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Nyx" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:title" content="Roadmap" />
-    <meta property="og:description" content="The current focus is straightforward. Run Nyx against real open-source repositories and real CVEs, then close the gap between what it finds and what it..." />
+    <meta property="og:title" content="Nyx Scanner roadmap" />
+    <meta property="og:description" content="Register positive and negative expectations before changing a rule or a flow model." />
     <meta property="og:url" content="https://nyxsec.dev/docs/nyx/roadmap" />
     <meta property="og:image" content="https://nyxsec.dev/og-image.png" />
     <meta property="og:image:type" content="image/png" />
@@ -40,8 +40,8 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Nyx Scanner local-first security documentation" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Roadmap" />
-    <meta name="twitter:description" content="The current focus is straightforward. Run Nyx against real open-source repositories and real CVEs, then close the gap between what it finds and what it..." />
+    <meta name="twitter:title" content="Nyx Scanner roadmap" />
+    <meta name="twitter:description" content="Register positive and negative expectations before changing a rule or a flow model." />
     <meta name="twitter:image" content="https://nyxsec.dev/og-image.png" />
     <meta name="twitter:image:alt" content="Nyx Scanner local-first security documentation" />
     <meta name="theme-color" content="#F9F8F4" />
@@ -137,7 +137,7 @@
       "softwareHelp": "https://nyxsec.dev/docs/nyx/",
       "releaseNotes": "https://nyxsec.dev/docs/nyx/changelog",
       "license": "https://spdx.org/licenses/GPL-3.0-or-later.html",
-      "description": "Documentation for Nyx Scanner, the open-source, local-first SAST scanner written in Rust. Quickstart, CLI reference, detectors, configuration, and language coverage.",
+      "description": "Nyx Scanner is an open-source, local-first SAST scanner written in Rust, with cross-file taint analysis for multiple languages.",
       "featureList": [
         "Cross-file interprocedural taint analysis",
         "Local browser triage UI",
@@ -164,10 +164,10 @@
     {
       "@type": "TechArticle",
       "@id": "https://nyxsec.dev/docs/nyx/roadmap#article",
-      "headline": "Roadmap",
-      "name": "Roadmap",
+      "headline": "Nyx Scanner roadmap",
+      "name": "Nyx Scanner roadmap",
       "url": "https://nyxsec.dev/docs/nyx/roadmap",
-      "description": "The current focus is straightforward. Run Nyx against real open-source repositories and real CVEs, then close the gap between what it finds and what it...",
+      "description": "Register positive and negative expectations before changing a rule or a flow model.",
       "inLanguage": "en-US",
       "articleSection": "Project",
       "isPartOf": {
@@ -212,7 +212,7 @@
         {
           "@type": "ListItem",
           "position": 4,
-          "name": "Roadmap",
+          "name": "Nyx Scanner roadmap",
           "item": "https://nyxsec.dev/docs/nyx/roadmap"
         }
       ],
@@ -242,7 +242,7 @@
 
     <main id="main" class="docs-page">
       <div class="docs-shell">
-        <nav class="docs-sidebar" aria-label="Documentation"><a class="docs-sidebar__brand" href="./">Nyx docs</a><a class="docs-sidebar__home" href="../">All docs</a><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Getting started</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="quickstart">Quickstart</a></li><li><a class="docs-sidebar__link" href="installation">Installation</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Using nyx</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="cli">CLI reference</a></li><li><a class="docs-sidebar__link" href="serve">Browser UI</a></li><li><a class="docs-sidebar__link" href="dynamic">Dynamic verification</a></li><li><a class="docs-sidebar__link" href="configuration">Configuration</a></li><li><a class="docs-sidebar__link" href="output">Output formats</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Coverage</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="language-maturity">Language maturity</a></li><li><a class="docs-sidebar__link" href="rules">Rules</a></li><li><a class="docs-sidebar__link" href="auth">Auth analysis</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Under the hood</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="how-it-works">How it works</a></li><li><a class="docs-sidebar__link" href="advanced-analysis">Advanced analysis</a></li><li><a class="docs-sidebar__link" href="detectors">Detectors</a><ul class="docs-sidebar__sublist"><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="detectors/patterns">Patterns</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="detectors/cfg">CFG</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="detectors/state">State</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="detectors/taint">Taint</a></li></ul></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Project</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="roadmap" aria-current="page">Roadmap</a></li><li><a class="docs-sidebar__link" href="changelog">Changelog</a></li></ul></div></nav>
+        <nav class="docs-sidebar" aria-label="Documentation"><a class="docs-sidebar__brand" href="./">Nyx docs</a><a class="docs-sidebar__home" href="../">All docs</a><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Getting started</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="quickstart">Quickstart</a></li><li><a class="docs-sidebar__link" href="installation">Installation</a></li><li><a class="docs-sidebar__link" href="integrations">CI and pre-commit</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Using Nyx</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="cli">CLI reference</a></li><li><a class="docs-sidebar__link" href="serve">Browser UI</a></li><li><a class="docs-sidebar__link" href="dynamic">Dynamic verification</a></li><li><a class="docs-sidebar__link" href="configuration">Configuration</a></li><li><a class="docs-sidebar__link" href="output">Output formats</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Coverage</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="languages">Language guides</a><ul class="docs-sidebar__sublist"><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/python">Python</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/javascript">JavaScript</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/typescript">TypeScript</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/go">Go</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/java">Java</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/php">PHP</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/ruby">Ruby</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/rust">Rust</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/c">C</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/cpp">C++</a></li></ul></li><li><a class="docs-sidebar__link" href="language-maturity">Language maturity</a></li><li><a class="docs-sidebar__link" href="rules">Rules</a></li><li><a class="docs-sidebar__link" href="auth">Auth analysis</a></li><li><a class="docs-sidebar__link" href="limitations">Known limitations</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Analysis guides</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="features/cross-file-analysis">Cross-file taint</a></li><li><a class="docs-sidebar__link" href="features/taint-analysis">Taint analysis</a></li><li><a class="docs-sidebar__link" href="features/symbolic-execution">Symbolic execution</a></li><li><a class="docs-sidebar__link" href="features/incremental-scanning">Incremental scans</a></li><li><a class="docs-sidebar__link" href="features/local-dashboard">Local dashboard</a></li><li><a class="docs-sidebar__link" href="features/runtime-verification">Runtime verification</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Evaluate Nyx</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="competitive-comparison">Compare SAST scanners</a><ul class="docs-sidebar__sublist"><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="compare/semgrep">Semgrep</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="compare/opengrep">Opengrep</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="compare/codeql">CodeQL</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="compare/sighthound">Sighthound</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="compare/sonarqube">SonarQube</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="compare/joern">Joern</a></li></ul></li><li><a class="docs-sidebar__link" href="benchmarks">Benchmarks</a></li><li><a class="docs-sidebar__link" href="security-research">Security research</a></li><li><a class="docs-sidebar__link" href="privacy">Privacy and release trust</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Under the hood</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="architecture">Architecture</a></li><li><a class="docs-sidebar__link" href="how-it-works">How it works</a></li><li><a class="docs-sidebar__link" href="advanced-analysis">Advanced analysis</a></li><li><a class="docs-sidebar__link" href="detectors">Detectors</a><ul class="docs-sidebar__sublist"><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="detectors/patterns">Patterns</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="detectors/cfg">CFG</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="detectors/state">State</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="detectors/taint">Taint</a></li></ul></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Project</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="roadmap" aria-current="page">Roadmap</a></li><li><a class="docs-sidebar__link" href="changelog">Changelog</a></li></ul></div></nav>
         <article class="docs-content">
           <div class="docs-search docs-search--content" data-docs-search>
     <label class="visually-hidden" for="docs-search-input">Search docs</label>
@@ -257,20 +257,38 @@
     </div>
   </div>
           <div class="docs-prose" data-pagefind-body>
-<h1 id="roadmap"><a class="docs-anchor" href="#roadmap" aria-label="Link to roadmap" data-pagefind-ignore>#</a>Roadmap</h1>
-<h2 id="now-recall-and-precision-on-real-codebases"><a class="docs-anchor" href="#now-recall-and-precision-on-real-codebases" aria-label="Link to now-recall-and-precision-on-real-codebases" data-pagefind-ignore>#</a>Now: recall and precision on real codebases</h2>
-<p>The current focus is straightforward. Run Nyx against real open-source repositories and real CVEs, then close the gap between what it finds and what it should find.</p>
-<p>That means:</p>
+<h1 id="nyx-scanner-roadmap"><a class="docs-anchor" href="#nyx-scanner-roadmap" aria-label="Link to nyx-scanner-roadmap" data-pagefind-ignore>#</a>Nyx Scanner roadmap</h1>
+<h2 id="now"><a class="docs-anchor" href="#now" aria-label="Link to now" data-pagefind-ignore>#</a>Now</h2>
 <ul>
-<li><strong>Recall.</strong> Pick CVEs with public fixes. Reproduce them on the vulnerable commit. If Nyx misses, figure out why (missing source, missing sink, lost flow across a call, dropped at a sanitizer that was not actually a sanitizer) and fix the underlying analysis, not the fixture.</li>
-<li><strong>Precision.</strong> Triage the noise on large repos (phpMyAdmin, Nextcloud, and others). Each false positive gets reduced to a pattern: receiver-type gate, non-crypto context for <code>md5</code>/<code>sha1</code>, type-safe sink suppression, etc. Land the gate, re-run the corpus, confirm the count drops without taking real bugs with it.</li>
-<li><strong>Corpus discipline.</strong> Every fix lands with a fixture (positive or negative) and a corpus row. Rule-level F1 on <code>tests/benchmark/corpus/</code> is the scoreboard. CI floors only ratchet up.</li>
+<li>Improve recall and precision on supported language and framework workloads.
+Register positive and negative expectations before changing a rule or a flow model.</li>
+<li>Exercise argument roles, validation and helper boundaries in every language.
+The <a href="https://nyxsec.dev/docs/nyx/languages">language guides</a> describe coverage
+and the gaps that currently keep C and C++ in Preview.</li>
+<li>Keep local installation, static-only CI and browser review usable across
+supported platforms.</li>
 </ul>
-<p>The scanner internals (SSA, cross-file summaries, abstract interpretation, symbolic execution, auth analysis) are in place. They get refined in service of the recall/precision work, not extended for their own sake.</p>
-<h2 id="runtime-verification"><a class="docs-anchor" href="#runtime-verification" aria-label="Link to runtime-verification" data-pagefind-ignore>#</a>Runtime verification</h2>
-<p>Nyx can already attach a runtime verdict to eligible static findings. The standard build includes verification, and <code>nyx scan --no-verify</code> runs a static-only scan. The <a href="https://nyxsec.dev/docs/nyx/dynamic">verification guide</a> describes coverage and how to interpret each verdict.</p>
-<h2 id="later-still-reasoning-layer"><a class="docs-anchor" href="#later-still-reasoning-layer" aria-label="Link to later-still-reasoning-layer" data-pagefind-ignore>#</a>Later still: reasoning layer</h2>
-<p>Embeddings for cross-codebase pattern similarity. LLM-assisted detection for logic bugs that resist taint modeling. Automated exploit refinement loops. All speculative until the foundation is solid.</p>
+<h2 id="next"><a class="docs-anchor" href="#next" aria-label="Link to next" data-pagefind-ignore>#</a>Next</h2>
+<ul>
+<li>Expand the <a href="https://nyxsec.dev/docs/nyx/benchmarks">external benchmark</a> beyond
+Java. Publish per-language labels and results, including misses and exclusions.</li>
+<li>Establish blinded holdouts and outside review of framework coverage.</li>
+<li>Improve review of reused findings and maintain representative incremental workloads.</li>
+<li>Increase confidence in releases with artifact verification across platform targets.</li>
+<li>Instrument adoption using public or maintainer-owned aggregate measurements.</li>
+</ul>
+<h2 id="later"><a class="docs-anchor" href="#later" aria-label="Link to later" data-pagefind-ignore>#</a>Later</h2>
+<ul>
+<li>Extend framework and library models where independent evaluations show gaps.</li>
+<li>Evaluate maintained distribution channels and editor integrations against
+demand and support capacity.</li>
+<li>Publish original security research after coordinated disclosure and public fixes.</li>
+</ul>
+<h2 id="contribute"><a class="docs-anchor" href="#contribute" aria-label="Link to contribute" data-pagefind-ignore>#</a>Contribute</h2>
+<p>See <a href="https://github.com/nyx-sec/nyx/blob/master/docs/adoption/roadmap.md">first contribution projects</a>,
+the <a href="https://github.com/nyx-sec/nyx/blob/master/CONTRIBUTING.md">contribution guide</a> and
+the <a href="https://github.com/nyx-sec/nyx/issues">issue tracker</a>. Send security reports
+through the <a href="https://github.com/nyx-sec/nyx/security/policy">private disclosure process</a>.</p>
 
           </div>
           <nav class="docs-prevnext" aria-label="Page navigation"><a class="docs-prevnext__link docs-prevnext__link--prev" href="detectors/taint">

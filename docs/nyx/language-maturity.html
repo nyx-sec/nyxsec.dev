@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Language Maturity Matrix | Nyx docs</title>
     <meta name="description" content="Support tiers describe how deeply Nyx analyzes each language. They account for the rules it ships, the language features exercised by its tests, and the..." />
-    <meta name="keywords" content="Nyx, Nyx scanner, SAST, static analysis, Rust security scanner, local-first SAST, Coverage, Language Maturity Matrix, Python, JavaScript, TypeScript, Go" />
+    <meta name="keywords" content="Nyx, Nyx scanner, SAST, static analysis, Rust security scanner, local-first SAST, Coverage, Language Maturity Matrix, Python, python, JavaScript, javascript" />
     <meta name="author" content="Eli Peter" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -13,7 +13,7 @@
     <link rel="sitemap" type="application/xml" href="https://nyxsec.dev/sitemap.xml" />
     <link rel="alternate" hreflang="en" href="https://nyxsec.dev/docs/nyx/language-maturity" />
     <link rel="alternate" hreflang="x-default" href="https://nyxsec.dev/docs/nyx/language-maturity" />
-    <link rel="prev" href="output" />
+    <link rel="prev" href="languages/cpp" />
     <link rel="next" href="rules" />
     <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png" />
     <link rel="icon" type="image/png" sizes="64x64" href="../../favicon-64.png" />
@@ -137,7 +137,7 @@
       "softwareHelp": "https://nyxsec.dev/docs/nyx/",
       "releaseNotes": "https://nyxsec.dev/docs/nyx/changelog",
       "license": "https://spdx.org/licenses/GPL-3.0-or-later.html",
-      "description": "Documentation for Nyx Scanner, the open-source, local-first SAST scanner written in Rust. Quickstart, CLI reference, detectors, configuration, and language coverage.",
+      "description": "Nyx Scanner is an open-source, local-first SAST scanner written in Rust, with cross-file taint analysis for multiple languages.",
       "featureList": [
         "Cross-file interprocedural taint analysis",
         "Local browser triage UI",
@@ -242,7 +242,7 @@
 
     <main id="main" class="docs-page">
       <div class="docs-shell">
-        <nav class="docs-sidebar" aria-label="Documentation"><a class="docs-sidebar__brand" href="./">Nyx docs</a><a class="docs-sidebar__home" href="../">All docs</a><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Getting started</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="quickstart">Quickstart</a></li><li><a class="docs-sidebar__link" href="installation">Installation</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Using nyx</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="cli">CLI reference</a></li><li><a class="docs-sidebar__link" href="serve">Browser UI</a></li><li><a class="docs-sidebar__link" href="dynamic">Dynamic verification</a></li><li><a class="docs-sidebar__link" href="configuration">Configuration</a></li><li><a class="docs-sidebar__link" href="output">Output formats</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Coverage</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="language-maturity" aria-current="page">Language maturity</a></li><li><a class="docs-sidebar__link" href="rules">Rules</a></li><li><a class="docs-sidebar__link" href="auth">Auth analysis</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Under the hood</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="how-it-works">How it works</a></li><li><a class="docs-sidebar__link" href="advanced-analysis">Advanced analysis</a></li><li><a class="docs-sidebar__link" href="detectors">Detectors</a><ul class="docs-sidebar__sublist"><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="detectors/patterns">Patterns</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="detectors/cfg">CFG</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="detectors/state">State</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="detectors/taint">Taint</a></li></ul></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Project</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="roadmap">Roadmap</a></li><li><a class="docs-sidebar__link" href="changelog">Changelog</a></li></ul></div></nav>
+        <nav class="docs-sidebar" aria-label="Documentation"><a class="docs-sidebar__brand" href="./">Nyx docs</a><a class="docs-sidebar__home" href="../">All docs</a><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Getting started</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="quickstart">Quickstart</a></li><li><a class="docs-sidebar__link" href="installation">Installation</a></li><li><a class="docs-sidebar__link" href="integrations">CI and pre-commit</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Using Nyx</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="cli">CLI reference</a></li><li><a class="docs-sidebar__link" href="serve">Browser UI</a></li><li><a class="docs-sidebar__link" href="dynamic">Dynamic verification</a></li><li><a class="docs-sidebar__link" href="configuration">Configuration</a></li><li><a class="docs-sidebar__link" href="output">Output formats</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Coverage</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="languages">Language guides</a><ul class="docs-sidebar__sublist"><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/python">Python</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/javascript">JavaScript</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/typescript">TypeScript</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/go">Go</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/java">Java</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/php">PHP</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/ruby">Ruby</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/rust">Rust</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/c">C</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/cpp">C++</a></li></ul></li><li><a class="docs-sidebar__link" href="language-maturity" aria-current="page">Language maturity</a></li><li><a class="docs-sidebar__link" href="rules">Rules</a></li><li><a class="docs-sidebar__link" href="auth">Auth analysis</a></li><li><a class="docs-sidebar__link" href="limitations">Known limitations</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Analysis guides</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="features/cross-file-analysis">Cross-file taint</a></li><li><a class="docs-sidebar__link" href="features/taint-analysis">Taint analysis</a></li><li><a class="docs-sidebar__link" href="features/symbolic-execution">Symbolic execution</a></li><li><a class="docs-sidebar__link" href="features/incremental-scanning">Incremental scans</a></li><li><a class="docs-sidebar__link" href="features/local-dashboard">Local dashboard</a></li><li><a class="docs-sidebar__link" href="features/runtime-verification">Runtime verification</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Evaluate Nyx</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="competitive-comparison">Compare SAST scanners</a><ul class="docs-sidebar__sublist"><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="compare/semgrep">Semgrep</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="compare/opengrep">Opengrep</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="compare/codeql">CodeQL</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="compare/sighthound">Sighthound</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="compare/sonarqube">SonarQube</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="compare/joern">Joern</a></li></ul></li><li><a class="docs-sidebar__link" href="benchmarks">Benchmarks</a></li><li><a class="docs-sidebar__link" href="security-research">Security research</a></li><li><a class="docs-sidebar__link" href="privacy">Privacy and release trust</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Under the hood</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="architecture">Architecture</a></li><li><a class="docs-sidebar__link" href="how-it-works">How it works</a></li><li><a class="docs-sidebar__link" href="advanced-analysis">Advanced analysis</a></li><li><a class="docs-sidebar__link" href="detectors">Detectors</a><ul class="docs-sidebar__sublist"><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="detectors/patterns">Patterns</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="detectors/cfg">CFG</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="detectors/state">State</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="detectors/taint">Taint</a></li></ul></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Project</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="roadmap">Roadmap</a></li><li><a class="docs-sidebar__link" href="changelog">Changelog</a></li></ul></div></nav>
         <article class="docs-content">
           <div class="docs-search docs-search--content" data-docs-search>
     <label class="visually-hidden" for="docs-search-input">Search docs</label>
@@ -262,6 +262,7 @@
 the rules it ships, the language features exercised by its tests, and the
 constructs that can hide a finding in real code.</p>
 <h2 id="tier-summary"><a class="docs-anchor" href="#tier-summary" aria-label="Link to tier-summary" data-pagefind-ignore>#</a>Tier Summary</h2>
+<!-- capabilities:languages:start -->
 <table>
 <thead>
 <tr>
@@ -272,15 +273,19 @@ constructs that can hide a finding in real code.</p>
 </thead>
 <tbody><tr>
 <td>Stable</td>
-<td>Python, JavaScript, TypeScript, Go, Java, PHP, Ruby, Rust</td>
+<td><a href="languages/python">Python</a>, <a href="languages/javascript">JavaScript</a>, <a href="languages/typescript">TypeScript</a>, <a href="languages/go">Go</a>, <a href="languages/java">Java</a>, <a href="languages/php">PHP</a>, <a href="languages/ruby">Ruby</a>, <a href="languages/rust">Rust</a></td>
 <td>Broad source and sink coverage, rules that distinguish argument roles, and regression tests for how values flow through functions. Framework coverage varies by language.</td>
 </tr>
 <tr>
 <td>Preview</td>
-<td>C, C++</td>
+<td><a href="languages/c">C</a>, <a href="languages/cpp">C++</a></td>
 <td>Common library calls and direct flows are covered. An indirect call or a write through an aliased pointer can break the trace.</td>
 </tr>
 </tbody></table>
+<!-- capabilities:languages:end --><p>The <a href="capabilities.json">capabilities JSON</a> lists the static file extensions,
+example frameworks, and coverage limits for each language. <a href="dynamic#capability-coverage">Dynamic
+verification coverage</a> depends on the finding,
+toolchain, and entry point.</p>
 <h2 id="rule-coverage"><a class="docs-anchor" href="#rule-coverage" aria-label="Link to rule-coverage" data-pagefind-ignore>#</a>Rule Coverage</h2>
 <p>All ten languages have input sources that can carry every taint category and
 registered sink rules that inspect individual arguments. The table counts
@@ -490,9 +495,9 @@ A higher score on the same corpus cannot demonstrate coverage of a language
 feature the corpus does not exercise.</p>
 
           </div>
-          <nav class="docs-prevnext" aria-label="Page navigation"><a class="docs-prevnext__link docs-prevnext__link--prev" href="output">
+          <nav class="docs-prevnext" aria-label="Page navigation"><a class="docs-prevnext__link docs-prevnext__link--prev" href="languages/cpp">
         <span class="docs-prevnext__label">Previous</span>
-        <span class="docs-prevnext__title">Output formats</span>
+        <span class="docs-prevnext__title">C++</span>
       </a><a class="docs-prevnext__link docs-prevnext__link--next" href="rules">
         <span class="docs-prevnext__label">Next</span>
         <span class="docs-prevnext__title">Rules</span>

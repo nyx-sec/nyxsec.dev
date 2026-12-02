@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Output Formats | Nyx docs</title>
     <meta name="description" content="Nyx supports three output formats, selected with --format or output.defaultformat in config." />
-    <meta name="keywords" content="Nyx, Nyx scanner, SAST, static analysis, Rust security scanner, local-first SAST, Using nyx, Output Formats, go, Taint, JSON, json" />
+    <meta name="keywords" content="Nyx, Nyx scanner, SAST, static analysis, Rust security scanner, local-first SAST, Using Nyx, Output Formats, go, Taint, JSON, SARIF" />
     <meta name="author" content="Eli Peter" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1" />
@@ -14,7 +14,7 @@
     <link rel="alternate" hreflang="en" href="https://nyxsec.dev/docs/nyx/output" />
     <link rel="alternate" hreflang="x-default" href="https://nyxsec.dev/docs/nyx/output" />
     <link rel="prev" href="configuration" />
-    <link rel="next" href="language-maturity" />
+    <link rel="next" href="languages" />
     <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png" />
     <link rel="icon" type="image/png" sizes="64x64" href="../../favicon-64.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="../../favicon-180.png" />
@@ -137,7 +137,7 @@
       "softwareHelp": "https://nyxsec.dev/docs/nyx/",
       "releaseNotes": "https://nyxsec.dev/docs/nyx/changelog",
       "license": "https://spdx.org/licenses/GPL-3.0-or-later.html",
-      "description": "Documentation for Nyx Scanner, the open-source, local-first SAST scanner written in Rust. Quickstart, CLI reference, detectors, configuration, and language coverage.",
+      "description": "Nyx Scanner is an open-source, local-first SAST scanner written in Rust, with cross-file taint analysis for multiple languages.",
       "featureList": [
         "Cross-file interprocedural taint analysis",
         "Local browser triage UI",
@@ -169,7 +169,7 @@
       "url": "https://nyxsec.dev/docs/nyx/output",
       "description": "Nyx supports three output formats, selected with --format or output.defaultformat in config.",
       "inLanguage": "en-US",
-      "articleSection": "Using nyx",
+      "articleSection": "Using Nyx",
       "isPartOf": {
         "@id": "https://nyxsec.dev/#website"
       },
@@ -242,7 +242,7 @@
 
     <main id="main" class="docs-page">
       <div class="docs-shell">
-        <nav class="docs-sidebar" aria-label="Documentation"><a class="docs-sidebar__brand" href="./">Nyx docs</a><a class="docs-sidebar__home" href="../">All docs</a><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Getting started</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="quickstart">Quickstart</a></li><li><a class="docs-sidebar__link" href="installation">Installation</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Using nyx</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="cli">CLI reference</a></li><li><a class="docs-sidebar__link" href="serve">Browser UI</a></li><li><a class="docs-sidebar__link" href="dynamic">Dynamic verification</a></li><li><a class="docs-sidebar__link" href="configuration">Configuration</a></li><li><a class="docs-sidebar__link" href="output" aria-current="page">Output formats</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Coverage</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="language-maturity">Language maturity</a></li><li><a class="docs-sidebar__link" href="rules">Rules</a></li><li><a class="docs-sidebar__link" href="auth">Auth analysis</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Under the hood</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="how-it-works">How it works</a></li><li><a class="docs-sidebar__link" href="advanced-analysis">Advanced analysis</a></li><li><a class="docs-sidebar__link" href="detectors">Detectors</a><ul class="docs-sidebar__sublist"><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="detectors/patterns">Patterns</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="detectors/cfg">CFG</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="detectors/state">State</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="detectors/taint">Taint</a></li></ul></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Project</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="roadmap">Roadmap</a></li><li><a class="docs-sidebar__link" href="changelog">Changelog</a></li></ul></div></nav>
+        <nav class="docs-sidebar" aria-label="Documentation"><a class="docs-sidebar__brand" href="./">Nyx docs</a><a class="docs-sidebar__home" href="../">All docs</a><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Getting started</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="quickstart">Quickstart</a></li><li><a class="docs-sidebar__link" href="installation">Installation</a></li><li><a class="docs-sidebar__link" href="integrations">CI and pre-commit</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Using Nyx</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="cli">CLI reference</a></li><li><a class="docs-sidebar__link" href="serve">Browser UI</a></li><li><a class="docs-sidebar__link" href="dynamic">Dynamic verification</a></li><li><a class="docs-sidebar__link" href="configuration">Configuration</a></li><li><a class="docs-sidebar__link" href="output" aria-current="page">Output formats</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Coverage</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="languages">Language guides</a><ul class="docs-sidebar__sublist"><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/python">Python</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/javascript">JavaScript</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/typescript">TypeScript</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/go">Go</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/java">Java</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/php">PHP</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/ruby">Ruby</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/rust">Rust</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/c">C</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/cpp">C++</a></li></ul></li><li><a class="docs-sidebar__link" href="language-maturity">Language maturity</a></li><li><a class="docs-sidebar__link" href="rules">Rules</a></li><li><a class="docs-sidebar__link" href="auth">Auth analysis</a></li><li><a class="docs-sidebar__link" href="limitations">Known limitations</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Analysis guides</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="features/cross-file-analysis">Cross-file taint</a></li><li><a class="docs-sidebar__link" href="features/taint-analysis">Taint analysis</a></li><li><a class="docs-sidebar__link" href="features/symbolic-execution">Symbolic execution</a></li><li><a class="docs-sidebar__link" href="features/incremental-scanning">Incremental scans</a></li><li><a class="docs-sidebar__link" href="features/local-dashboard">Local dashboard</a></li><li><a class="docs-sidebar__link" href="features/runtime-verification">Runtime verification</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Evaluate Nyx</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="competitive-comparison">Compare SAST scanners</a><ul class="docs-sidebar__sublist"><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="compare/semgrep">Semgrep</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="compare/opengrep">Opengrep</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="compare/codeql">CodeQL</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="compare/sighthound">Sighthound</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="compare/sonarqube">SonarQube</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="compare/joern">Joern</a></li></ul></li><li><a class="docs-sidebar__link" href="benchmarks">Benchmarks</a></li><li><a class="docs-sidebar__link" href="security-research">Security research</a></li><li><a class="docs-sidebar__link" href="privacy">Privacy and release trust</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Under the hood</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="architecture">Architecture</a></li><li><a class="docs-sidebar__link" href="how-it-works">How it works</a></li><li><a class="docs-sidebar__link" href="advanced-analysis">Advanced analysis</a></li><li><a class="docs-sidebar__link" href="detectors">Detectors</a><ul class="docs-sidebar__sublist"><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="detectors/patterns">Patterns</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="detectors/cfg">CFG</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="detectors/state">State</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="detectors/taint">Taint</a></li></ul></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Project</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="roadmap">Roadmap</a></li><li><a class="docs-sidebar__link" href="changelog">Changelog</a></li></ul></div></nav>
         <article class="docs-content">
           <div class="docs-search docs-search--content" data-docs-search>
     <label class="visually-hidden" for="docs-search-input">Search docs</label>
@@ -261,10 +261,10 @@
 <p>Nyx supports three output formats, selected with <code>--format</code> or <code>output.default_format</code> in config.</p>
 <h2 id="console-default"><a class="docs-anchor" href="#console-default" aria-label="Link to console-default" data-pagefind-ignore>#</a>Console (default)</h2>
 <p>Human-readable, color-coded output to stdout. Status messages go to stderr.</p>
-<p>For example, <code>--include-quality</code> includes this finding from the <a href="quickstart#what-a-finding-looks-like">quick start</a>. The file path is shortened here.</p>
-<pre><code class="hljs language-text">/work/ledger/lib.rs
-  2:11  ● [LOW] rs.quality.unwrap  (Score: 14, Confidence: High)
-      .unwrap() panics on None/Err</code></pre>
+<p>File headings use paths relative to the scan root when possible. This finding appears when you run the quick start scan with <code>--include-quality</code>. <a href="quickstart#what-a-finding-looks-like">Quick start</a></p>
+<pre><code class="hljs language-text">lib.rs
+  ● [LOW] .unwrap() panics on None/Err
+      2:11  rs.quality.unwrap  ·  Score 14  ·  Confidence High</code></pre>
 <h3 id="severity-indicators"><a class="docs-anchor" href="#severity-indicators" aria-label="Link to severity-indicators" data-pagefind-ignore>#</a>Severity indicators</h3>
 <table>
 <thead>
@@ -286,7 +286,7 @@
 </tr>
 <tr>
 <td><code>[LOW]</code></td>
-<td>Muted blue-gray</td>
+<td>Blue, bold</td>
 <td>Informational: code quality or weak signal</td>
 </tr>
 </tbody></table>
@@ -312,25 +312,28 @@
 <td>Type of validation predicate protecting the path</td>
 </tr>
 </tbody></table>
+<h3 id="dynamic-verification"><a class="docs-anchor" href="#dynamic-verification" aria-label="Link to dynamic-verification" data-pagefind-ignore>#</a>Dynamic verification</h3>
+<p>A failed harness derivation can appear as an inconclusive verdict.</p>
+<pre><code class="hljs language-text">      Verification: inconclusive (could not derive a verification harness)</code></pre>
+<p>JSON includes the full verification result. <a href="#dynamic-verdict-object">Dynamic verdict fields</a></p>
 <h3 id="score"><a class="docs-anchor" href="#score" aria-label="Link to score" data-pagefind-ignore>#</a>Score</h3>
 <p>With attack-surface ranking enabled (the default), higher scores indicate higher review priority. The score combines severity with available evidence, including route exposure when known. <a href="detectors">Detector overview</a></p>
 <h3 id="rollup-findings"><a class="docs-anchor" href="#rollup-findings" aria-label="Link to rollup-findings" data-pagefind-ignore>#</a>Rollup findings</h3>
 <p>High-frequency LOW Quality findings (e.g. <code>rs.quality.unwrap</code>) are grouped by <code>(file, rule)</code>:</p>
-<pre><code class="hljs language-plain">  <span class="hljs-number">21</span>:<span class="hljs-number">10</span>  ● <span class="hljs-selector-attr">[LOW]</span>   rs<span class="hljs-selector-class">.quality</span><span class="hljs-selector-class">.unwrap</span>
-      rs<span class="hljs-selector-class">.quality</span><span class="hljs-selector-class">.unwrap</span> (<span class="hljs-number">38</span> occurrences)
-      Examples: <span class="hljs-number">21</span>:<span class="hljs-number">10</span>, <span class="hljs-number">50</span>:<span class="hljs-number">10</span>, <span class="hljs-number">79</span>:<span class="hljs-number">10</span>, <span class="hljs-number">105</span>:<span class="hljs-number">10</span>, <span class="hljs-number">134</span>:<span class="hljs-number">10</span>
-      Run: nyx scan <span class="hljs-attr">--show-instances</span> rs<span class="hljs-selector-class">.quality</span>.unwrap</code></pre>
+<pre><code class="hljs language-text">  ● [LOW] rs.quality.unwrap (38 occurrences)
+      21:10  ·  Confidence High
+      Examples: 21:10, 50:10, 79:10, 105:10, 134:10
+      Run: nyx scan --show-instances rs.quality.unwrap</code></pre>
 <p>A rollup counts as one finding toward the LOW budgets. For a Quality rule, pass <code>--include-quality --show-instances &lt;RULE&gt;</code> to expand the group. The LOW budgets still apply. Use <code>--all</code> to disable both budgets and rollups.</p>
-<h3 id="suppression-footer"><a class="docs-anchor" href="#suppression-footer" aria-label="Link to suppression-footer" data-pagefind-ignore>#</a>Suppression footer</h3>
-<p>When the prioritization pipeline suppresses findings, a footer is shown:</p>
-<pre><code class="hljs language-plain"><span class="hljs-attribute">Suppressed</span> <span class="hljs-number">195</span> LOW/Quality findings.
-<span class="hljs-attribute">Active</span> filters:
-  <span class="hljs-attribute">include_quality</span> = false
-  <span class="hljs-attribute">max_low</span> = <span class="hljs-number">20</span>
-  <span class="hljs-attribute">max_low_per_file</span> = <span class="hljs-number">1</span>
-  <span class="hljs-attribute">max_low_per_rule</span> = <span class="hljs-number">10</span>
-
-<span class="hljs-attribute">Use</span> --include-quality, --max-low, or --<span class="hljs-literal">all</span> to adjust.</code></pre>
+<h3 id="scan-summary"><a class="docs-anchor" href="#scan-summary" aria-label="Link to scan-summary" data-pagefind-ignore>#</a>Scan summary</h3>
+<p>The final lines count displayed findings by severity and show how many findings the output filters hid.</p>
+<pre><code class="hljs language-text">ledger: 3 issues  ·  1 high  ·  2 medium
+Output filters  ·  195 hidden  ·  195 quality  ·  Show with --all</code></pre>
+<h3 id="baseline-comparison"><a class="docs-anchor" href="#baseline-comparison" aria-label="Link to baseline-comparison" data-pagefind-ignore>#</a>Baseline comparison</h3>
+<p>With <code>--baseline</code>, the comparison counts each kind of change and lists changed findings by location. New findings and regressions appear in red, and resolutions appear in green. The text carries the same distinctions in plain output. JSON includes the full comparison under <code>verdict_diff</code>. SARIF sends the human-readable comparison to stderr.</p>
+<pre><code class="hljs language-text">Baseline comparison  ·  1 new  ·  1 resolved  ·  4 unchanged
+  src/import.rs:82  ·  rs.quality.unwrap  ·  + new (no verdict)
+  src/ledger.rs  ·  rs.quality.unwrap  ·  - resolved (no verdict → removed)</code></pre>
 <hr>
 <h2 id="json"><a class="docs-anchor" href="#json" aria-label="Link to json" data-pagefind-ignore>#</a>JSON</h2>
 <p>Machine-readable JSON object. The main keys are:</p>
@@ -724,11 +727,12 @@ verdict status, when present, is added as
 locations in <code>relatedLocations</code>, and file paths referenced by findings are
 emitted as artifacts.</p>
 <h3 id="github-code-scanning-integration"><a class="docs-anchor" href="#github-code-scanning-integration" aria-label="Link to github-code-scanning-integration" data-pagefind-ignore>#</a>GitHub Code Scanning integration</h3>
-<p>Save this workflow under <code>.github/workflows/nyx.yml</code> in a repository with GitHub Code Scanning enabled.</p>
+<p>Save this workflow as <code>.github/workflows/nyx.yml</code> in a repository with GitHub Code Scanning enabled. The Nyx action downloads the prebuilt release binary, runs the scan, and exposes the SARIF file for the upload step.</p>
 <pre><code class="hljs language-yaml"><span class="hljs-attr">name:</span> <span class="hljs-string">Nyx</span>
 <span class="hljs-attr">on:</span> [<span class="hljs-string">push</span>, <span class="hljs-string">pull_request</span>]
 
 <span class="hljs-attr">permissions:</span>
+  <span class="hljs-attr">actions:</span> <span class="hljs-string">read</span>
   <span class="hljs-attr">contents:</span> <span class="hljs-string">read</span>
   <span class="hljs-attr">security-events:</span> <span class="hljs-string">write</span>
 
@@ -737,14 +741,19 @@ emitted as artifacts.</p>
     <span class="hljs-attr">runs-on:</span> <span class="hljs-string">ubuntu-latest</span>
     <span class="hljs-attr">steps:</span>
       <span class="hljs-bullet">-</span> <span class="hljs-attr">uses:</span> <span class="hljs-string">actions/checkout@v7</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Install</span> <span class="hljs-string">Nyx</span>
-        <span class="hljs-attr">run:</span> <span class="hljs-string">cargo</span> <span class="hljs-string">install</span> <span class="hljs-string">--locked</span> <span class="hljs-string">nyx-scanner</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Scan</span>
-        <span class="hljs-attr">run:</span> <span class="hljs-string">nyx</span> <span class="hljs-string">scan</span> <span class="hljs-string">.</span> <span class="hljs-string">--no-verify</span> <span class="hljs-string">--format</span> <span class="hljs-string">sarif</span> <span class="hljs-string">&gt;</span> <span class="hljs-string">results.sarif</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Scan</span> <span class="hljs-string">with</span> <span class="hljs-string">Nyx</span>
+        <span class="hljs-attr">id:</span> <span class="hljs-string">nyx</span>
+        <span class="hljs-attr">uses:</span> <span class="hljs-string">nyx-sec/nyx@v0.9.0</span>
+        <span class="hljs-attr">with:</span>
+          <span class="hljs-attr">args:</span> <span class="hljs-string">--no-verify</span>
       <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Upload</span> <span class="hljs-string">SARIF</span>
         <span class="hljs-attr">uses:</span> <span class="hljs-string">github/codeql-action/upload-sarif@v4</span>
         <span class="hljs-attr">with:</span>
-          <span class="hljs-attr">sarif_file:</span> <span class="hljs-string">results.sarif</span></code></pre>
+          <span class="hljs-attr">sarif_file:</span> <span class="hljs-string">${{</span> <span class="hljs-string">steps.nyx.outputs.sarif-file</span> <span class="hljs-string">}}</span></code></pre>
+<p>If you set the action input <code>fail-on: HIGH</code>, the scan step can fail after
+writing the SARIF file. To upload that report while keeping the severity
+gate, add <code>if: ${{ !cancelled() &amp;&amp; steps.nyx.outputs.sarif-file != &#39;&#39; }}</code>
+to the upload step.</p>
 <hr>
 <h2 id="exit-codes"><a class="docs-anchor" href="#exit-codes" aria-label="Link to exit-codes" data-pagefind-ignore>#</a>Exit Codes</h2>
 <table>
@@ -873,7 +882,7 @@ browser triage and CI gating use the same decisions.</p>
 <li>Taint IDs are canonicalized: <code>nyx:ignore taint-unsanitised-flow</code> matches <code>taint-unsanitised-flow (source 5:1)</code> (parenthetical suffix stripped).</li>
 </ul>
 <h3 id="console-behavior"><a class="docs-anchor" href="#console-behavior" aria-label="Link to console-behavior" data-pagefind-ignore>#</a>Console behavior</h3>
-<p>Suppressed findings are hidden entirely by default. With <code>--show-suppressed</code> they appear dimmed with a <code>[SUPPRESSED]</code> tag, and the summary includes the suppressed/triaged count.</p>
+<p>Suppressed findings are hidden entirely by default. With <code>--show-suppressed</code> they appear with a <code>[SUPPRESSED]</code> tag, and the summary includes the suppressed/triaged count.</p>
 <h3 id="json-sarif-behavior"><a class="docs-anchor" href="#json-sarif-behavior" aria-label="Link to json-sarif-behavior" data-pagefind-ignore>#</a>JSON / SARIF behavior</h3>
 <p>Both formats omit inline-suppressed findings by default. With <code>--show-suppressed</code>, JSON includes the following metadata. SARIF includes the result without the inline suppression metadata.</p>
 <pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
@@ -923,9 +932,9 @@ browser triage and CI gating use the same decisions.</p>
           <nav class="docs-prevnext" aria-label="Page navigation"><a class="docs-prevnext__link docs-prevnext__link--prev" href="configuration">
         <span class="docs-prevnext__label">Previous</span>
         <span class="docs-prevnext__title">Configuration</span>
-      </a><a class="docs-prevnext__link docs-prevnext__link--next" href="language-maturity">
+      </a><a class="docs-prevnext__link docs-prevnext__link--next" href="languages">
         <span class="docs-prevnext__label">Next</span>
-        <span class="docs-prevnext__title">Language maturity</span>
+        <span class="docs-prevnext__title">Language guides</span>
       </a></nav>
         </article>
       </div>

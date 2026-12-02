@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Independent scanner benchmarks | Nyx docs</title>
+    <meta name="description" content="The benchmark uses OWASP's published positive and negative labels. Both scanners received the same 2,793 Java files, including 2,740 labeled cases and 53..." />
+    <meta name="keywords" content="Nyx, Nyx scanner, SAST, static analysis, Rust security scanner, local-first SAST, Evaluate Nyx, Independent scanner benchmarks, Java, java, json, Python" />
+    <meta name="author" content="Eli Peter" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://nyxsec.dev/docs/nyx/benchmarks" />
+    <link rel="sitemap" type="application/xml" href="https://nyxsec.dev/sitemap.xml" />
+    <link rel="alternate" hreflang="en" href="https://nyxsec.dev/docs/nyx/benchmarks" />
+    <link rel="alternate" hreflang="x-default" href="https://nyxsec.dev/docs/nyx/benchmarks" />
+    <link rel="prev" href="compare/joern" />
+    <link rel="next" href="security-research" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="64x64" href="../../favicon-64.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../../favicon-180.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="alternate" type="application/rss+xml" title="Nyx | News &amp; release notes" href="/news/feed.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="../../docs/nyx/mermaid.css" />
+    <script defer src="../../docs/search.js"></script>
+    <script defer src="../../docs/nyx/mermaid-init.js"></script>
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Nyx" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Independent scanner benchmarks" />
+    <meta property="og:description" content="The benchmark uses OWASP's published positive and negative labels. Both scanners received the same 2,793 Java files, including 2,740 labeled cases and 53..." />
+    <meta property="og:url" content="https://nyxsec.dev/docs/nyx/benchmarks" />
+    <meta property="og:image" content="https://nyxsec.dev/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Nyx Scanner local-first security documentation" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Independent scanner benchmarks" />
+    <meta name="twitter:description" content="The benchmark uses OWASP's published positive and negative labels. Both scanners received the same 2,793 Java files, including 2,740 labeled cases and 53..." />
+    <meta name="twitter:image" content="https://nyxsec.dev/og-image.png" />
+    <meta name="twitter:image:alt" content="Nyx Scanner local-first security documentation" />
+    <meta name="theme-color" content="#F9F8F4" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://nyxsec.dev/#person",
+      "name": "Eli Peter",
+      "url": "https://github.com/elicpeter",
+      "sameAs": [
+        "https://github.com/elicpeter",
+        "https://github.com/sponsors/elicpeter"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://nyxsec.dev/#organization",
+      "name": "Nyx",
+      "alternateName": [
+        "Nyx Scanner",
+        "Nyx Agent",
+        "NyxSec",
+        "nyxsec.dev"
+      ],
+      "url": "https://nyxsec.dev/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://nyxsec.dev/assets/logo.png",
+        "width": 512,
+        "height": 512
+      },
+      "founder": {
+        "@id": "https://nyxsec.dev/#person"
+      },
+      "sameAs": [
+        "https://github.com/nyx-sec/nyx",
+        "https://github.com/nyx-sec/nyx-agent",
+        "https://github.com/sponsors/elicpeter"
+      ],
+      "knowsAbout": [
+        "Static Application Security Testing",
+        "source-to-sink taint analysis",
+        "local pentesting",
+        "software supply chain security",
+        "SARIF"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "commercial licensing and support",
+        "email": "contact@nyxsec.dev",
+        "availableLanguage": [
+          "en"
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://nyxsec.dev/#website",
+      "url": "https://nyxsec.dev/",
+      "name": "Nyx",
+      "alternateName": "nyxsec.dev",
+      "description": "Local security tooling for deterministic scanning and live testing.",
+      "inLanguage": "en-US",
+      "publisher": {
+        "@id": "https://nyxsec.dev/#organization"
+      },
+      "creator": {
+        "@id": "https://nyxsec.dev/#person"
+      }
+    },
+    {
+      "@type": [
+        "SoftwareApplication",
+        "SoftwareSourceCode"
+      ],
+      "@id": "https://nyxsec.dev/scanner#software",
+      "name": "Nyx",
+      "alternateName": [
+        "Nyx Scanner",
+        "nyx-scanner"
+      ],
+      "url": "https://nyxsec.dev/scanner",
+      "applicationCategory": "SecurityApplication",
+      "applicationSubCategory": "Static Application Security Testing",
+      "operatingSystem": "Cross-platform",
+      "programmingLanguage": "Rust",
+      "codeRepository": "https://github.com/nyx-sec/nyx",
+      "downloadUrl": "https://crates.io/crates/nyx-scanner",
+      "installUrl": "https://nyxsec.dev/docs/nyx/installation",
+      "softwareHelp": "https://nyxsec.dev/docs/nyx/",
+      "releaseNotes": "https://nyxsec.dev/docs/nyx/changelog",
+      "license": "https://spdx.org/licenses/GPL-3.0-or-later.html",
+      "description": "Nyx Scanner is an open-source, local-first SAST scanner written in Rust, with cross-file taint analysis for multiple languages.",
+      "featureList": [
+        "Cross-file interprocedural taint analysis",
+        "Local browser triage UI",
+        "SARIF output for CI",
+        "No account or source upload required"
+      ],
+      "maintainer": {
+        "@id": "https://nyxsec.dev/#person"
+      },
+      "author": {
+        "@id": "https://nyxsec.dev/#person"
+      },
+      "publisher": {
+        "@id": "https://nyxsec.dev/#organization"
+      },
+      "isAccessibleForFree": true,
+      "sameAs": [
+        "https://github.com/nyx-sec/nyx",
+        "https://nyxsec.dev/docs/nyx/",
+        "https://crates.io/crates/nyx-scanner",
+        "https://docs.rs/nyx-scanner/latest/nyx_scanner/"
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://nyxsec.dev/docs/nyx/benchmarks#article",
+      "headline": "Independent scanner benchmarks",
+      "name": "Independent scanner benchmarks",
+      "url": "https://nyxsec.dev/docs/nyx/benchmarks",
+      "description": "The benchmark uses OWASP's published positive and negative labels. Both scanners received the same 2,793 Java files, including 2,740 labeled cases and 53...",
+      "inLanguage": "en-US",
+      "articleSection": "Evaluate Nyx",
+      "isPartOf": {
+        "@id": "https://nyxsec.dev/#website"
+      },
+      "publisher": {
+        "@id": "https://nyxsec.dev/#organization"
+      },
+      "author": {
+        "@id": "https://nyxsec.dev/#person"
+      },
+      "image": "https://nyxsec.dev/og-image.png",
+      "mainEntityOfPage": "https://nyxsec.dev/docs/nyx/benchmarks",
+      "about": {
+        "@id": "https://nyxsec.dev/scanner#software"
+      },
+      "mainEntity": {
+        "@id": "https://nyxsec.dev/scanner#software"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://nyxsec.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Docs",
+          "item": "https://nyxsec.dev/docs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Nyx Scanner docs",
+          "item": "https://nyxsec.dev/docs/nyx/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Independent scanner benchmarks",
+          "item": "https://nyxsec.dev/docs/nyx/benchmarks"
+        }
+      ],
+      "@id": "https://nyxsec.dev/docs/nyx/benchmarks#breadcrumbs"
+    }
+  ]
+}
+    </script>
+  </head>
+  <body class="docs-body">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" aria-label="Primary navigation">
+      <div class="container site-header__inner">
+        <a class="brand" href="../../" aria-label="Nyx home">
+          <img src="../../assets/logo.png" alt="Nyx" class="brand-logo" />
+        </a>
+        <span class="header-wordmark">NYX</span>
+        <nav class="nav" aria-label="Main navigation">
+          <a href="../../scanner">Scanner</a>
+          <a href="../../agent">Agent</a>
+          <a href="../../news/">News</a>
+          <a href="../../docs/" aria-current="page">Docs</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="docs-page">
+      <div class="docs-shell">
+        <nav class="docs-sidebar" aria-label="Documentation"><a class="docs-sidebar__brand" href="./">Nyx docs</a><a class="docs-sidebar__home" href="../">All docs</a><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Getting started</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="quickstart">Quickstart</a></li><li><a class="docs-sidebar__link" href="installation">Installation</a></li><li><a class="docs-sidebar__link" href="integrations">CI and pre-commit</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Using Nyx</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="cli">CLI reference</a></li><li><a class="docs-sidebar__link" href="serve">Browser UI</a></li><li><a class="docs-sidebar__link" href="dynamic">Dynamic verification</a></li><li><a class="docs-sidebar__link" href="configuration">Configuration</a></li><li><a class="docs-sidebar__link" href="output">Output formats</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Coverage</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="languages">Language guides</a><ul class="docs-sidebar__sublist"><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/python">Python</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/javascript">JavaScript</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/typescript">TypeScript</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/go">Go</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/java">Java</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/php">PHP</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/ruby">Ruby</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/rust">Rust</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/c">C</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="languages/cpp">C++</a></li></ul></li><li><a class="docs-sidebar__link" href="language-maturity">Language maturity</a></li><li><a class="docs-sidebar__link" href="rules">Rules</a></li><li><a class="docs-sidebar__link" href="auth">Auth analysis</a></li><li><a class="docs-sidebar__link" href="limitations">Known limitations</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Analysis guides</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="features/cross-file-analysis">Cross-file taint</a></li><li><a class="docs-sidebar__link" href="features/taint-analysis">Taint analysis</a></li><li><a class="docs-sidebar__link" href="features/symbolic-execution">Symbolic execution</a></li><li><a class="docs-sidebar__link" href="features/incremental-scanning">Incremental scans</a></li><li><a class="docs-sidebar__link" href="features/local-dashboard">Local dashboard</a></li><li><a class="docs-sidebar__link" href="features/runtime-verification">Runtime verification</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Evaluate Nyx</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="competitive-comparison">Compare SAST scanners</a><ul class="docs-sidebar__sublist"><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="compare/semgrep">Semgrep</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="compare/opengrep">Opengrep</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="compare/codeql">CodeQL</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="compare/sighthound">Sighthound</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="compare/sonarqube">SonarQube</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="compare/joern">Joern</a></li></ul></li><li><a class="docs-sidebar__link" href="benchmarks" aria-current="page">Benchmarks</a></li><li><a class="docs-sidebar__link" href="security-research">Security research</a></li><li><a class="docs-sidebar__link" href="privacy">Privacy and release trust</a></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Under the hood</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="architecture">Architecture</a></li><li><a class="docs-sidebar__link" href="how-it-works">How it works</a></li><li><a class="docs-sidebar__link" href="advanced-analysis">Advanced analysis</a></li><li><a class="docs-sidebar__link" href="detectors">Detectors</a><ul class="docs-sidebar__sublist"><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="detectors/patterns">Patterns</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="detectors/cfg">CFG</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="detectors/state">State</a></li><li><a class="docs-sidebar__link docs-sidebar__link--sub" href="detectors/taint">Taint</a></li></ul></li></ul></div><div class="docs-sidebar__group"><h2 class="docs-sidebar__heading">Project</h2><ul class="docs-sidebar__list"><li><a class="docs-sidebar__link" href="roadmap">Roadmap</a></li><li><a class="docs-sidebar__link" href="changelog">Changelog</a></li></ul></div></nav>
+        <article class="docs-content">
+          <div class="docs-search docs-search--content" data-docs-search>
+    <label class="visually-hidden" for="docs-search-input">Search docs</label>
+    <div class="docs-search__control">
+      <span class="docs-search__icon" aria-hidden="true"></span>
+      <input id="docs-search-input" data-docs-search-input type="search" placeholder="Search docs" autocomplete="off" autocapitalize="none" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="docs-search-results" aria-expanded="false" />
+      <kbd class="docs-search__key" aria-hidden="true">⌘K</kbd>
+    </div>
+    <div class="docs-search__panel" data-docs-search-panel hidden>
+      <div class="docs-search__status" data-docs-search-status></div>
+      <div class="docs-search__results" id="docs-search-results" data-docs-search-results role="listbox" aria-label="Search results"></div>
+    </div>
+  </div>
+          <div class="docs-prose" data-pagefind-body>
+<h1 id="independent-scanner-benchmarks"><a class="docs-anchor" href="#independent-scanner-benchmarks" aria-label="Link to independent-scanner-benchmarks" data-pagefind-ignore>#</a>Independent scanner benchmarks</h1>
+<h2 id="owasp-benchmarkjava-12beta"><a class="docs-anchor" href="#owasp-benchmarkjava-12beta" aria-label="Link to owasp-benchmarkjava-12beta" data-pagefind-ignore>#</a>OWASP BenchmarkJava 1.2beta</h2>
+<p>The benchmark uses OWASP&#39;s published positive and negative labels. Both scanners
+received the same 2,793 Java files, including 2,740 labeled cases and 53 helper
+files. The runner stages tracked Java sources and checks Nyx&#39;s file-walk count
+and Semgrep&#39;s scanned path set. Semgrep completed with zero scan errors or
+skipped rules. Nyx logged its 64-symbol tracking limit on some functions.
+<a href="https://owasp.org/projects/benchmark">OWASP Benchmark</a> ·
+<a href="https://github.com/OWASP-Benchmark/BenchmarkJava/tree/2734ae486356765ea4e45393a28e20bcb5047f8c">Pinned corpus</a></p>
+<p>Nyx used the published 0.9.0 macOS ARM64 binary with built-in detectors and
+indexing and verification disabled. Semgrep Community Edition 1.169.0 ran in
+OSS mode with 48 Java rules selected from the pinned catalog by CWE metadata.
+Both tools used four workers on an Apple M2 Max with 32 GB RAM and macOS 26.5.1.
+<a href="https://github.com/nyx-sec/nyx/releases/tag/v0.9.0">Nyx release</a> ·
+<a href="https://pypi.org/project/semgrep/1.169.0/">Semgrep release</a> ·
+<a href="https://github.com/semgrep/semgrep-rules/tree/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2">Pinned rule catalog</a></p>
+<p>Each labeled file counts once. A positive prediction requires a matching file
+and CWE. Nyx findings are mapped using their rule ID, sink capability, or
+algorithm at the diagnostic span. Semgrep findings use the selected rule&#39;s CWE
+metadata. The full score includes all eleven OWASP categories. The shared score
+uses the nine categories mapped for both tools.</p>
+<table>
+<thead>
+<tr>
+<th>Scope</th>
+<th>Scanner</th>
+<th align="right">TP</th>
+<th align="right">FP</th>
+<th align="right">FN</th>
+<th align="right">TN</th>
+<th align="right">Precision</th>
+<th align="right">Recall</th>
+<th align="right">F1</th>
+<th align="right">False positive rate</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>All 2,740 cases</td>
+<td>Nyx</td>
+<td align="right">853</td>
+<td align="right">195</td>
+<td align="right">562</td>
+<td align="right">1,130</td>
+<td align="right">81.4%</td>
+<td align="right">60.3%</td>
+<td align="right">69.3%</td>
+<td align="right">14.7%</td>
+</tr>
+<tr>
+<td>All 2,740 cases</td>
+<td>Semgrep CE</td>
+<td align="right">1,118</td>
+<td align="right">552</td>
+<td align="right">297</td>
+<td align="right">773</td>
+<td align="right">66.9%</td>
+<td align="right">79.0%</td>
+<td align="right">72.5%</td>
+<td align="right">41.7%</td>
+</tr>
+<tr>
+<td>Shared 2,547 cases</td>
+<td>Nyx</td>
+<td align="right">853</td>
+<td align="right">195</td>
+<td align="right">443</td>
+<td align="right">1,056</td>
+<td align="right">81.4%</td>
+<td align="right">65.8%</td>
+<td align="right">72.8%</td>
+<td align="right">15.6%</td>
+</tr>
+<tr>
+<td>Shared 2,547 cases</td>
+<td>Semgrep CE</td>
+<td align="right">1,039</td>
+<td align="right">534</td>
+<td align="right">257</td>
+<td align="right">717</td>
+<td align="right">66.1%</td>
+<td align="right">80.2%</td>
+<td align="right">72.4%</td>
+<td align="right">42.7%</td>
+</tr>
+</tbody></table>
+<p>The Nyx 0.9.0 scoring map has no entry for trust boundary violations (CWE-501)
+or missing Secure cookie flags (CWE-614). The shared categories include mapped
+rules that returned zero matching alerts, including Nyx on XPath injection and
+Semgrep CE on weak cryptography. Rules within a CWE can cover different APIs.
+These scores measure case-level static detection on this Java suite.
+<a href="assets/benchmarks/owasp-java-1.2beta-summary.json">Per-CWE counts</a> ·
+<a href="assets/benchmarks/owasp-java-1.2beta-evidence.tar.gz">Raw reports, per-case decisions, configuration, and checksums</a></p>
+<h3 id="reproduce-the-owasp-comparison"><a class="docs-anchor" href="#reproduce-the-owasp-comparison" aria-label="Link to reproduce-the-owasp-comparison" data-pagefind-ignore>#</a>Reproduce the OWASP comparison</h3>
+<p>Use macOS ARM64 and Python 3.12. Unpack the Nyx release&#39;s
+<code>nyx-aarch64-apple-darwin.zip</code> and set <code>NYX_BIN</code> to its <code>nyx</code> executable.
+The runner verifies the Nyx executable and the Semgrep native engine against
+their release digests. From the Nyx repository root, download the pinned source
+and rules into a scratch directory.</p>
+<pre><code class="hljs language-sh">work=$(<span class="hljs-built_in">mktemp</span> -d)
+python3.12 -m venv <span class="hljs-string">&quot;<span class="hljs-variable">$work</span>/semgrep&quot;</span>
+<span class="hljs-string">&quot;<span class="hljs-variable">$work</span>/semgrep/bin/python&quot;</span> -m pip install semgrep==1.169.0
+
+git init -q <span class="hljs-string">&quot;<span class="hljs-variable">$work</span>/owasp&quot;</span>
+git -C <span class="hljs-string">&quot;<span class="hljs-variable">$work</span>/owasp&quot;</span> fetch --depth 1 \
+  https://github.com/OWASP-Benchmark/BenchmarkJava.git 2734ae486356765ea4e45393a28e20bcb5047f8c
+git -C <span class="hljs-string">&quot;<span class="hljs-variable">$work</span>/owasp&quot;</span> checkout -q --detach FETCH_HEAD
+
+git init -q <span class="hljs-string">&quot;<span class="hljs-variable">$work</span>/semgrep-rules&quot;</span>
+git -C <span class="hljs-string">&quot;<span class="hljs-variable">$work</span>/semgrep-rules&quot;</span> fetch --depth 1 \
+  https://github.com/semgrep/semgrep-rules.git a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2
+git -C <span class="hljs-string">&quot;<span class="hljs-variable">$work</span>/semgrep-rules&quot;</span> checkout -q --detach FETCH_HEAD
+
+<span class="hljs-string">&quot;<span class="hljs-variable">$work</span>/semgrep/bin/python&quot;</span> benchmarks/owasp-java/run.py \
+  --owasp <span class="hljs-string">&quot;<span class="hljs-variable">$work</span>/owasp&quot;</span> --nyx <span class="hljs-string">&quot;<span class="hljs-variable">$NYX_BIN</span>&quot;</span> \
+  --semgrep <span class="hljs-string">&quot;<span class="hljs-variable">$work</span>/semgrep/bin/semgrep&quot;</span> --semgrep-rules <span class="hljs-string">&quot;<span class="hljs-variable">$work</span>/semgrep-rules&quot;</span> \
+  --output <span class="hljs-string">&quot;<span class="hljs-variable">$work</span>/results&quot;</span>
+python3 -m unittest discover -s benchmarks/owasp-java</code></pre>
+<p>The result bundle includes scanner JSON and diagnostics, exact commands,
+installed package versions, per-file input digests, per-case predictions, and
+the generated rule configuration. The two wall times in the bundle represent
+one run per tool. The coverage harness and release CI track Nyx&#39;s own fixtures
+separately. <a href="https://github.com/nyx-sec/nyx/blob/master/.github/workflows/eval.yml">Corpus evaluation workflow</a> ·
+<a href="language-maturity">Language maturity</a></p>
+<h2 id="keycloak-2673-scan-times"><a class="docs-anchor" href="#keycloak-2673-scan-times" aria-label="Link to keycloak-2673-scan-times" data-pagefind-ignore>#</a>Keycloak 26.7.3 scan times</h2>
+<p>Both tools scanned the same 5,258 production Java files, totaling 647,509
+lines, on the Apple M2 Max. The full-scan measurement includes CLI startup,
+static analysis, and JSON output. Five pairs alternated Nyx 0.9.0 and
+Semgrep CE 1.169.0 with 12 workers each. Nyx used <code>--index off</code> and
+<code>--no-verify</code>. Semgrep CE ran 46 pinned Java rules. OS file caches followed
+normal operation.
+<a href="https://github.com/keycloak/keycloak/commit/6d238b6558037085cc25c915893c3d301a80243e">Pinned Keycloak revision</a></p>
+<table>
+<thead>
+<tr>
+<th>Series</th>
+<th>Workload</th>
+<th align="right">Samples</th>
+<th align="right">Median</th>
+<th align="right">Min–max</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Full-scan comparison</td>
+<td>Nyx, unindexed</td>
+<td align="right">5</td>
+<td align="right">11.03 s</td>
+<td align="right">10.73–11.39 s</td>
+</tr>
+<tr>
+<td>Full-scan comparison</td>
+<td>Semgrep CE, full scan</td>
+<td align="right">5</td>
+<td align="right">30.67 s</td>
+<td align="right">28.42–31.09 s</td>
+</tr>
+<tr>
+<td>Nyx rescan experiment</td>
+<td>Nyx, unindexed</td>
+<td align="right">5</td>
+<td align="right">10.93 s</td>
+<td align="right">10.70–11.44 s</td>
+</tr>
+<tr>
+<td>Nyx rescan experiment</td>
+<td>Nyx, warm index after one comment edit</td>
+<td align="right">5</td>
+<td align="right">2.24 s</td>
+<td align="right">2.17–2.26 s</td>
+</tr>
+</tbody></table>
+<p>🟢 Nyx used 64.0% less elapsed time in the full-scan comparison. The 110 Nyx and
+15 Semgrep CE alerts per run were unadjudicated.</p>
+<p>The rescan experiment used the same staged tree and enabled broader warning
+logs. A separate 14.12 s run seeded the Nyx index before the five warm samples.
+Each sample changed one file hash and reused 5,171 of 5,172 pass-2 analysis
+units. The warm measurements apply to Nyx.</p>
+<p>A separate unindexed Nyx scan on the same 5,258 files recorded <strong>3.25 GiB
+peak RSS</strong> for the scanner process. This is one macOS ARM64 sample from
+Darwin&#39;s <code>wait4</code> resource usage.
+<a href="assets/benchmarks/keycloak-26.7.3-evidence.tar.gz">Timing records, target manifest, rule configuration, and RSS measurement</a></p>
+<h3 id="reproduce-the-keycloak-timings"><a class="docs-anchor" href="#reproduce-the-keycloak-timings" aria-label="Link to reproduce-the-keycloak-timings" data-pagefind-ignore>#</a>Reproduce the Keycloak timings</h3>
+<p>Extract the evidence archive and set <code>KEYCLOAK_CHECKOUT</code> to a clean checkout at
+the pinned revision. Use the Nyx binary and Semgrep environment from the OWASP
+setup.</p>
+<pre><code class="hljs language-sh">tar -xzf keycloak-26.7.3-evidence.tar.gz
+evidence=<span class="hljs-string">&quot;<span class="hljs-variable">$PWD</span>/keycloak-26.7.3&quot;</span>
+<span class="hljs-string">&quot;<span class="hljs-variable">$work</span>/semgrep/bin/python&quot;</span> <span class="hljs-string">&quot;<span class="hljs-variable">$evidence</span>/replay/run-speed.py&quot;</span> \
+  --nyx <span class="hljs-string">&quot;<span class="hljs-variable">$NYX_BIN</span>&quot;</span> --semgrep <span class="hljs-string">&quot;<span class="hljs-variable">$work</span>/semgrep/bin/semgrep&quot;</span> \
+  --keycloak <span class="hljs-string">&quot;<span class="hljs-variable">$KEYCLOAK_CHECKOUT</span>&quot;</span> --rules <span class="hljs-string">&quot;<span class="hljs-variable">$evidence</span>/semgrep-rules.json&quot;</span> \
+  --scratch <span class="hljs-string">&quot;<span class="hljs-variable">$work</span>/keycloak-scratch&quot;</span> --output <span class="hljs-string">&quot;<span class="hljs-variable">$work</span>/keycloak-full&quot;</span> \
+  --ca-file /etc/ssl/cert.pem --<span class="hljs-built_in">jobs</span> 12 --runs 5 --skip-warm
+
+python3.12 <span class="hljs-string">&quot;<span class="hljs-variable">$evidence</span>/replay/measure-nyx-rss.py&quot;</span> \
+  --nyx <span class="hljs-string">&quot;<span class="hljs-variable">$NYX_BIN</span>&quot;</span> --keycloak <span class="hljs-string">&quot;<span class="hljs-variable">$KEYCLOAK_CHECKOUT</span>&quot;</span> \
+  --manifest <span class="hljs-string">&quot;<span class="hljs-variable">$evidence</span>/targets.tsv&quot;</span> --output <span class="hljs-string">&quot;<span class="hljs-variable">$work</span>/keycloak-rss&quot;</span></code></pre>
+<p>For the rescan experiment, use <code>--output &quot;$work/keycloak-rescan&quot;</code> and replace
+<code>--skip-warm</code> with <code>--nyx-log-filter &#39;warn,nyx_scanner::commands::scan=info&#39;</code>.</p>
+
+          </div>
+          <nav class="docs-prevnext" aria-label="Page navigation"><a class="docs-prevnext__link docs-prevnext__link--prev" href="compare/joern">
+        <span class="docs-prevnext__label">Previous</span>
+        <span class="docs-prevnext__title">Joern</span>
+      </a><a class="docs-prevnext__link docs-prevnext__link--next" href="security-research">
+        <span class="docs-prevnext__label">Next</span>
+        <span class="docs-prevnext__title">Security research</span>
+      </a></nav>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <div class="site-footer__summary">
+          <span class="site-footer__brand">Nyx</span>
+          <p class="site-footer__copy">© 2026 Eli Peter · Nyx is licensed under GPL-3.0-or-later.</p>
+        </div>
+        <nav class="site-footer__nav" aria-label="Footer">
+          <div class="site-footer__group" role="group" aria-labelledby="footer-project">
+            <span id="footer-project" class="site-footer__heading">Project</span>
+            <a href="../../">Home</a>
+            <a href="../../news/">News</a>
+            <a href="../../docs/">All docs</a>
+            <a href="https://github.com/sponsors/elicpeter">Sponsor</a>
+          </div>
+          <div class="site-footer__group" role="group" aria-labelledby="footer-scanner">
+            <span id="footer-scanner" class="site-footer__heading">Scanner</span>
+            <a href="../../scanner">Overview</a>
+            <a href="../../docs/nyx/">Docs</a>
+            <a href="https://github.com/nyx-sec/nyx">GitHub</a>
+            <a href="https://crates.io/crates/nyx-scanner">crates.io</a>
+            <a href="https://docs.rs/nyx-scanner/latest/nyx_scanner/">Rustdocs</a>
+          </div>
+          <div class="site-footer__group" role="group" aria-labelledby="footer-agent">
+            <span id="footer-agent" class="site-footer__heading">Agent</span>
+            <a href="../../agent">Overview</a>
+            <a href="../../docs/agent/">Docs</a>
+            <a href="https://github.com/nyx-sec/nyx-agent">GitHub</a>
+            <a href="../../agent#support">Support</a>
+          </div>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

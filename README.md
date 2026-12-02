@@ -43,9 +43,11 @@ Available scripts:
 ```sh
 npm run docs:sync       # copy source markdown into docs-src/
 npm run docs:build      # render docs-src/ into docs/
-npm run docs            # sync, then build
+npm run docs:scanner    # rebuild scanner docs, hub, and search
+npm run docs            # sync, build, and refresh discovery metadata
 npm run format          # format root HTML, news HTML, and CSS
 npm run format:check    # check formatting without writing
+npm run discovery:check # verify scanner links, metadata, and guide aliases
 ```
 
 ## Documentation build
@@ -99,6 +101,6 @@ The same files can also be served by GitHub Pages, Vercel, Netlify, or any stati
 
 - Keep canonical URLs on `nyxsec.dev`.
 - Keep generated docs and Pagefind output together in commits.
-- Update `sitemap.xml`, `llms.txt`, `llms-full.txt`, and `news/feed.xml` when adding public pages.
+- Scanner guide links, sitemap entries and aliases are derived during `npm run docs`. Update hand-authored product and news entries, the discovery files, and `news/feed.xml` for new releases.
 - Keep product facts in sync across root pages, docs metadata, structured data, and release notes.
 - Do not commit `docs-src/` or `node_modules/`.
